@@ -1,4 +1,4 @@
-"""OFF three-request L’Oréal careers detail sample research."""
+"""OFF three-request L’Oréal official programme hub research."""
 
 import contextlib
 import copy
@@ -25,10 +25,10 @@ FAMILY = 'youthopps-loreal-careers-publisher-v1'
 USER_AGENT = 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)'
 ROBOTS = 'https://careers.loreal.com/robots.txt'
 ADVERTISED = 'https://careers.loreal.com/sitemap.xml'
-PREDECESSOR_TARGET = 'https://careers.loreal.com/en/sitemap.xml'
-PARIS = 'https://careers.loreal.com/en/job/paris/12-month-apprenticeship-starting-january-2027-armani-social-media-master-s-1700-month/3456/47033188480'
-DUSSELDORF = 'https://careers.loreal.com/en/job/dusseldorf/seedz-management-trainee-programm-m-w-d-track-general-management-april-2027/3456/43938547392'
-DETAIL_URLS = (PARIS, DUSSELDORF)
+PREDECESSOR_TARGET = 'https://careers.loreal.com/en/job/dusseldorf/seedz-management-trainee-programm-m-w-d-track-general-management-april-2027/3456/43938547392'
+INTERNSHIPS = 'https://careers.loreal.com/en/internship-apprenticeship'
+SEEDZ = 'https://careers.loreal.com/en/loreal-seedz-management-trainee-programme'
+DETAIL_URLS = (INTERNSHIPS, SEEDZ)
 REQUEST_URLS = (ROBOTS, *DETAIL_URLS)
 URLS = (*REQUEST_URLS, PREDECESSOR_TARGET)
 ROOT_INITIALIZATION_DECISION = None
@@ -36,7 +36,7 @@ ROOT_CAPTURE_DECISION = None
 HISTORY_SHA256 = None
 MACHINE_SHA256 = None
 PARENT = Path('/tmp')
-WORK = Path('/workspace/work/loreal468samplesauth')
+WORK = Path('/workspace/work/loreal468hubs')
 MAX_BODY = 8 * 1024 * 1024
 MAX_STATE = 16384
 MAX_CLOCK = 253402300799
@@ -113,7 +113,7 @@ def gate(kind):
         raise Stop('History or machine binding differs')
     if GATE_FAILED:
         raise Stop('Publisher gate is latched closed')
-    approved = os.environ.get('LOREAL468SAMPLESAUTH_ACCEPTED_FOUNDATION_SHA256', '')
+    approved = os.environ.get('LOREAL468HUBS_ACCEPTED_FOUNDATION_SHA256', '')
     if (not re.fullmatch('[0-9a-f]{64}', approved)
             or source_sha() != approved):
         raise Stop('Exact accepted foundation bytes required')
@@ -178,7 +178,7 @@ def checked_close(handles, primary=None):
 def initial_state():
     history = json.loads((WORK / 'history-manifest.json').read_bytes())
     value = validate(history['latest_acknowledged_state'])
-    if (digest(canonical(value)) != '89db170c73dfebb003db3146b02bfd5d64ea8d1990538f6c4fbd8d9aa553da82'
+    if (digest(canonical(value)) != 'bc5f3465dafb3a4858183e64ce35c36cf9132d5e2c0acd3708f422c75255da02'
             or value['target'] != PREDECESSOR_TARGET or value['outcome'] != 'response_assessed'
             or value['blocked'] or value['physical_pending'] or value['in_flight']):
         raise Stop('Exact latest settled predecessor state is required')
@@ -1316,7 +1316,7 @@ def read_private_claim(parent, name):
 def _capture(initialization):
     """One-use research only; no records, forms, assets or further frontier."""
     gate('capture')
-    proof_sha = os.environ.get('LOREAL468SAMPLESAUTH_OBSERVED_INIT_PROOF_SHA256', '')
+    proof_sha = os.environ.get('LOREAL468HUBS_OBSERVED_INIT_PROOF_SHA256', '')
     if not re.fullmatch('[0-9a-f]{64}', proof_sha):
         raise Stop('ROOT-observed successful initializer proof required')
     work_fd = os.open(WORK, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)

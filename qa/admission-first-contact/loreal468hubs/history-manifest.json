@@ -62,25 +62,73 @@
     "url_keyword_matches_are_discovery_only": 195
   },
   "known_producer_absence_reviewed_at": "11fa75c3e745c5e0d8c12ee8a5c9f8371417d764",
+  "last_sample_owner": {
+    "archive_id": 14566948334,
+    "archive_sha256": "661086fd67d5ca45a60d90a9adcbaaf4e368f75f91e2c7bb97e53b63bbfd7e1f",
+    "encrypted_capture_sha256": "d70f6432b775eed0b3f257f7d32c7df1953327a09065b1a01b00a63e66fd918d",
+    "requests": [
+      {
+        "completion": 163.896176968,
+        "request_id": "cd0b7cf614db4645a70ec464d02e0673",
+        "start": 163.271770836,
+        "status": 200,
+        "url": "https://careers.loreal.com/robots.txt",
+        "wall_completion": 1795116681.275964,
+        "wall_start": 1795116680.6515582
+      },
+      {
+        "completion": 222.585474095,
+        "request_id": "87d0dca8a1bc466081346cc3d8d112b6",
+        "start": 221.639482212,
+        "status": 200,
+        "url": "https://careers.loreal.com/en/job/paris/12-month-apprenticeship-starting-january-2027-armani-social-media-master-s-1700-month/3456/47033188480",
+        "wall_completion": 1795116739.9652612,
+        "wall_start": 1795116739.01927
+      },
+      {
+        "completion": 281.327944024,
+        "request_id": "f87667264f704df6a143aacb3aecd4b2",
+        "start": 280.283849185,
+        "status": 200,
+        "url": "https://careers.loreal.com/en/job/dusseldorf/seedz-management-trainee-programm-m-w-d-track-general-management-april-2027/3456/43938547392",
+        "wall_completion": 1795116798.707732,
+        "wall_start": 1795116797.6636367
+      }
+    ],
+    "scope": {
+      "created_at": "2026-11-19T19:28:47Z",
+      "head_sha": "7714232a4318b07895e818328e15e6510bbc0f39",
+      "job_id": 135824002906,
+      "ref": "refs/heads/qa/468-loreal-detail-control-auth",
+      "repository": "YouthOpps/ai-workspace",
+      "run_attempt": 1,
+      "run_id": 44598725267,
+      "scope_sha256": "6e3b0504c66cbf2a5a48f716d815295aa28781d904993659251c8259944a2d43",
+      "source": "loreal468samplesauth",
+      "workflow": ".github/workflows/qa-loreal-detail-control-auth.yml",
+      "workflow_id": 424237743
+    },
+    "state_sha256": "bc5f3465dafb3a4858183e64ce35c36cf9132d5e2c0acd3708f422c75255da02"
+  },
   "latest_acknowledged_state": {
     "blocked": false,
-    "completed": 1795115356.7506547,
-    "completed_logical_id": "694ded4f2ab846cd91d05a63cd7a0094",
-    "completed_physical_id": "f03bee4ab1104e79b4bd213399e7e88c",
+    "completed": 1795116798.708205,
+    "completed_logical_id": "9a01e5a405e34f57a8a53f21a9567a31",
+    "completed_physical_id": "f87667264f704df6a143aacb3aecd4b2",
     "family": "youthopps-loreal-careers-publisher-v1",
     "in_flight": false,
     "interval": 12.2,
     "inventory_completed": 1795115356.7506547,
     "legacy_policy_history_unknown": true,
     "legacy_rate_history_unknown": true,
-    "logical_id": "694ded4f2ab846cd91d05a63cd7a0094",
-    "not_before": 1795115954.5872066,
-    "observed_at": 1795115894.5872066,
+    "logical_id": "9a01e5a405e34f57a8a53f21a9567a31",
+    "not_before": 1795116810.908205,
+    "observed_at": 1795116798.708205,
     "outcome": "response_assessed",
     "page_interval": 30,
-    "physical_id": "f03bee4ab1104e79b4bd213399e7e88c",
+    "physical_id": "f87667264f704df6a143aacb3aecd4b2",
     "physical_pending": false,
-    "physical_started": 1795115345.865067,
+    "physical_started": 1795116782.6076846,
     "policy": {
       "body_sha256": "7fb95a2afe090d45054483af9ff9158490361a79f62b738b48a2772506f822d1",
       "legacy_allowed": true,
@@ -109,9 +157,15 @@
       1795115305.37898,
       1795115314.389591,
       1795115345.865067,
-      1795115354.9078872
+      1795115354.9078872,
+      1795116666.0746238,
+      1795116680.6515582,
+      1795116724.3214393,
+      1795116739.01927,
+      1795116782.6076846,
+      1795116797.6636367
     ],
-    "target": "https://careers.loreal.com/en/sitemap.xml"
+    "target": "https://careers.loreal.com/en/job/dusseldorf/seedz-management-trainee-programm-m-w-d-track-general-management-april-2027/3456/43938547392"
   },
   "latest_hosted": {
     "acknowledged_state_sha256": "89db170c73dfebb003db3146b02bfd5d64ea8d1990538f6c4fbd8d9aa553da82",
@@ -136,6 +190,10 @@
     },
     "staged_quiet_only": true
   },
+  "programme_hubs": [
+    "https://careers.loreal.com/en/internship-apprenticeship",
+    "https://careers.loreal.com/en/loreal-seedz-management-trainee-programme"
+  ],
   "request_urls": [
     "https://careers.loreal.com/robots.txt",
     "https://careers.loreal.com/en/job/paris/12-month-apprenticeship-starting-january-2027-armani-social-media-master-s-1700-month/3456/47033188480",

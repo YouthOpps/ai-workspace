@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import time
+from zipfile import ZipFile
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -13,14 +14,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPOSITORY = "YouthOpps/ai-workspace"
-WORKFLOW = ".github/workflows/qa-loreal-detail-control-auth.yml"
-BRANCH = "qa/468-loreal-detail-control-auth"
+WORKFLOW = ".github/workflows/qa-loreal-programme-hubs.yml"
+BRANCH = "qa/468-loreal-programme-hubs"
 REF = "refs/heads/" + BRANCH
-SOURCES = frozenset(("loreal468samplesauth",))
+SOURCES = frozenset(("loreal468hubs",))
 PIPELINE = "YouthOpps/data-pipeline"
 ISSUE = 468
 SUBTREE = "qa/admission-first-contact"
-PIPELINE_SHA = "11fa75c3e745c5e0d8c12ee8a5c9f8371417d764"
+PIPELINE_SHA = "e2adc9e2576830ef41bbd18f57780af2978efb09"
 MAINTAINER_ID = 12278069
 UTC_SECOND = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 STARTUP_STATES = frozenset(("queued", "requested", "pending", "waiting"))
@@ -148,6 +149,7 @@ def exact_checkout(head, source, scope_bytes):
         WORKFLOW, f"{SUBTREE}/hosted_identity.py", f"{SUBTREE}/run.py",
         f"{SUBTREE}/scope-OFF.json", f"{SUBTREE}/reviewer.pem",
         f"{SUBTREE}/{source}/foundation.py", f"{SUBTREE}/{source}/history-manifest.json",
+        f"{SUBTREE}/{source}/predecessor.zip",
     )
     checked_out = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=workspace, timeout=10, text=True,
@@ -165,8 +167,8 @@ def exact_checkout(head, source, scope_bytes):
 
 
 def verify_approval(scope, scope_sha256):
-    head_line = f"Approved Loreal careers authenticated detail samples head {scope['head_sha']}"
-    scope_line = f"Loreal careers authenticated detail samples scope {scope_sha256}"
+    head_line = f"Approved Loreal careers programme hubs head {scope['head_sha']}"
+    scope_line = f"Loreal careers programme hubs scope {scope_sha256}"
     matches = []
     for page in range(1, 6):
         rows = public_pipeline_json(f"/issues/{ISSUE}/comments?per_page=100&page={page}")
@@ -294,6 +296,11 @@ def verify_predecessor():
          'qa/468-loreal-careers-detail-samples', '.github/workflows/qa-loreal-careers-detail-samples.yml', "failure", "First contact loreal468samples",
          14566812001, "detail-samples-loreal468samples-44596790681-1",
          14189, '5bcfe867a778deac22d348ca367ef23d79a0013fe1f05b89b24dad4f723a4b0a'),
+        (424237743, 44598725267, 135824002906, '7714232a4318b07895e818328e15e6510bbc0f39',
+         'qa/468-loreal-detail-control-auth', '.github/workflows/qa-loreal-detail-control-auth.yml',
+         'success', 'First contact loreal468samplesauth', 14566948334,
+         'auth-detail-samples-loreal468samplesauth-44598725267-1', 479930,
+         '661086fd67d5ca45a60d90a9adcbaaf4e368f75f91e2c7bb97e53b63bbfd7e1f'),
     )
     for (workflow, run_id, job_id, head, branch, path, conclusion, job_name,
          artifact_id, artifact_name, size, archive_digest) in predecessors:
@@ -320,14 +327,34 @@ def verify_predecessor():
             "id": job_id, "run_id": run_id, "head_sha": head, "name": job_name,
             "head_branch": branch, "run_attempt": 1, "status": "completed", "conclusion": conclusion,
         }, "Predecessor job differs")
-        artifacts = github_json(f"/actions/runs/{run_id}/artifacts?per_page=2")
-        require(artifacts["total_count"] == 1 and len(artifacts["artifacts"]) == 1,
-                "Exact predecessor artifact inventory differs")
-        check_fields(artifacts["artifacts"][0], {
-            "id": artifact_id, "name": artifact_name, "size_in_bytes": size,
-            "expired": False, "digest": "sha256:" + archive_digest,
-            "workflow_run.id": run_id, "workflow_run.head_sha": head, "workflow_run.head_branch": branch,
-        }, "Predecessor artifact differs")
+
+    # Hosted retention has elapsed. Authenticate the intact, previously
+    # downloaded latest ZIP by the digest printed in its original upload log.
+    # The immutable retired run/job checks above still reject any later owner.
+    archive = ROOT / 'loreal468hubs' / 'predecessor.zip'
+    require(archive.stat().st_size == 479930 and hashlib.sha256(archive.read_bytes()).hexdigest()
+            == '661086fd67d5ca45a60d90a9adcbaaf4e368f75f91e2c7bb97e53b63bbfd7e1f',
+            'Retained latest original ZIP differs')
+    with ZipFile(archive) as captured:
+        require(set(captured.namelist()) == {'acknowledged-state.json', 'capture.cms',
+                'attempt.json', 'preflight.json', 'result.json'}, 'Retained ZIP members differ')
+        state_raw = captured.read('acknowledged-state.json')
+        outcome = json.loads(captured.read('result.json'))
+        state = json.loads(state_raw)
+        sealed = captured.read('capture.cms')
+    history = json.loads((ROOT / 'loreal468hubs' / 'history-manifest.json').read_bytes())
+    owner = history['last_sample_owner']
+    require(hashlib.sha256(state_raw).hexdigest() == owner['state_sha256']
+            and hashlib.sha256(sealed).hexdigest() == owner['encrypted_capture_sha256']
+            and outcome['scope'] == owner['scope']
+            and outcome['state_sha256'] == owner['state_sha256']
+            and outcome['state'] == 'acknowledged'
+            and outcome['capture_outcome'] == 'settled'
+            and outcome['failure_type'] is None
+            and not outcome['pending'] and not outcome['blocked']
+            and state == history['latest_acknowledged_state']
+            and not state['blocked'] and not state['in_flight'] and not state['physical_pending'],
+            'Retained exact source continuity differs')
 
 
 def verify_authority(source):
