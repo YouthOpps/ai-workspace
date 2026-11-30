@@ -1,8 +1,8 @@
-name: Verify WBI Strasbourg and Luxembourg production
+name: Verify Tartu upcoming rounds production
 
 on:
   push:
-    branches: [qa/live-maintenance-20261130]
+    branches: [qa/live-tartu-20261130]
 
 permissions:
   contents: read
@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: 8024eddb61062678f797a9566efa99b85543e25f
+          ref: 5b4b8b9616d4815a3d874ec28878a9f9958ec0e1
           path: website
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-source
-          ref: 7a4e3855c40f7829da2a8f6cec1a8850ba8aa79b
+          ref: a299896c272ebcaba418a3abaf8f66ff08871122
           path: data-source
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -36,7 +36,7 @@ jobs:
         env:
           DATA_PATH: ${{ github.workspace }}/data-source/datas
         run: npm run build
-      - name: Wait for the WBI source directory from this deployment
+      - name: Wait for the Tartu source directory from this deployment
         run: |
           python - <<'PYCODE'
           import re
@@ -45,7 +45,7 @@ jobs:
           import urllib.request
           from pathlib import Path
 
-          route = '/sources/publisher/be-wbi/'
+          route = '/sources/publisher/ee-university-of-tartu/'
           local = (Path('website/dist') / route.strip('/') / 'index.html').read_bytes()
           marker, = re.findall(rb'data-index="([^"]+)"', local)
           for attempt in range(36):
@@ -67,30 +67,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          7a4e3855c40f7829da2a8f6cec1a8850ba8aa79b be-wbi
-          --website-revision 8024eddb61062678f797a9566efa99b85543e25f
+          a299896c272ebcaba418a3abaf8f66ff08871122 ee-university-of-tartu
+          --website-revision 5b4b8b9616d4815a3d874ec28878a9f9958ec0e1
           --output ${{ runner.temp }}/live-catalog-44796017283.json
-      - name: Verify Strasbourg detail publication
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: >-
-          python -B .github/qa/verify-live-catalog-44796017283.py
-          7a4e3855c40f7829da2a8f6cec1a8850ba8aa79b fr-universite-de-strasbourg-m1-admissions
-          --website-revision 8024eddb61062678f797a9566efa99b85543e25f
-          --output ${{ runner.temp }}/live-strasbourg.json
-      - name: Verify Luxembourg detail publication
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: >-
-          python -B .github/qa/verify-live-catalog-44796017283.py
-          7a4e3855c40f7829da2a8f6cec1a8850ba8aa79b lu-luxembourg-cooperation
-          --website-revision 8024eddb61062678f797a9566efa99b85543e25f
-          --output ${{ runner.temp }}/live-luxembourg.json
       - name: Verify every live source status, index and sitemap
         run: >-
           python -B .github/qa/verify-live-source-directory-44796017283.py
-          7a4e3855c40f7829da2a8f6cec1a8850ba8aa79b
-          --website-revision 8024eddb61062678f797a9566efa99b85543e25f
+          a299896c272ebcaba418a3abaf8f66ff08871122
+          --website-revision 5b4b8b9616d4815a3d874ec28878a9f9958ec0e1
           --output ${{ runner.temp }}/live-source-directory-44796017283.json
       - uses: actions/upload-artifact@v4
         with:
@@ -98,7 +82,5 @@ jobs:
           path: |
             ${{ runner.temp }}/live-catalog-44796017283.json
             ${{ runner.temp }}/live-source-directory-44796017283.json
-            ${{ runner.temp }}/live-strasbourg.json
-            ${{ runner.temp }}/live-luxembourg.json
           if-no-files-found: error
           retention-days: 7
