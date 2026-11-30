@@ -1,8 +1,8 @@
-name: Verify November 29 complete catalogue
+name: Verify November 30 complete catalogue
 
 on:
   push:
-    branches: [qa/live-audit-20261129]
+    branches: [qa/live-audit-20261130]
 
 permissions:
   contents: read
@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: b72f83fd8235d734489a972bae340531dfcb9335
+          ref: ba41596c9c5f93b7c2c71c11ff781046b182fdfb
           path: website
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-source
-          ref: 06a974df32d7c0b68de4d1ac7ec088226b6d40b0
+          ref: 79447301f9758bd1d0117c96e51b771474a4df78
           path: data-source
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -67,22 +67,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          06a974df32d7c0b68de4d1ac7ec088226b6d40b0 youth-for-europe
-          --website-revision b72f83fd8235d734489a972bae340531dfcb9335
+          79447301f9758bd1d0117c96e51b771474a4df78 youth-for-europe
+          --website-revision ba41596c9c5f93b7c2c71c11ff781046b182fdfb
           --output ${{ runner.temp }}/live-catalog-44796017283.json
       - name: Verify ENS detail publication
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          06a974df32d7c0b68de4d1ac7ec088226b6d40b0 fr-ens-paris-international-selection
-          --website-revision b72f83fd8235d734489a972bae340531dfcb9335
+          79447301f9758bd1d0117c96e51b771474a4df78 fr-ens-paris-international-selection
+          --website-revision ba41596c9c5f93b7c2c71c11ff781046b182fdfb
           --output ${{ runner.temp }}/live-ens.json
       - name: Verify every live source status, index and sitemap
         run: >-
           python -B .github/qa/verify-live-source-directory-44796017283.py
-          06a974df32d7c0b68de4d1ac7ec088226b6d40b0
-          --website-revision b72f83fd8235d734489a972bae340531dfcb9335
+          79447301f9758bd1d0117c96e51b771474a4df78
+          --website-revision ba41596c9c5f93b7c2c71c11ff781046b182fdfb
           --output ${{ runner.temp }}/live-source-directory-44796017283.json
       - uses: actions/upload-artifact@v4
         with:
