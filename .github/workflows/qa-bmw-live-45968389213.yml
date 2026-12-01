@@ -2,7 +2,7 @@ name: Verify FRSE news recovery live production
 
 on:
   push:
-    branches: [qa/live-frse-20261201]
+    branches: [qa/live-frse-details-20261201]
 
 permissions:
   contents: read
@@ -28,74 +28,8 @@ jobs:
           ref: 72aa2e7aa674e765e2dd1e4a6cb2b6d67aaf9dd2
           path: data-source
           persist-credentials: false
-      - name: Assert recovered call and excluded retrospective in the published source
-        run: |
-          python - <<'PYCODE'
-          import json
-          from pathlib import Path
-          rows = json.loads(Path('data-source/datas/pl-frse/data.json').read_text())
-          records = {row['id']: row for row in rows}
-          restored = records['dda548e3429eb264bd1fc0cd']
-          assert restored['deadline'] == '2027-01-15'
-          assert restored['url'] == 'https://www.frse.org.pl/aktualnosci/konkurs%C2%A0nasz-projekt-etwinning-2027'
-          assert '419724c7bcf102ca3a5a0563' not in records
-          metadata = json.loads(Path('data-source/datas/pl-frse/metadata.json').read_text())
-          assert metadata['status'] == 'success'
-          assert metadata['news_revalidation_version'] == 1
-          PYCODE
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Build the reviewed site against the exact published data
-        working-directory: website
-        env:
-          DATA_PATH: ${{ github.workspace }}/data-source/datas
-        run: npm run build
-      - name: Wait for the FRSE source directory from this deployment
-        run: |
-          python - <<'PYCODE'
-          import re
-          import time
-          import urllib.error
-          import urllib.request
-          from pathlib import Path
-
-          route = '/sources/publisher/pl-frse/'
-          local = (Path('website/dist') / route.strip('/') / 'index.html').read_bytes()
-          marker, = re.findall(rb'data-index="([^"]+)"', local)
-          for attempt in range(36):
-              url = 'https://youthopps.org' + route + '?deployment_check=' + str(time.time_ns())
-              req = urllib.request.Request(url, headers={'User-Agent': 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)', 'Cache-Control': 'no-cache'})
-              try:
-                  with urllib.request.urlopen(req, timeout=15) as response:
-                      if response.status == 200 and marker in response.read(2_000_000):
-                          break
-              except urllib.error.HTTPError as error:
-                  if error.code not in {404, 429, 502, 503, 504}:
-                      raise
-              time.sleep(20)
-          else:
-              raise RuntimeError('Timed out waiting for the expected published source index')
-          PYCODE
-      - name: Compare published site to the exact data revision
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: >-
-          python -B .github/qa/verify-live-catalog-44796017283.py
-          72aa2e7aa674e765e2dd1e4a6cb2b6d67aaf9dd2 pl-frse
-          --website-revision d6c180f629c3edcf7d16e90ea8d7561cef722d02
-          --output ${{ runner.temp }}/live-catalog-44796017283.json
-      - name: Verify every live source status, index and sitemap
-        run: >-
-          python -B .github/qa/verify-live-source-directory-44796017283.py
-          72aa2e7aa674e765e2dd1e4a6cb2b6d67aaf9dd2
-          --website-revision d6c180f629c3edcf7d16e90ea8d7561cef722d02
-          --output ${{ runner.temp }}/live-source-directory-44796017283.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: live-catalog-44796017283
-          path: |
-            ${{ runner.temp }}/live-catalog-44796017283.json
-            ${{ runner.temp }}/live-source-directory-44796017283.json
-          if-no-files-found: error
-          retention-days: 7
+      - name: Verify every one of the 53 actual FRSE detail pages
+        run: python -B .github/qa/frse537-all-live-details.py
