@@ -1,8 +1,8 @@
-name: Verify Denmark Fulbright production
+name: Verify December 1 live production
 
 on:
   push:
-    branches: [qa/live-denmark-20261130]
+    branches: [qa/live-audit-20261201]
 
 permissions:
   contents: read
@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: 61dab8e5c8a1dadfff76944a6e6897160be2dba0
+          ref: 55362be41092b5bbea8eed8e17d42f1431eb9280
           path: website
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-source
-          ref: 46da41def9a9e0f91337f8f391a4a91722260e35
+          ref: 0a7f8013c29eb4ff5bdba55c757f05c8543a9849
           path: data-source
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -67,14 +67,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          46da41def9a9e0f91337f8f391a4a91722260e35 dk-fulbright-center
-          --website-revision 61dab8e5c8a1dadfff76944a6e6897160be2dba0
+          0a7f8013c29eb4ff5bdba55c757f05c8543a9849 dk-fulbright-center
+          --website-revision 55362be41092b5bbea8eed8e17d42f1431eb9280
           --output ${{ runner.temp }}/live-catalog-44796017283.json
       - name: Verify every live source status, index and sitemap
         run: >-
           python -B .github/qa/verify-live-source-directory-44796017283.py
-          46da41def9a9e0f91337f8f391a4a91722260e35
-          --website-revision 61dab8e5c8a1dadfff76944a6e6897160be2dba0
+          0a7f8013c29eb4ff5bdba55c757f05c8543a9849
+          --website-revision 55362be41092b5bbea8eed8e17d42f1431eb9280
           --output ${{ runner.temp }}/live-source-directory-44796017283.json
       - uses: actions/upload-artifact@v4
         with:

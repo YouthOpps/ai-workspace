@@ -123,6 +123,7 @@ report = {
     'public_directory_sources': len(cards),
     'public_source_search_indexes': len(source_counts),
     'public_source_sitemaps': sum('/sitemap-source-' in url for url in sitemap_counts),
+    'source_index_counts': source_counts,
     'source_status_counts': dict(Counter(data['status'] for data in cards.values())),
     'public_fail_sources': {source: {**data, 'visible_records': source_counts.get(source)}
                             for source, data in cards.items() if data['status'] == 'fail'},
