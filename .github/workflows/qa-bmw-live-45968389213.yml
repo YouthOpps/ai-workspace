@@ -1,8 +1,8 @@
-name: Verify December 2 live production
+name: Verify Belgium closed-cycle recovery live production
 
 on:
   push:
-    branches: [qa/live-audit-20261202]
+    branches: [qa/live-belgium-20261202]
 
 permissions:
   contents: read
@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: 69d7e7b07569f9a9031fbd4c27fe83ef7fdfc637
+          ref: cd751c8ea5397e89fce4e2f7a9f17bb39147f8cf
           path: website
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-source
-          ref: 63b27a8e0c1f14597f2e971732bb108664c9e6a3
+          ref: 21c87f9edc6e1af3e85e72bbbdb44994c58fb642
           path: data-source
           persist-credentials: false
       - name: Assert recovered call and excluded retrospective in the published source
@@ -51,7 +51,7 @@ jobs:
         env:
           DATA_PATH: ${{ github.workspace }}/data-source/datas
         run: npm run build
-      - name: Wait for the FRSE source directory from this deployment
+      - name: Wait for the Belgium source directory from this deployment
         run: |
           python - <<'PYCODE'
           import re
@@ -60,7 +60,7 @@ jobs:
           import urllib.request
           from pathlib import Path
 
-          route = '/sources/publisher/pl-frse/'
+          route = '/sources/publisher/be-fulbright-belgium-luxembourg/'
           local = (Path('website/dist') / route.strip('/') / 'index.html').read_bytes()
           marker, = re.findall(rb'data-index="([^"]+)"', local)
           for attempt in range(36):
@@ -82,14 +82,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          63b27a8e0c1f14597f2e971732bb108664c9e6a3 pl-frse cy-onek-youth-funds
-          --website-revision 69d7e7b07569f9a9031fbd4c27fe83ef7fdfc637
+          21c87f9edc6e1af3e85e72bbbdb44994c58fb642 be-fulbright-belgium-luxembourg
+          --all-source-details
+          --website-revision cd751c8ea5397e89fce4e2f7a9f17bb39147f8cf
           --output ${{ runner.temp }}/live-catalog-44796017283.json
       - name: Verify every live source status, index and sitemap
         run: >-
           python -B .github/qa/verify-live-source-directory-44796017283.py
-          63b27a8e0c1f14597f2e971732bb108664c9e6a3
-          --website-revision 69d7e7b07569f9a9031fbd4c27fe83ef7fdfc637
+          21c87f9edc6e1af3e85e72bbbdb44994c58fb642
+          --website-revision cd751c8ea5397e89fce4e2f7a9f17bb39147f8cf
           --output ${{ runner.temp }}/live-source-directory-44796017283.json
       - uses: actions/upload-artifact@v4
         with:

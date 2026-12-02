@@ -20,6 +20,7 @@ parser.add_argument('pin')
 parser.add_argument('sources', nargs='+')
 parser.add_argument('--output', required=True)
 parser.add_argument('--website-revision', required=True)
+parser.add_argument('--all-source-details', action='store_true')
 args = parser.parse_args()
 root = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
 repository = str(root / 'data-source')
@@ -151,7 +152,8 @@ for source in args.sources:
     for row in rows:
         assert '/opportunity/' + route_ids[row['id']] + '/' in report['routes']
     positions = sorted({0, len(rows) // 2, len(rows) - 1})
-    selected = rows if len(rows) <= 30 else [rows[position] for position in positions]
+    selected = (rows if args.all_source_details or len(rows) <= 30
+                else [rows[position] for position in positions])
     samples.extend(selected)
     source_results[source] = {'records': len(ids), 'source_index_exact': True,
                               'global_index_exact': True,
@@ -162,6 +164,8 @@ for source in args.sources:
 def check_detail(row):
     body = html.unescape(fetch('/opportunity/' + route_ids[row['id']] + '/').decode())
     assert row['url'] in body and row['title'] in body, row['id']
+    if row.get('application_closed'):
+        assert row['summary'] in body, row['id']
 
 
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
