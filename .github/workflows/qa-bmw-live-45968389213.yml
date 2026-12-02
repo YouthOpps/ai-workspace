@@ -1,8 +1,8 @@
-name: Verify FRSE news recovery live production
+name: Verify December 2 live production
 
 on:
   push:
-    branches: [qa/live-frse-20261201]
+    branches: [qa/live-audit-20261202]
 
 permissions:
   contents: read
@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: d6c180f629c3edcf7d16e90ea8d7561cef722d02
+          ref: 69d7e7b07569f9a9031fbd4c27fe83ef7fdfc637
           path: website
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-source
-          ref: 72aa2e7aa674e765e2dd1e4a6cb2b6d67aaf9dd2
+          ref: 63b27a8e0c1f14597f2e971732bb108664c9e6a3
           path: data-source
           persist-credentials: false
       - name: Assert recovered call and excluded retrospective in the published source
@@ -82,14 +82,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          72aa2e7aa674e765e2dd1e4a6cb2b6d67aaf9dd2 pl-frse
-          --website-revision d6c180f629c3edcf7d16e90ea8d7561cef722d02
+          63b27a8e0c1f14597f2e971732bb108664c9e6a3 pl-frse cy-onek-youth-funds
+          --website-revision 69d7e7b07569f9a9031fbd4c27fe83ef7fdfc637
           --output ${{ runner.temp }}/live-catalog-44796017283.json
       - name: Verify every live source status, index and sitemap
         run: >-
           python -B .github/qa/verify-live-source-directory-44796017283.py
-          72aa2e7aa674e765e2dd1e4a6cb2b6d67aaf9dd2
-          --website-revision d6c180f629c3edcf7d16e90ea8d7561cef722d02
+          63b27a8e0c1f14597f2e971732bb108664c9e6a3
+          --website-revision 69d7e7b07569f9a9031fbd4c27fe83ef7fdfc637
           --output ${{ runner.temp }}/live-source-directory-44796017283.json
       - uses: actions/upload-artifact@v4
         with:
