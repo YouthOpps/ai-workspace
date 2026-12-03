@@ -1,8 +1,8 @@
-name: Verify December 3 recovered production
+name: Verify December 3 expiry cleanup production
 
 on:
   push:
-    branches: [qa/live-recovery-20261203]
+    branches: [qa/live-expiry-20261203]
 
 permissions:
   contents: read
@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: e399305b8e1db93891a0ecb76cc11bd8d3d7a6e9
+          ref: 605d4a56b83bc83631d8416ffd3f11d405d236c7
           path: website
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-source
-          ref: 98115327992c472a209575116785e58d8fc33966
+          ref: c2547e33cb8ffa49a0d5a8bfe4c2afa6dc045fb2
           path: data-source
           persist-credentials: false
       - name: Assert recovered call and excluded retrospective in the published source
@@ -82,21 +82,83 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          98115327992c472a209575116785e58d8fc33966 be-fulbright-belgium-luxembourg cy-onek-youth-funds fr-campus-france ee-taltech pl-fulbright-poland
+          c2547e33cb8ffa49a0d5a8bfe4c2afa6dc045fb2 be-fulbright-belgium-luxembourg youth-for-europe
           --all-source-details
-          --website-revision e399305b8e1db93891a0ecb76cc11bd8d3d7a6e9
+          --website-revision 605d4a56b83bc83631d8416ffd3f11d405d236c7
           --output ${{ runner.temp }}/live-catalog-44796017283.json
       - name: Verify every live source status, index and sitemap
         run: >-
           python -B .github/qa/verify-live-source-directory-44796017283.py
-          98115327992c472a209575116785e58d8fc33966
-          --website-revision e399305b8e1db93891a0ecb76cc11bd8d3d7a6e9
+          c2547e33cb8ffa49a0d5a8bfe4c2afa6dc045fb2
+          --website-revision 605d4a56b83bc83631d8416ffd3f11d405d236c7
           --output ${{ runner.temp }}/live-source-directory-44796017283.json
+      - name: Verify removed expired routes and count retained archive records
+        env:
+          OUTPUT_PATH: ${{ runner.temp }}/live-expiry-proof.json
+        run: |
+          python - <<'PYCODE'
+          import datetime
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          rows = []
+          for path in Path('data-source/datas').glob('*/data.json'):
+              rows.extend(json.loads(path.read_text()))
+          ids = {row['id'] for row in rows}
+          removed = [
+              'be-fulbright-belgium-luxembourg-64-graduate-study',
+              'be-fulbright-belgium-luxembourg-64-international-legal-studies',
+              'youth-for-europe-97980',
+          ]
+          now = datetime.datetime.now(datetime.timezone.utc)
+          expired = {}
+          for row in rows:
+              value = row.get('deadline')
+              if not value:
+                  continue
+              try:
+                  if len(value) == 10:
+                      boundary = datetime.datetime.fromisoformat(value).replace(
+                          tzinfo=datetime.timezone(datetime.timedelta(hours=-12)))
+                      boundary += datetime.timedelta(days=1)
+                  else:
+                      boundary = datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
+                      if boundary.tzinfo is None:
+                          continue
+              except ValueError:
+                  continue
+              if now > boundary:
+                  expired[row['source']] = expired.get(row['source'], 0) + 1
+          statuses = {}
+          for identity in removed:
+              assert identity not in ids, identity
+              route = '/opportunity/' + identity + '/'
+              assert not (Path('website/dist') / route.strip('/') / 'index.html').exists()
+              req = urllib.request.Request('https://youthopps.org' + route + '?expiry_check=' + str(time.time_ns()),
+                  headers={'User-Agent': 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)', 'Cache-Control': 'no-cache'})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      raise AssertionError((identity, response.status))
+              except urllib.error.HTTPError as error:
+                  assert error.code == 404, (identity, error.code)
+                  statuses[identity] = error.code
+          proof = {'checked_at': now.isoformat(), 'data_pin': 'c2547e33cb8ffa49a0d5a8bfe4c2afa6dc045fb2',
+              'records': len(rows), 'removed_route_statuses': statuses,
+              'expired_retained': sum(expired.values()), 'expired_sources': expired,
+              'publisher_requests': 0}
+          Path(os.environ['OUTPUT_PATH']).write_text(json.dumps(proof, indent=2))
+          print(json.dumps(proof, indent=2))
+          PYCODE
       - uses: actions/upload-artifact@v4
         with:
           name: live-catalog-44796017283
           path: |
             ${{ runner.temp }}/live-catalog-44796017283.json
             ${{ runner.temp }}/live-source-directory-44796017283.json
+            ${{ runner.temp }}/live-expiry-proof.json
           if-no-files-found: error
           retention-days: 7
