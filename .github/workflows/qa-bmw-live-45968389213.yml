@@ -1,8 +1,8 @@
-name: Verify December 3 live production
+name: Verify December 3 recovered production
 
 on:
   push:
-    branches: [qa/live-audit-20261203]
+    branches: [qa/live-recovery-20261203]
 
 permissions:
   contents: read
@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: d98d52a8cb6c7fdec402a3a042b2d28c585a7f29
+          ref: e399305b8e1db93891a0ecb76cc11bd8d3d7a6e9
           path: website
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-source
-          ref: a929dd2983fcd7049044ee65a56cb10392c99fde
+          ref: 98115327992c472a209575116785e58d8fc33966
           path: data-source
           persist-credentials: false
       - name: Assert recovered call and excluded retrospective in the published source
@@ -82,15 +82,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          a929dd2983fcd7049044ee65a56cb10392c99fde be-fulbright-belgium-luxembourg cy-onek-youth-funds
+          98115327992c472a209575116785e58d8fc33966 be-fulbright-belgium-luxembourg cy-onek-youth-funds fr-campus-france ee-taltech pl-fulbright-poland
           --all-source-details
-          --website-revision d98d52a8cb6c7fdec402a3a042b2d28c585a7f29
+          --website-revision e399305b8e1db93891a0ecb76cc11bd8d3d7a6e9
           --output ${{ runner.temp }}/live-catalog-44796017283.json
       - name: Verify every live source status, index and sitemap
         run: >-
           python -B .github/qa/verify-live-source-directory-44796017283.py
-          a929dd2983fcd7049044ee65a56cb10392c99fde
-          --website-revision d98d52a8cb6c7fdec402a3a042b2d28c585a7f29
+          98115327992c472a209575116785e58d8fc33966
+          --website-revision e399305b8e1db93891a0ecb76cc11bd8d3d7a6e9
           --output ${{ runner.temp }}/live-source-directory-44796017283.json
       - uses: actions/upload-artifact@v4
         with:
