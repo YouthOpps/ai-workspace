@@ -1,0 +1,215 @@
+name: Verify December 3 recovered sources production
+
+on:
+  push:
+    branches: [qa/live-recovery-final-20261203]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'YouthOpps/ai-workspace' && github.event.created && !github.event.deleted && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/youthopps.github.io
+          ref: 0ed23dc196424e61f2cacade075bbb6088153196
+          path: website
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/data-source
+          ref: f39588c5a377aa714dbffc7e60636c12fffc45f1
+          path: data-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/data-source
+          ref: c2547e33cb8ffa49a0d5a8bfe4c2afa6dc045fb2
+          path: baseline-data-source
+          persist-credentials: false
+      - name: Assert recovered call and excluded retrospective in the published source
+        run: |
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          rows = json.loads(Path('data-source/datas/pl-frse/data.json').read_text())
+          records = {row['id']: row for row in rows}
+          restored = records['dda548e3429eb264bd1fc0cd']
+          assert restored['deadline'] == '2027-01-15'
+          assert restored['url'] == 'https://www.frse.org.pl/aktualnosci/konkurs%C2%A0nasz-projekt-etwinning-2027'
+          assert '419724c7bcf102ca3a5a0563' not in records
+          metadata = json.loads(Path('data-source/datas/pl-frse/metadata.json').read_text())
+          assert metadata['status'] == 'success'
+          assert metadata['news_revalidation_version'] == 1
+          PYCODE
+      - name: Assert all three recovered sources and CERN 2027 link
+        run: |
+          python - <<'PYCODE'
+          import json
+          from pathlib import Path
+          import subprocess
+          gitlink = subprocess.check_output(['git', '-C', 'website', 'ls-tree', 'HEAD', 'data-source'], text=True).split()
+          assert gitlink[:3] == ['160000', 'commit', 'f39588c5a377aa714dbffc7e60636c12fffc45f1']
+          expected_success = {
+              'de-rausvonzuhaus': '2026-12-03T20:04:05.696Z',
+              'hr-study-in-croatia': '2026-12-03T20:08:16.845Z',
+              'cern-summer-studentships': '2026-12-03T20:02:09.330Z',
+          }
+          for source in expected_success:
+              metadata = json.loads((Path('data-source/datas') / source / 'metadata.json').read_text())
+              assert metadata['status'] == 'success', source
+              assert metadata.get('last_success_at') == expected_success[source], source
+          rows = json.loads(Path('data-source/datas/cern-summer-studentships/data.json').read_text())
+          records = {row['id']: row for row in rows}
+          assert set(records) == {'cern-summer-studentships-summ-2027', 'cern-summer-studentships-sum-openlab-2027'}
+          assert records['cern-summer-studentships-sum-openlab-2027']['url'] == 'https://careers.cern/jobs/cern-openlab-summer-student-programme-2027/'
+          PYCODE
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build the reviewed site against the exact published data
+        working-directory: website
+        env:
+          DATA_PATH: ${{ github.workspace }}/data-source/datas
+        run: npm run build
+      - name: Wait for the recovered Raus source directory from this deployment
+        run: |
+          python - <<'PYCODE'
+          import re
+          import time
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          route = '/sources/publisher/de-rausvonzuhaus/'
+          local = (Path('website/dist') / route.strip('/') / 'index.html').read_bytes()
+          marker, = re.findall(rb'data-index="([^"]+)"', local)
+          for attempt in range(36):
+              url = 'https://youthopps.org' + route + '?deployment_check=' + str(time.time_ns())
+              req = urllib.request.Request(url, headers={'User-Agent': 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)', 'Cache-Control': 'no-cache'})
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as response:
+                      if response.status == 200 and marker in response.read(2_000_000):
+                          break
+              except urllib.error.HTTPError as error:
+                  if error.code not in {404, 429, 502, 503, 504}:
+                      raise
+              time.sleep(20)
+          else:
+              raise RuntimeError('Timed out waiting for the expected published source index')
+          PYCODE
+      - name: Compare published site to the exact data revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -B .github/qa/verify-live-catalog-44796017283.py
+          f39588c5a377aa714dbffc7e60636c12fffc45f1 be-fulbright-belgium-luxembourg youth-for-europe de-rausvonzuhaus hr-study-in-croatia cern-summer-studentships
+          --all-source-details
+          --website-revision 0ed23dc196424e61f2cacade075bbb6088153196
+          --output ${{ runner.temp }}/live-catalog-44796017283.json
+      - name: Verify every live source status, index and sitemap
+        run: >-
+          python -B .github/qa/verify-live-source-directory-44796017283.py
+          f39588c5a377aa714dbffc7e60636c12fffc45f1
+          --website-revision 0ed23dc196424e61f2cacade075bbb6088153196
+          --output ${{ runner.temp }}/live-source-directory-44796017283.json
+      - name: Verify removed expired routes and count retained archive records
+        env:
+          OUTPUT_PATH: ${{ runner.temp }}/live-expiry-proof.json
+        run: |
+          python - <<'PYCODE'
+          import datetime
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+
+          rows = []
+          for path in Path('data-source/datas').glob('*/data.json'):
+              rows.extend(json.loads(path.read_text()))
+          ids = {row['id'] for row in rows}
+          removed = [
+              'be-fulbright-belgium-luxembourg-64-graduate-study',
+              'be-fulbright-belgium-luxembourg-64-international-legal-studies',
+              'youth-for-europe-97980',
+          ]
+          before_raus = json.loads(Path('baseline-data-source/datas/de-rausvonzuhaus/data.json').read_text())
+          after_raus = json.loads(Path('data-source/datas/de-rausvonzuhaus/data.json').read_text())
+          old_raus_ids = {row['id'] for row in before_raus}
+          new_raus_ids = {row['id'] for row in after_raus}
+          raus_removed = sorted(old_raus_ids - new_raus_ids)
+          removed.extend(raus_removed)
+          now = datetime.datetime.now(datetime.timezone.utc)
+          def is_expired(row):
+              value = row.get('deadline')
+              if not value:
+                  return False
+              try:
+                  if len(value) == 10:
+                      boundary = datetime.datetime.fromisoformat(value).replace(
+                          tzinfo=datetime.timezone(datetime.timedelta(hours=-12)))
+                      boundary += datetime.timedelta(days=1)
+                  else:
+                      boundary = datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
+                      if boundary.tzinfo is None:
+                          return False
+              except ValueError:
+                  return False
+              return now > boundary
+          expired = {}
+          for row in rows:
+              if is_expired(row):
+                  expired[row['source']] = expired.get(row['source'], 0) + 1
+          old_expired = {row['id']: row for row in before_raus if is_expired(row)}
+          current_raus = {row['id']: row for row in after_raus}
+          retained_prior_expired = {identity: {
+              'old_deadline': row.get('deadline'),
+              'new_deadline': current_raus[identity].get('deadline'),
+              'still_expired': is_expired(current_raus[identity]),
+          } for identity, row in old_expired.items() if identity in current_raus}
+          assert not any(is_expired(row) for row in after_raus), "Current Raus still has expired records"
+          assert not any(row["still_expired"] for row in retained_prior_expired.values()), "Retained Raus deadline is still expired"
+          statuses = {}
+          for identity in removed:
+              assert identity not in ids, identity
+              route = '/opportunity/' + identity + '/'
+              assert not (Path('website/dist') / route.strip('/') / 'index.html').exists()
+              req = urllib.request.Request('https://youthopps.org' + route + '?expiry_check=' + str(time.time_ns()),
+                  headers={'User-Agent': 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)', 'Cache-Control': 'no-cache'})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      raise AssertionError((identity, response.status))
+              except urllib.error.HTTPError as error:
+                  assert error.code == 404, (identity, error.code)
+                  statuses[identity] = error.code
+          proof = {'checked_at': now.isoformat(), 'data_pin': 'f39588c5a377aa714dbffc7e60636c12fffc45f1',
+              'records': len(rows), 'removed_route_statuses': statuses,
+              'raus_before_count': len(before_raus), 'raus_after_count': len(after_raus),
+              'raus_removed_ids': raus_removed, 'raus_added_ids': sorted(new_raus_ids - old_raus_ids),
+              'raus_preserved_ids': sorted(old_raus_ids & new_raus_ids),
+              'raus_old_expired_removed': sorted(set(old_expired) - new_raus_ids),
+              'raus_old_expired_retained': retained_prior_expired,
+              'expired_retained': sum(expired.values()), 'expired_sources': expired,
+              'expiry_count_rule': 'Conservative website rule: date-only deadlines end after the stated day in UTC-12; source-specific cleanup is verified separately',
+              'publisher_requests': 0}
+          Path(os.environ['OUTPUT_PATH']).write_text(json.dumps(proof, indent=2))
+          print(json.dumps(proof, indent=2))
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-catalog-44796017283
+          path: |
+            ${{ runner.temp }}/live-catalog-44796017283.json
+            ${{ runner.temp }}/live-source-directory-44796017283.json
+            ${{ runner.temp }}/live-expiry-proof.json
+          if-no-files-found: error
+          retention-days: 7
