@@ -1,0 +1,208 @@
+name: Verify December 4 YouthOpps live health
+on:
+  push:
+    branches: [qa/live-audit-20261204]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'YouthOpps/ai-workspace' && github.event.created && !github.event.deleted && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/youthopps.github.io
+          ref: 23e7e43fe1c5a0a4ccb1a4614b4d450046c37f03
+          path: website
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/data-source
+          ref: 3851702ec5c391feac885dcd4fd73ec51ecd594e
+          path: data-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/data-source
+          ref: f39588c5a377aa714dbffc7e60636c12fffc45f1
+          path: baseline-data-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the immutable website data cursor
+        run: |
+          python - <<'PYCODE'
+          import subprocess
+          cursor = subprocess.check_output(['git', '-C', 'website', 'ls-tree', 'HEAD', 'data-source'], text=True).split()
+          assert cursor[:3] == ['160000', 'commit', '3851702ec5c391feac885dcd4fd73ec51ecd594e']
+          PYCODE
+      - name: Build the exact current website snapshot
+        working-directory: website
+        env:
+          DATA_PATH: ${{ github.workspace }}/data-source/datas
+        run: npm run build
+      - name: Verify complete live catalogue and requested source details
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -B .github/qa/verify-live-catalog-44796017283.py
+          3851702ec5c391feac885dcd4fd73ec51ecd594e
+          nestle ibm se-arbetsformedlingen-jobsearch be-wbi dk-university-of-copenhagen
+          hu-fulbright-hungary at-university-of-vienna yildiz-pladis-careers pl-frse
+          dk-fulbright-center de-bmw-group de-rausvonzuhaus hr-study-in-croatia
+          cern-summer-studentships
+          --website-revision 23e7e43fe1c5a0a4ccb1a4614b4d450046c37f03
+          --output ${{ runner.temp }}/dec04-live-catalog.json
+      - name: Verify every source status, source index and sitemap including empty FEBA
+        run: >-
+          python -B .github/qa/verify-live-source-directory-44796017283.py
+          3851702ec5c391feac885dcd4fd73ec51ecd594e
+          --website-revision 23e7e43fe1c5a0a4ccb1a4614b4d450046c37f03
+          --output ${{ runner.temp }}/dec04-live-source-directory.json
+      - name: Explain changed records and retained expiry at the actual check time
+        env:
+          OUTPUT_PATH: ${{ runner.temp }}/dec04-live-delta.json
+        run: |
+          python - <<'PYCODE'
+          import concurrent.futures
+          import datetime
+          import html
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import time
+          import urllib.error
+          import urllib.request
+          from urllib.parse import urlsplit
+
+          baseline_pin = 'f39588c5a377aa714dbffc7e60636c12fffc45f1'
+          current_pin = '3851702ec5c391feac885dcd4fd73ec51ecd594e'
+          now = datetime.datetime.now(datetime.timezone.utc)
+
+          def load(root):
+              rows = []
+              metadata = {}
+              for path in sorted(Path(root, 'datas').glob('*/data.json')):
+                  part = json.loads(path.read_text())
+                  rows.extend(part)
+                  metadata[path.parent.name] = json.loads((path.parent / 'metadata.json').read_text())
+              records = {row['id']: row for row in rows}
+              assert len(records) == len(rows)
+              return records, metadata
+
+          before, before_metadata = load('baseline-data-source')
+          after, after_metadata = load('data-source')
+          assert len(before) == 9855
+          ignored = {'created_at', 'updated_at', 'first_seen_at', 'last_seen_at', 'last_checked_at'}
+
+          def material(row):
+              return {key: value for key, value in row.items() if key not in ignored}
+
+          def expired(row):
+              value = row.get('deadline')
+              if not value:
+                  return False
+              try:
+                  if len(value) == 10:
+                      boundary = datetime.datetime.fromisoformat(value).replace(
+                          tzinfo=datetime.timezone(datetime.timedelta(hours=-12)))
+                      boundary += datetime.timedelta(days=1)
+                  else:
+                      boundary = datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
+                      if boundary.tzinfo is None:
+                          return False
+              except ValueError:
+                  return False
+              return now > boundary
+
+          added = sorted(after.keys() - before.keys())
+          removed = sorted(before.keys() - after.keys())
+          changed = {identity: sorted(key for key in set(before[identity]) | set(after[identity])
+                      if key not in ignored and before[identity].get(key) != after[identity].get(key))
+                     for identity in sorted(before.keys() & after.keys())
+                     if material(before[identity]) != material(after[identity])}
+          created_changed = [identity for identity in before.keys() & after.keys()
+                             if before[identity].get('created_at') != after[identity].get('created_at')
+                             or before[identity].get('first_seen_at') != after[identity].get('first_seen_at')]
+          expired_by_source = {}
+          for row in after.values():
+              if expired(row):
+                  expired_by_source[row['source']] = expired_by_source.get(row['source'], 0) + 1
+          source_counts = {}
+          for source in sorted(set(before_metadata) | set(after_metadata)):
+              old = sum(row['source'] == source for row in before.values())
+              new = sum(row['source'] == source for row in after.values())
+              if old != new:
+                  source_counts[source] = {'before': old, 'after': new}
+
+          build = Path('website/scripts/build.mjs').resolve()
+          all_ids = sorted(set(added) | set(removed) | set(changed))
+          routes = json.loads(subprocess.check_output([
+              'node', '--input-type=module', '-e',
+              "import {slug} from 'file://" + str(build) + "';"
+              "let text='';for await(const x of process.stdin)text+=x;"
+              "console.log(JSON.stringify(Object.fromEntries(JSON.parse(text).map(id=>[id,slug(id)]))));"
+          ], input=json.dumps(all_ids).encode()))
+
+          class SameSiteRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  parsed = urlsplit(newurl)
+                  assert parsed.scheme == "https" and parsed.hostname == "youthopps.org", newurl
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+          def read_live(identity):
+              path = '/opportunity/' + routes[identity] + '/'
+              req = urllib.request.Request('https://youthopps.org' + path + '?health=' + str(time.time_ns()),
+                  headers={'User-Agent': 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)', 'Cache-Control': 'no-cache'})
+              try:
+                  with urllib.request.build_opener(SameSiteRedirect()).open(req, timeout=30) as response:
+                      assert response.status == 200
+                      assert identity in after, (identity, 'Removed route still served')
+                      body = html.unescape(response.read().decode())
+                      assert after[identity]['title'] in body and after[identity]['url'] in body, identity
+                      return identity, 200
+              except urllib.error.HTTPError as error:
+                  assert identity in removed and error.code == 404, (identity, error.code)
+                  return identity, 404
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+              actual_routes = dict(pool.map(read_live, all_ids))
+
+          special = ['nestle', 'ibm', 'se-arbetsformedlingen-jobsearch', 'be-wbi',
+                     'dk-university-of-copenhagen', 'bg-feba-alumni', 'hu-fulbright-hungary',
+                     'at-university-of-vienna', 'yildiz-pladis-careers', 'pl-frse',
+                     'dk-fulbright-center', 'de-bmw-group', 'de-rausvonzuhaus',
+                     'hr-study-in-croatia', 'cern-summer-studentships']
+          requested = {source: {key: after_metadata[source].get(key) for key in
+                       ('status', 'record_count', 'last_attempt_at', 'last_success_at', 'last_checked_at')}
+                       for source in special}
+          proof = {
+              'checked_at': now.isoformat(), 'baseline_data': baseline_pin, 'current_data': current_pin,
+              'baseline_records': len(before), 'records': len(after), 'added_ids': added,
+              'removed_ids': removed, 'removed_known_expired': [identity for identity in removed if expired(before[identity])],
+              'removed_without_known_expiry': [identity for identity in removed if not expired(before[identity])],
+              'material_changed_fields': changed, 'created_or_first_seen_changed': sorted(created_changed),
+              'source_count_changes': source_counts, 'expired_retained': sum(expired_by_source.values()),
+              'expired_sources': expired_by_source, 'actual_changed_detail_and_removed_statuses': actual_routes,
+              'requested_sources': requested, 'publisher_requests': 0,
+              'expiry_rule': 'Date-only deadlines end after the stated day in UTC-12; no inferred expiry for missing dates.',
+          }
+          Path(os.environ['OUTPUT_PATH']).write_text(json.dumps(proof, indent=2))
+          print(json.dumps({key: value for key, value in proof.items() if key not in
+                           ('material_changed_fields', 'actual_changed_detail_and_removed_statuses')}, indent=2))
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dec04-live-health
+          path: |
+            ${{ runner.temp }}/dec04-live-catalog.json
+            ${{ runner.temp }}/dec04-live-source-directory.json
+            ${{ runner.temp }}/dec04-live-delta.json
+          if-no-files-found: error
+          retention-days: 7
