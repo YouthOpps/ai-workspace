@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "c5ed068cdbbb96020168deecbb33179374921da80e1c2cfd884a924e845b45c7",
+  "artifact_expired_now": true,
+  "artifact_id": 14712583487,
+  "custody": "Retained genuine ZIP matched to immutable original authenticated job upload log; no substitute artifact or fabricated response.",
+  "job_id": 136893489358,
+  "run_id": 44919915144,
+  "size_in_bytes": 228678,
+  "upload_log_sha256": "93043e270c10064aaef469487f281804bec41a9677ba250af05c121bda2a08f5"
+}

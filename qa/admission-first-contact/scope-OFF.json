@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "2ca1f965cf499438a0b3b71cd50eb5026ad0eb0edb4129becc6c505d506a5dba",
+  "sources": {
+    "unilever260us": {
+      "env_prefix": "UNILEVER260US",
+      "foundation_sha256": "0ef30ff984f40b331efb3545448ba4bdfbff3f6e3b73d79752f03e0c19185478",
+      "history_sha256": "14493fdf61fa46d7aa0302530c7ddb3bf1a77f9ce85a45b3a97e6f8362beb1ea",
+      "issue": 260,
+      "urls": [
+        "https://careers.unilever.com/robots.txt",
+        "https://careers.unilever.com/en/location/united-states-jobs/34155/6252001/2"
+      ]
+    }
+  }
+}
