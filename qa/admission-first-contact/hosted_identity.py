@@ -524,7 +524,11 @@ def verify_latest_predecessor():
             and result["requests"] == [], "Newest state transfer differs")
 
 
-def verify_family_inventory(current_workflow):
+class InventoryChanged(IdentityFailure):
+    """Only workflow total drift permits a bounded complete inventory rescan."""
+
+
+def verify_family_inventory_once(current_workflow):
     """Reject additional known Salesforce owners in either canonical repository."""
     expected = {
         (REPOSITORY, 442372663): (
@@ -545,7 +549,6 @@ def verify_family_inventory(current_workflow):
             require(type(value.get("total_count")) is int, "Unknown workflow total")
             if total is None:
                 total = value["total_count"]
-            require(total == value["total_count"], "Workflow inventory changed during scan")
             for row in rows:
                 identifier = row.get("id")
                 require(type(identifier) is int and identifier not in identifiers,
@@ -555,13 +558,33 @@ def verify_family_inventory(current_workflow):
                 words = str(row.get("name", "")) + " " + str(row.get("path", ""))
                 if any(word in words.casefold() for word in ("salesforce", "futureforce")):
                     require(identity not in observed, "Duplicate family workflow")
+                    require(identity in expected and expected[identity] ==
+                            (row.get("path"), row.get("state")),
+                            "Unreviewed source-family workflow owner")
                     observed[identity] = (row.get("path"), row.get("state"))
+            if total != value["total_count"]:
+                raise InventoryChanged("Workflow inventory changed during scan", {
+                    "repository": repository, "page": page, "expected_total": total,
+                    "observed_total": value["total_count"],
+                })
             if len(rows) < 100:
                 break
         else:
             raise RuntimeError("Incomplete family workflow pagination")
         require(len(identifiers) == total, "Incomplete workflow inventory")
     require(observed == expected, "Unreviewed source-family workflow owner")
+
+
+def verify_family_inventory(current_workflow):
+    """Restart both complete inventories only for unrelated count drift."""
+    for attempt in range(3):
+        try:
+            verify_family_inventory_once(current_workflow)
+            return
+        except InventoryChanged:
+            if attempt == 2:
+                raise
+            time.sleep(2)
 
 
 def verify_run(source):

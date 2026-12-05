@@ -1,6 +1,6 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": true,
+  "enabled": false,
   "reviewer_sha256": "1d9843e873a4486159a2567af67e339e0d95c35c026ffd3baf6ccc75b84dac25",
   "sources": {
     "salesforce558redirect": {

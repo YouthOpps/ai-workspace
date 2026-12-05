@@ -21,3 +21,8 @@ monotonic expiry and immutable local custody are checked. Expiry is latched
 closed while settlement and evidence capture remain possible. No GitHub
 polling deadline is discarded or bypassed by another request. The scope does
 not authorize concurrent changes to its frozen producer/owner/grant controls.
+
+Unrelated workflow count drift can restart both complete repository inventories
+at most three times. Unknown source owners, changed owner paths or states,
+duplicates and incomplete inventories fail immediately; no partial inventory
+is accepted. Every retry still honors GitHub polling deadlines and the lease.
