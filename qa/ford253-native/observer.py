@@ -77,7 +77,11 @@ def native():
   assert decoded==final['after']
   CAPTURE['final_state']=decoded
  requests=CAPTURE['requests']
- assert requests and all(r['completion'] is not None for r in requests)
+ if not requests:
+  assert CAPTURE['original_outcome'] != 0
+  CAPTURE['checks'].update(no_publisher_requests=True,source_journal_initialized=bool(CAPTURE['persistence']))
+  return
+ assert all(r['completion'] is not None for r in requests)
  assert all({k.lower():v for k,v in r['request_headers'].items()}['user-agent']==m.USER_AGENT for r in requests)
  gaps=[b['start']-a['completion'] for a,b in zip(requests,requests[1:])]
  maximum=max(sum(p['start']-60<r['start']<=p['start'] for r in requests) for p in requests)

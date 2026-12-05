@@ -1,10 +1,10 @@
 {
-  "pipeline_sha": "fa8e3bc4a48c1de7b784d0815a8442ca19fae34c",
+  "pipeline_sha": "e37366538984e88559dfd3435e01d5b7398eea5d",
   "website_sha": "b1dce1c2af7b808e129b4605739aaade6fe4ffc4",
   "source_files": {
-    "adapter.py": "1275a9674483109984a043b0a10ef8469eb2b4180f2deb53453c3e1ea51f7f22",
+    "adapter.py": "b01535974b3d9aa7f4a4ee51fdf5db5f64e5109e2d98e2456f35123999447bb8",
     "test_adapter.py": "433d9374a522b230de8f3f8d11e2258cc5167d57fd8b02921aaa61434df289b8",
-    "README.md": "9b93e1585e687143c72c1d794dc258fbe3e525e90cd16fc0712951cef2f8c85d"
+    "README.md": "daddbf14466091587a9000ae99e85b4beee327ad136d7d117e1c7e553a5fef20"
   },
   "publication": false,
   "original_test": "adapters/us-ford/test_adapter.py",

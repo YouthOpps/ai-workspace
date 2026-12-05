@@ -1,7 +1,7 @@
-name: QA Ford complete native2 253 Dec05
+name: QA Ford complete native3 253 Dec05
 on:
   push:
-    branches: [qa/ford-native2-253-dec05]
+    branches: [qa/ford-native3-253-dec05]
 permissions:
   contents: read
   actions: read
@@ -14,7 +14,7 @@ jobs:
   collect:
     if: >-
       github.repository == 'YouthOpps/ai-workspace' &&
-      github.ref == 'refs/heads/qa/ford-native2-253-dec05' &&
+      github.ref == 'refs/heads/qa/ford-native3-253-dec05' &&
       github.event.created == true &&
       github.event.deleted == false &&
       github.run_attempt == 1
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-pipeline
-          ref: fa8e3bc4a48c1de7b784d0815a8442ca19fae34c
+          ref: e37366538984e88559dfd3435e01d5b7398eea5d
           path: data-pipeline
           persist-credentials: false
       - uses: actions/checkout@v4
