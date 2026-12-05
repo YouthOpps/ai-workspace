@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "ebcb7625d3a0c7d0fef439f863709e485d253896895ae546b8a0334fd4df4146",
+  "sources": {
+    "databricks567": {
+      "env_prefix": "DATABRICKS567",
+      "foundation_sha256": "a7f3bdcb6b8a7121fd1146ccbf04f352f5cce56efe3929f10359ca635ff1f718",
+      "history_sha256": "081b88d38da56ca6dbc6142b196bc4d362c215bd4bcfeedd7de66a5b9f0f8e6b",
+      "issue": 567,
+      "urls": [
+        "https://www.databricks.com/robots.txt",
+        "https://www.databricks.com/company/careers/open-positions"
+      ]
+    }
+  }
+}
