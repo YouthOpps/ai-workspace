@@ -5,7 +5,7 @@
     "qualcomm235": {
       "env_prefix": "QUALCOMM235",
       "foundation_sha256": "96be1a09eb565bb7d76c514ef1a3573796004c6c1a55eb34488bceb38fc3b2d4",
-      "history_sha256": "185c3dc5254b1918381dfa15a5c083dbf132f47ccd0b7edfdaf127cd5a9811f9",
+      "history_sha256": "fe9df1f04e3ba6d124322b0524a1803da83f109689ff35dd9287cecb025b5d9d",
       "issue": 235,
       "urls": [
         "https://careers.qualcomm.com/robots.txt",
