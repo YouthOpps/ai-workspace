@@ -1,0 +1,17 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "273736852e04e01d948a251f2855b918dec3d0638443c03f2e61f2c0cf048be6",
+  "sources": {
+    "ford253": {
+      "env_prefix": "FORD253",
+      "foundation_sha256": "e1d2559d7448f70b6a3f3a17a79b5ee47f62c76f7ae2785a6097463a094868c7",
+      "history_sha256": "531ec5a39b8a6ecefdf41f6bce682524cc1b900eb76837bb3fb45bd4e2e3d2ba",
+      "issue": 253,
+      "urls": [
+        "https://www.careers.ford.com/robots.txt",
+        "https://www.careers.ford.com/en/search-jobs/results?CurrentPage=2&RecordsPerPage=15&Keywords=intern&SearchResultsModuleName=Section+6+-+Search+Results+List&SearchFiltersModuleName=Section+6+-+Search+Filters",
+        "https://www.careers.ford.com/en/job/long-beach/cae-engineer-early-career-program-advanced-ev/48560/102781971680"
+      ]
+    }
+  }
+}
