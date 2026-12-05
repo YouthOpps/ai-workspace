@@ -421,7 +421,7 @@ def verify_approval(scope, scope_sha256):
         if len(rows) < 100:
             break
     else:
-        raise RuntimeError("Incomplete approval comment pagination")
+        raise IdentityFailure("Incomplete approval comment pagination", {})
     require(len(matches) == 1, "Expected exactly one pre-run unedited maintainer grant")
     return matches[0]
 
