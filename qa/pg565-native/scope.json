@@ -1,0 +1,13 @@
+{
+  "pipeline_sha": "54ad220611b7ad73d76ebfe56a3749c5e090a7c1",
+  "website_sha": "b1dce1c2af7b808e129b4605739aaade6fe4ffc4",
+  "source_files": {
+    "adapter.py": "f8d645f08bb59ceede54e30972e036f6e2a015725dda3466cd77005d8c8571af",
+    "test_adapter.py": "8bf1cc204b53d78bb7af7f20da302b696538547e52da8b952db91c41278205e8",
+    "README.md": "7fa8084e8a2a1b0ed04107894a6932098c598921e3c6abd67bd57d1082f878e1"
+  },
+  "publication": false,
+  "original_test": "adapters/procter-gamble/test_adapter.py",
+  "complete_scope": "Complete advertised US sitemap, all explicitly student/graduate candidates, independent JSON-LD location and identity.",
+  "predecessor_state_sha256": "970a6ef159a3bbcee6a0aad0cc76a6bec1f26e1b55a6e368c4918bed4dcdc2e1"
+}
