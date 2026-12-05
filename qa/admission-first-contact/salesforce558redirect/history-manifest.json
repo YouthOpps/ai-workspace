@@ -114,7 +114,7 @@
     "workflow": ".github/workflows/qa-salesforce-robots-redirect-558.yml",
     "workflow_id": 442410938
   },
-  "pipeline_inventory_revision": "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59",
+  "pipeline_inventory_revision": "e6e2599f9dabc8eb1ed0ba4f3110e39f8d7f590c",
   "prior_control_deferral": {
     "endpoint": "/repos/YouthOpps/data-pipeline/git/ref/heads/main",
     "retry_at": 1796507054.165053
