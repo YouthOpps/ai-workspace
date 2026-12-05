@@ -122,7 +122,7 @@ def polling_binding():
     """Same hosted job/authentication and boot; no credential leaves memory."""
     token = hashlib.sha256(os.environ["GITHUB_TOKEN"].encode()).hexdigest()
     names = ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
-             "GITHUB_SHA", "GITHUB_WORKFLOW_REF")
+             "GITHUB_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_JOB")
     return {"auth": token, "job": {name: os.environ.get(name) for name in names},
             "boot": hashlib.sha256(Path("/proc/sys/kernel/random/boot_id").read_bytes()).hexdigest()}
 
