@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "reviewer_sha256": "dd3612d1e6de3c1ead4cd605b3c2a36219e8a1de318734fd8eb9c8694ea635a2",
+  "sources": {
+    "amd233": {
+      "env_prefix": "AMD233",
+      "foundation_sha256": "797ee42fb588a15b799be9d48d6c5662816a77d99cda4374272156203de02722",
+      "history_sha256": "0ae0524e32b23ebf467a4ca5ab6c23055a5f49674c691902fc8f890425e5acbe",
+      "issue": 233,
+      "urls": [
+        "https://careers.amd.com/robots.txt",
+        "https://careers.amd.com/api/jobs?page=1&categories=Student%20%2F%20Intern%20%2F%20Temp&country=United%20States&internal=false",
+        "https://careers.amd.com/api/jobs?page=1&tags1=Yes&country=United%20States&internal=false"
+      ]
+    }
+  }
+}
