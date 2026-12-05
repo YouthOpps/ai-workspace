@@ -59,7 +59,8 @@ def control_json(repository, path):
         repository == REPOSITORY and re.fullmatch(r"/actions/[a-zA-Z0-9/?=_&%-]+", path)
         or repository == PIPELINE and (
             path == "/git/ref/heads/main"
-            or re.fullmatch(rf"/issues/{ISSUE}/comments\?per_page=100&page=[1-5]", path)))
+            or re.fullmatch(rf"/issues/{ISSUE}/comments\?per_page=100&page=[1-5]", path)
+            or re.fullmatch(r"/actions/workflows\?per_page=100&page=[1-9][0-9]*", path)))
     require(allowed, "Unreviewed GitHub control endpoint")
     request = urllib.request.Request(
         "https://api.github.com/repos/" + repository + path,
@@ -179,8 +180,8 @@ def exact_checkout(head, source, scope_bytes):
 
 
 def verify_approval(scope, scope_sha256):
-    head_line = f"Approved General Motors representative details research head {scope['head_sha']}"
-    scope_line = f"General Motors representative details research scope {scope_sha256}"
+    head_line = f"Approved General Motors privacy scope research head {scope['head_sha']}"
+    scope_line = f"General Motors privacy scope research scope {scope_sha256}"
     matches = []
     for page in range(1, 6):
         rows = public_pipeline_json(f"/issues/{ISSUE}/comments?per_page=100&page={page}")
@@ -333,6 +334,49 @@ def verify_predecessor():
         }, "Predecessor artifact differs")
 
 
+def verify_family_inventory(scope):
+    """Reject every unknown GM owner, including a new otherwise idle workflow."""
+    expected = {
+        426090445: ".github/workflows/qa-gm-inventory-discovery-254.yml",
+        426095264: ".github/workflows/qa-gm-specific-discovery-254.yml",
+        431478707: ".github/workflows/qa-gm-students-inventory-254.yml",
+        431489305: ".github/workflows/qa-gm-complete-inventory-254.yml",
+        431497733: ".github/workflows/qa-gm-official-discovery-assets-254.yml",
+        scope["workflow_id"]: WORKFLOW,
+    }
+    family = re.compile(r"(?:^|[^a-z])gm(?:[^a-z]|$)|general[-_ ]?motors", re.I)
+    for repository in (REPOSITORY, PIPELINE):
+        page, count, observed, total = 1, 0, {}, None
+        while True:
+            inventory = control_json(repository, f"/actions/workflows?per_page=100&page={page}")
+            rows = inventory.get("workflows")
+            require(type(rows) is list and type(inventory.get("total_count")) is int,
+                    "Invalid full publisher workflow inventory")
+            if total is None:
+                total = inventory["total_count"]
+            require(total == inventory["total_count"], "Workflow inventory changed during scan")
+            count += len(rows)
+            for row in rows:
+                if family.search(str(row.get("name", "")) + " " + str(row.get("path", ""))):
+                    identifier = row.get("id")
+                    require(type(identifier) is int and identifier not in observed,
+                            "Duplicate or malformed GM workflow owner")
+                    observed[identifier] = row
+            if len(rows) < 100:
+                break
+            page += 1
+        require(count == total, "Incomplete publisher workflow inventory")
+        if repository == PIPELINE:
+            require(not observed, "Unreviewed General Motors pipeline owner")
+            continue
+        require(set(observed) == set(expected), "Unreviewed or missing General Motors owner")
+        for identifier, path in expected.items():
+            check_fields(observed[identifier], {
+                "id": identifier, "path": path,
+                "state": "active" if identifier == scope["workflow_id"] else "disabled_manually",
+            }, "Publisher workflow family differs")
+
+
 def verify_authority(source):
     raw = (ROOT / "scope-OFF.json").read_bytes()
     manifest = json.loads(raw)
@@ -342,6 +386,7 @@ def verify_authority(source):
     require(row.get("issue") == ISSUE and "decision" not in row, "Invalid committed maintainer gate")
     scope = verify_run(source)
     verify_predecessor()
+    verify_family_inventory(scope)
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
     row["decision"] = verify_approval(scope, scope["scope_sha256"])

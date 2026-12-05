@@ -4,17 +4,12 @@
   "sources": {
     "gm254": {
       "env_prefix": "GM254",
-      "foundation_sha256": "458d5606aaa422da3f906f0e032a570d23407e1985798ebd09059d21814077cb",
-      "history_sha256": "0ec8dea53b01d169e7c09319be2f727f7899956aea98d3b0170217549a3511b7",
+      "foundation_sha256": "7be5eb9f982cbb65a2518405fb33793811360fc4a2a49fbb78e6854448f32f6c",
+      "history_sha256": "2b8301306378c64eba4a326b3f57e0c85937751d3383d8e5467fd8a1403f7a1b",
       "issue": 254,
       "urls": [
         "https://search-careers.gm.com/robots.txt",
-        "https://search-careers.gm.com/en/privacy/",
-        "https://search-careers.gm.com/en/jobs/jr-202618135/planning-co-op-portfolio-planning-dealer-development/",
-        "https://search-careers.gm.com/en/jobs/jr-202624032/becario-a-de-inteligencia-artificial-y-vision-por-computadora-para-deteccion-de-defectos-en-paneles-de-estampado/",
-        "https://search-careers.gm.com/en/jobs/jr-202617119/construction-project-manager/",
-        "https://search-careers.gm.com/en/jobs/jr-202623795/pasantia-en-administracion-de-ventas-corporativas/",
-        "https://search-careers.gm.com/en/jobs/jr-202618057/entry-level-rotational-program-finance-operations/"
+        "https://search-careers.gm.com/en/privacy/"
       ]
     }
   }
