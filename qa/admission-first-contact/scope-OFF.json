@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "reviewer_sha256": "eae8ce16c074baeae1836f0bc2adeace45516c74c01aae18e881487609470bac",
   "sources": {
     "gm254": {
