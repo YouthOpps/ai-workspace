@@ -1,0 +1,31 @@
+{
+  "absence_checks": [
+    "All-state issue/PR/local research searches recorded in qa/dell560/README.md",
+    "Fresh complete stable-total workflow inventories have no Dell owner in either canonical repository"
+  ],
+  "candidate_urls": [
+    "https://jobs.dell.com/robots.txt",
+    "https://jobs.dell.com/"
+  ],
+  "issue": 560,
+  "known_producer_absence_reviewed_at": "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59",
+  "limitation": "Known evidence search only; no claim of universal zero historical access. Any new owner rejects runtime admission.",
+  "publisher": "Dell",
+  "publisher_host": "jobs.dell.com",
+  "publisher_requests": 0,
+  "unknown_history_preserved": true,
+  "workflow_absence_audit": {
+    "ai-workspace": {
+      "dell_matches": [],
+      "main": "5ad45926204823884f444b6ca499365775a85ea3",
+      "total": 196
+    },
+    "checked_at": "2026-12-05T22:57:47.720169+00:00",
+    "data-pipeline": {
+      "dell_matches": [],
+      "main": "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59",
+      "total": 202
+    }
+  },
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}
