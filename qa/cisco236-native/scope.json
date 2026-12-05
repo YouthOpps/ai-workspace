@@ -1,6 +1,6 @@
 {
   "pipeline_sha": "771571eebd2f131235011ed00070fae68e65314d",
-  "website_sha": "cbffddebd8722ecf8900f3fbc064181fcbcde123",
+  "website_sha": "74b123c7941eb445d623187a670eba0c769858ce",
   "source_files": {
     "adapter.py": "c1684b871cfc1963761602955d95bcbee6c224a6089ee97196e03dbcce984f2d",
     "test_adapter.py": "766346e59b2baf4324d595fb6601abc0f1b75844b2b1a17293a4c9ab2cad2ea1",

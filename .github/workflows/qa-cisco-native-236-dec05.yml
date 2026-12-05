@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: cbffddebd8722ecf8900f3fbc064181fcbcde123
+          ref: 74b123c7941eb445d623187a670eba0c769858ce
           path: website
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -56,4 +56,4 @@ jobs:
           name: cisco-native-evidence-${{ github.run_attempt }}
           path: ${{ runner.temp }}/cisco-native-evidence/
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 14
