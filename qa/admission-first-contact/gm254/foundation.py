@@ -23,10 +23,10 @@ import uuid
 
 FAMILY = 'youthopps-gm-careers-publisher-v1'
 USER_AGENT = 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)'
-ROBOTS = 'https://www.gm.com/robots.txt'
+ROBOTS = 'https://search-careers.gm.com/robots.txt'
 PREDECESSOR_TARGET = 'https://www.gm.com/user-guidelines.html'
-ENTRY = 'https://www.gm.com/user-guidelines.html'
-URLS = ('https://www.gm.com/robots.txt', 'https://www.gm.com/user-guidelines.html', 'https://www.gm.com/copyright-trademark.html')
+ENTRY = 'https://search-careers.gm.com/en/early-careers/'
+URLS = ('https://search-careers.gm.com/robots.txt', 'https://search-careers.gm.com/en/early-careers/', 'https://search-careers.gm.com/en/jobs/jr-202624606/2027-summer-intern-cybersecurity-education-awareness-program-intern/')
 ROOT_INITIALIZATION_DECISION = None
 ROOT_CAPTURE_DECISION = None
 HISTORY_SHA256 = None
@@ -167,26 +167,51 @@ def checked_close(handles, primary=None):
             raise errors[0]
 
 
+def retained_refusal():
+    """Permanent exact denied-origin event, not an allowance for refused material."""
+    event = json.loads((WORK / 'history-manifest.json').read_bytes())['retained_refusal_scope']
+    if digest(canonical(event)) != '0cebf5e46c4a17a2d36cfe3f153590b3e7f81d7486f3bbd362639bd24645bda1':
+        raise Stop('Retained refusal scope provenance differs')
+    return event
+
+
 def initial_state():
-    """Settle only the independently proved reservation that never opened."""
+    """Assess only the actual closed refusal into a permanent denied-origin event."""
     history = json.loads((WORK / 'history-manifest.json').read_bytes())
-    previous = validate(history['latest_acknowledged_state'])
-    if (digest(canonical(previous)) !=
-            '0f54eb9fa005825ca13a560b7187e30456b434597dffc2c578885f0217d3dec7'
-            or previous['physical_id'] != '0f938b5828304dc6ac0ffff694ed8048'
-            or previous['target'] != PREDECESSOR_TARGET
-            or previous['outcome'] != 'reserved'
-            or previous['blocked'] or not previous['physical_pending']
-            or not previous['in_flight']):
-        raise Stop('Exact proved-unsent latest reservation is required')
-    previous.update(in_flight=False, physical_pending=False,
-                    outcome='reservation_not_sent_verified')
-    if digest(canonical(previous)) != 'b9d9d0e8b3183700241202865ab6f07bd8e60030b891ae69d9d6c093ee018cc7':
-        raise Stop('Unsent settlement altered retained history or constraints')
+    event = retained_refusal()
+    previous = validate_legacy(history['latest_acknowledged_state'])
+    if (digest(canonical(previous)) != event['original_state_sha256']
+            or previous != event['original_held_state']):
+        raise Stop('Only the exact fully closed refused transaction may migrate')
+    receipt = event['receipt']
+    if (receipt['request_id'] != previous['physical_id']
+            or receipt['url'] != previous['target']
+            or receipt['status'] != 403
+            or receipt['wall_completion'] < receipt['wall_start']
+            or receipt['wall_start'] < previous['physical_started']):
+        raise Stop('Original refusal closure provenance differs')
+    completed = max(previous['completed'], receipt['wall_completion'])
+    previous.update(completed=completed,
+                    inventory_completed=max(previous['inventory_completed'], completed),
+                    observed_at=max(previous['observed_at'], completed),
+                    not_before=max(previous['not_before'], completed + previous['interval']),
+                    completed_physical_id=previous['physical_id'],
+                    completed_logical_id=previous['logical_id'],
+                    in_flight=False, physical_pending=False, blocked=False,
+                    outcome='refusal_scope_assessed', retained_refusals=[event])
     return validate(previous)
 
 
 def validate(value):
+    if type(value) is not dict or value.get('retained_refusals') != [retained_refusal()]:
+        raise Stop('Missing, changed or additional refusal scope event')
+    base = dict(value)
+    del base['retained_refusals']
+    validate_legacy(base)
+    return value
+
+
+def validate_legacy(value):
     keys = {'schema', 'family', 'observed_at', 'not_before', 'interval',
             'page_interval', 'completed', 'inventory_completed', 'starts',
             'rate_limit_strikes', 'rate_limit_until',
@@ -241,7 +266,8 @@ def validate(value):
     if value['target'] is not None and value['target'] not in (*URLS, PREDECESSOR_TARGET):
         raise Stop('Unreviewed target')
     if value['outcome'] not in ('initial_reviewed_state', 'reserved',
-                                'response_assessed', 'reservation_not_sent_verified'):
+                                'response_assessed', 'reservation_not_sent_verified',
+                                'refusal_scope_assessed'):
         raise Stop('Invalid transaction outcome')
     if value['physical_pending'] and not value['in_flight']:
         raise Stop('Physical owner escaped logical owner')
@@ -276,7 +302,7 @@ def validate(value):
         if (type(policy) is not dict or set(policy) != {
                 'url', 'status', 'body_sha256', 'unavailable',
                 'new_allowed', 'legacy_allowed'}
-                or policy['url'] not in (ROBOTS, 'https://search-careers.gm.com/robots.txt')
+                or policy['url'] not in (ROBOTS, 'https://www.gm.com/robots.txt')
                 or type(policy['status']) is not int
                 or not 200 <= policy['status'] <= 599
                 or not re.fullmatch('[0-9a-f]{64}', policy['body_sha256'])
@@ -1046,14 +1072,26 @@ def wait_for_request(journal, inventory):
         CLOCK.sleep(min(delay, 1))
 
 
+def admitted_url(url):
+    """Deny the refused origin and every unreviewed route before reservation."""
+    event = retained_refusal()
+    parsed = urllib.parse.urlsplit(url)
+    if (parsed.hostname in event['denied_hosts']
+            or parsed.scheme != 'https'
+            or parsed.netloc != 'search-careers.gm.com'
+            or parsed.username or parsed.password or parsed.fragment
+            or url not in URLS):
+        raise Stop('Permanent denied origin or unreviewed careers resource')
+
+
 def _request(journal, url):
     """Exactly one physical request; no retry or redirect path exists."""
     global GATE_FAILED
     if not isinstance(journal, Journal):
         raise Stop('Original owned journal authority required')
     journal.verify_capture()
-    if (url not in URLS
-            or urllib.parse.urlsplit(url).hostname != 'www.gm.com'):
+    admitted_url(url)
+    if url not in URLS:
         raise Stop('Unreviewed General Motors URL or external origin')
     robots = url == ROBOTS
     prior = journal.read()
@@ -1068,7 +1106,7 @@ def _request(journal, url):
                 or policy['body_sha256'] != digest(b''.join(AUDIT['requests'][0]['segments']))):
             raise Stop('Exact current policy is required for the entry')
     wait_for_request(journal, not robots)
-    # Fallible remote checks precede reservation and publisher response custody.
+    # Bounded admission precedes reservation and publisher response custody.
     from hosted_identity import verify_admission
     verify_admission('gm254')
     gate('capture')

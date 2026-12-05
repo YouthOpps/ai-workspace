@@ -1,17 +1,17 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": true,
+  "enabled": false,
   "reviewer_sha256": "eae8ce16c074baeae1836f0bc2adeace45516c74c01aae18e881487609470bac",
   "sources": {
     "gm254": {
       "env_prefix": "GM254",
-      "foundation_sha256": "ae8d28c8e6fabcad3c9b9114f4e17e9141e3e0d46f047493c7223b90875034ed",
-      "history_sha256": "cabc9e9dd2e2dd2dfbbf6d22d0f13be3124e5ac712d9b03976cbaaa66cef108c",
+      "foundation_sha256": "4488b3df882272ce17bcf154fc125b863ef09c2d3f1faeb45c46a96ad7b51c59",
+      "history_sha256": "3fe3946f79f4d5b8aade05869e90810451c41f94a12543ba5c3e811b98c7af55",
       "issue": 254,
       "urls": [
-        "https://www.gm.com/robots.txt",
-        "https://www.gm.com/user-guidelines.html",
-        "https://www.gm.com/copyright-trademark.html"
+        "https://search-careers.gm.com/robots.txt",
+        "https://search-careers.gm.com/en/early-careers/",
+        "https://search-careers.gm.com/en/jobs/jr-202624606/2027-summer-intern-cybersecurity-education-awareness-program-intern/"
       ]
     }
   }

@@ -3,7 +3,7 @@ name: General Motors admission recovery terms research
 on:
   push:
     branches:
-      - qa/gm-admission-recovery-20261205
+      - qa/gm-retained-refusal-scope-dec05
 
 permissions:
   contents: read

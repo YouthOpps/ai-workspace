@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPOSITORY = "YouthOpps/ai-workspace"
-WORKFLOW = ".github/workflows/qa-gm-admission-recovery-20261205.yml"
-BRANCH = "qa/gm-admission-recovery-20261205"
+WORKFLOW = ".github/workflows/qa-gm-retained-refusal-scope-dec05.yml"
+BRANCH = "qa/gm-retained-refusal-scope-dec05"
 REF = "refs/heads/" + BRANCH
 SOURCES = frozenset(("gm254",))
 PIPELINE = "YouthOpps/data-pipeline"
@@ -394,8 +394,8 @@ def exact_checkout(head, source, scope_bytes):
 
 
 def verify_approval(scope, scope_sha256):
-    head_line = f"Approved General Motors admission recovery terms research head {scope['head_sha']}"
-    scope_line = f"General Motors admission recovery terms research scope {scope_sha256}"
+    head_line = f"Approved General Motors retained refusal careers scope research head {scope['head_sha']}"
+    scope_line = f"General Motors retained refusal careers scope research scope {scope_sha256}"
     matches = []
     for page in range(1, 6):
         rows = public_pipeline_json(f"/issues/{ISSUE}/comments?per_page=100&page={page}")
@@ -505,7 +505,7 @@ def verify_run(source):
 
 def verify_predecessor(immutable_verified=False):
     """Require every prior owner to retain its only retired attempt and artifact."""
-    predecessors = ((426090445, 44921395475, 136897992143, '55b11540bc617b3b58dc05532122bd97cb0d229e', 'qa/gm-inventory-discovery-254', '.github/workflows/qa-gm-inventory-discovery-254.yml', 'success', 'First contact gm254', 14713554753, 'first-contact-gm254-44921395475-1', 170325, '0f374f794f8f73a0404df6ed32dd2a6dc0cdcb9c69494b033084b87d4d0d8f22'), (426095264, 44921966565, 136899763225, '8cc2e39c30a61a723db6cd779873622ee6f9adfe', 'qa/gm-specific-discovery-254', '.github/workflows/qa-gm-specific-discovery-254.yml', 'success', 'First contact gm254', 14713818663, 'first-contact-gm254-44921966565-1', 151583, '95fe062965bef229c39a46db14168b790b6139092af9541c5e3e4a28dd6ae532'), (431478707, 45803204708, 139851505482, '6f6bca1855828779dd52cb671a2aea472e5d806a', 'qa/gm-students-inventory-254', '.github/workflows/qa-gm-students-inventory-254.yml', 'success', 'First contact gm254', 15108427520, 'first-contact-gm254-45803204708-1', 187336, '6480efaa1e1376b9cb322e573f433e18f8c8d8f29817775cf012b18b41330c70'), (431489305, 45804977685, 139857710828, '9a115d1262fe52ec3d50823e6aecebc436225a41', 'qa/gm-complete-inventory-254', '.github/workflows/qa-gm-complete-inventory-254.yml', 'failure', 'First contact gm254', 15108639793, 'first-contact-gm254-45804977685-1', 331855, '14a41a1929516d8915fa902d877eb9d26fb6864be73e25b5ef5225f4f53320e9'), (431497733, 45806188770, 139861965658, '889ba09080a1ad73f1076d90c225b7b70119e35a', 'qa/gm-official-discovery-assets-254', '.github/workflows/qa-gm-official-discovery-assets-254.yml', 'success', 'First contact gm254', 15110246967, 'first-contact-gm254-45806188770-1', 1565582, 'ac41bd7a88b6058d8253f88fece90654944cc2709763ccd2bc131782b1556277'), (442366131, 47566056444, 145817942934, '24b0ae1a2d52f5a216ca14d759b4f8cdbfc72fc2', 'qa/gm-representative-details-20261205', '.github/workflows/qa-gm-representative-details-20261205.yml', 'success', 'First contact gm254', 15952141576, 'first-contact-gm254-47566056444-1', 195442, '34027347c698ae5fb758029ccb5eab6419895ca7b93257db3c42a28a6cd0862d'), (442376142, 47567433221, 145822280835, 'f0fb5af6f0d4c9b703281158e73946a10ffde112', 'qa/gm-publisher-terms-20261205', '.github/workflows/qa-gm-publisher-terms-20261205.yml', 'failure', 'First contact gm254', 15953095857, 'first-contact-gm254-47567433221-1', 41925, 'f10706485dc4157f59d2926d560ffb82741900ad6c5ae6d2aa18f565ee9d14c3'), (442383251, 47568377229, 145825284767, '4d85da0c38d1c9b89150a237f8f45903a88f6d84', 'qa/gm-publisher-terms-rep403-20261205', '.github/workflows/qa-gm-publisher-terms-rep403-20261205.yml', 'failure', 'First contact gm254', 15952448780, 'first-contact-gm254-47568377229-1', 51604, '6637c70235a0df9d4bdf0167d9e949343afe84a4a703d9819faf3ff74d74ac59'))
+    predecessors = ((426090445, 44921395475, 136897992143, '55b11540bc617b3b58dc05532122bd97cb0d229e', 'qa/gm-inventory-discovery-254', '.github/workflows/qa-gm-inventory-discovery-254.yml', 'success', 'First contact gm254', 14713554753, 'first-contact-gm254-44921395475-1', 170325, '0f374f794f8f73a0404df6ed32dd2a6dc0cdcb9c69494b033084b87d4d0d8f22'), (426095264, 44921966565, 136899763225, '8cc2e39c30a61a723db6cd779873622ee6f9adfe', 'qa/gm-specific-discovery-254', '.github/workflows/qa-gm-specific-discovery-254.yml', 'success', 'First contact gm254', 14713818663, 'first-contact-gm254-44921966565-1', 151583, '95fe062965bef229c39a46db14168b790b6139092af9541c5e3e4a28dd6ae532'), (431478707, 45803204708, 139851505482, '6f6bca1855828779dd52cb671a2aea472e5d806a', 'qa/gm-students-inventory-254', '.github/workflows/qa-gm-students-inventory-254.yml', 'success', 'First contact gm254', 15108427520, 'first-contact-gm254-45803204708-1', 187336, '6480efaa1e1376b9cb322e573f433e18f8c8d8f29817775cf012b18b41330c70'), (431489305, 45804977685, 139857710828, '9a115d1262fe52ec3d50823e6aecebc436225a41', 'qa/gm-complete-inventory-254', '.github/workflows/qa-gm-complete-inventory-254.yml', 'failure', 'First contact gm254', 15108639793, 'first-contact-gm254-45804977685-1', 331855, '14a41a1929516d8915fa902d877eb9d26fb6864be73e25b5ef5225f4f53320e9'), (431497733, 45806188770, 139861965658, '889ba09080a1ad73f1076d90c225b7b70119e35a', 'qa/gm-official-discovery-assets-254', '.github/workflows/qa-gm-official-discovery-assets-254.yml', 'success', 'First contact gm254', 15110246967, 'first-contact-gm254-45806188770-1', 1565582, 'ac41bd7a88b6058d8253f88fece90654944cc2709763ccd2bc131782b1556277'), (442366131, 47566056444, 145817942934, '24b0ae1a2d52f5a216ca14d759b4f8cdbfc72fc2', 'qa/gm-representative-details-20261205', '.github/workflows/qa-gm-representative-details-20261205.yml', 'success', 'First contact gm254', 15952141576, 'first-contact-gm254-47566056444-1', 195442, '34027347c698ae5fb758029ccb5eab6419895ca7b93257db3c42a28a6cd0862d'), (442376142, 47567433221, 145822280835, 'f0fb5af6f0d4c9b703281158e73946a10ffde112', 'qa/gm-publisher-terms-20261205', '.github/workflows/qa-gm-publisher-terms-20261205.yml', 'failure', 'First contact gm254', 15953095857, 'first-contact-gm254-47567433221-1', 41925, 'f10706485dc4157f59d2926d560ffb82741900ad6c5ae6d2aa18f565ee9d14c3'), (442383251, 47568377229, 145825284767, '4d85da0c38d1c9b89150a237f8f45903a88f6d84', 'qa/gm-publisher-terms-rep403-20261205', '.github/workflows/qa-gm-publisher-terms-rep403-20261205.yml', 'failure', 'First contact gm254', 15952448780, 'first-contact-gm254-47568377229-1', 51604, '6637c70235a0df9d4bdf0167d9e949343afe84a4a703d9819faf3ff74d74ac59'), (442434495, 47575804260, 145848722977, '505d52290ac5316daddde6d35420d0bff5d1e260', 'qa/gm-admission-recovery-20261205', '.github/workflows/qa-gm-admission-recovery-20261205.yml', 'failure', 'First contact gm254', 15956003637, 'first-contact-gm254-47575804260-1', 74388, 'ff640b58d41a29916900e58dbaaacacbd4184f928641c01e54248bb3b2899cf5'))
     for (workflow, run_id, job_id, head, branch, path, conclusion, job_name,
          artifact_id, artifact_name, size, archive_digest) in predecessors:
         expected = {
@@ -552,17 +552,17 @@ def verify_predecessor(immutable_verified=False):
     owner = ROOT / 'gm254'
     archive = (owner / 'predecessor.zip').read_bytes()
     require(hashlib.sha256(archive).hexdigest() ==
-            '6637c70235a0df9d4bdf0167d9e949343afe84a4a703d9819faf3ff74d74ac59',
+            'ff640b58d41a29916900e58dbaaacacbd4184f928641c01e54248bb3b2899cf5',
             'Latest actual GM archive differs')
     with zipfile.ZipFile(owner / 'predecessor.zip') as retained:
         raw = retained.read('acknowledged-state.json')
         outcome = json.loads(retained.read('result.json'))
     require(hashlib.sha256(raw).hexdigest() ==
-            '0f54eb9fa005825ca13a560b7187e30456b434597dffc2c578885f0217d3dec7',
+            '2dd7b5ce6d4e47572a9649533f1c7cede25c1840a029ff21dc7d27bd009daf95',
             'Latest actual GM acknowledged state differs')
-    require(outcome['scope']['run_id'] == 47568377229
+    require(outcome['scope']['run_id'] == 47575804260
             and outcome['scope']['head_sha'] ==
-            '4d85da0c38d1c9b89150a237f8f45903a88f6d84',
+            '505d52290ac5316daddde6d35420d0bff5d1e260',
             'Latest actual GM capture owner differs')
     history = json.loads((owner / 'history-manifest.json').read_bytes())
     require(history['latest_acknowledged_state'] == json.loads(raw),
@@ -580,6 +580,7 @@ def verify_family_inventory(scope):
         442366131: ".github/workflows/qa-gm-representative-details-20261205.yml",
         442376142: ".github/workflows/qa-gm-publisher-terms-20261205.yml",
         442383251: ".github/workflows/qa-gm-publisher-terms-rep403-20261205.yml",
+        442434495: ".github/workflows/qa-gm-admission-recovery-20261205.yml",
         scope["workflow_id"]: WORKFLOW,
     }
     family = re.compile(r"(?:^|[^a-z])gm(?:[^a-z]|$)|general[-_ ]?motors", re.I)
