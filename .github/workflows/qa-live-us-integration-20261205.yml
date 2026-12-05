@@ -1,0 +1,66 @@
+name: Verify US integration live catalogue
+on:
+  push:
+    branches: [qa/live-us-integration-20261205]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'YouthOpps/ai-workspace' && github.event.created && !github.event.deleted && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/youthopps.github.io
+          ref: b1dce1c2af7b808e129b4605739aaade6fe4ffc4
+          path: website
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/data-source
+          ref: 1d4f132cd6070f538292e4826adc8e97ebf06b2d
+          path: data-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the exact website data cursor
+        run: |
+          python - <<'PYCODE'
+          import subprocess
+          cursor = subprocess.check_output(['git', '-C', 'website', 'ls-tree', 'HEAD', 'data-source'], text=True).split()
+          assert cursor[:3] == ['160000', 'commit', '1d4f132cd6070f538292e4826adc8e97ebf06b2d']
+          PYCODE
+      - name: Build exact published input without changing upstream data
+        working-directory: website
+        env:
+          DATA_PATH: ${{ github.workspace }}/data-source/datas
+        run: npm run build
+      - name: Verify every live corpus ID and both new opportunity pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python -B .github/qa/verify-live-catalog-44796017283.py
+          1d4f132cd6070f538292e4826adc8e97ebf06b2d cisco
+          --all-source-details
+          --website-revision b1dce1c2af7b808e129b4605739aaade6fe4ffc4
+          --output ${{ runner.temp }}/us-live-catalog.json
+      - name: Verify every source card, source index and sitemap
+        run: >-
+          python -B .github/qa/verify-live-source-directory-44796017283.py
+          1d4f132cd6070f538292e4826adc8e97ebf06b2d
+          --website-revision b1dce1c2af7b808e129b4605739aaade6fe4ffc4
+          --output ${{ runner.temp }}/us-live-source-directory.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: us-integration-live-proof
+          path: |
+            ${{ runner.temp }}/us-live-catalog.json
+            ${{ runner.temp }}/us-live-source-directory.json
+          if-no-files-found: error
+          retention-days: 7
