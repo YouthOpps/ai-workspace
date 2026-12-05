@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "61564f17645d4bc11ee40d6a21f1b590ed9c3d499594f31480198caaaeec8502",
+  "sources": {
+    "qualcomm235": {
+      "env_prefix": "QUALCOMM235",
+      "foundation_sha256": "96be1a09eb565bb7d76c514ef1a3573796004c6c1a55eb34488bceb38fc3b2d4",
+      "history_sha256": "185c3dc5254b1918381dfa15a5c083dbf132f47ccd0b7edfdaf127cd5a9811f9",
+      "issue": 235,
+      "urls": [
+        "https://careers.qualcomm.com/robots.txt",
+        "https://careers.qualcomm.com/careers?seniority=Intern&pid=446700567832&domain=qualcomm.com&sort_by=relevance"
+      ]
+    }
+  }
+}
