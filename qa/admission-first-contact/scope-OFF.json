@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "reviewer_sha256": "3cc135d4cb29bee423fbe1f450ee217f95fd8fe54299221c2dca875768815f16",
+  "reviewer_sha256": "dd3612d1e6de3c1ead4cd605b3c2a36219e8a1de318734fd8eb9c8694ea635a2",
   "sources": {
     "amd233": {
       "env_prefix": "AMD233",
