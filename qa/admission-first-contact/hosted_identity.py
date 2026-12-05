@@ -507,10 +507,11 @@ def verify_run(source):
     }
 
 
-def verify_predecessor(immutable_verified=False):
+def verify_predecessor(current_workflow_id, immutable_verified=False):
     """Reject any newly visible publisher owner; never infer a clean history."""
     for repository in (REPOSITORY, PIPELINE):
         found, identifiers, total = set(), set(), None
+        current_found = False
         for page in range(1, 21):
             reader = github_json if repository == REPOSITORY else public_pipeline_json
             listing = reader(f"/actions/workflows?per_page=100&page={page}")
@@ -529,6 +530,9 @@ def verify_predecessor(immutable_verified=False):
                            for alias in ("oracle", "taleo")):
                     continue
                 if repository == REPOSITORY and workflow.get("path") == WORKFLOW:
+                    require(identifier == current_workflow_id and workflow.get("state") == "active"
+                            and not current_found, "Current owner inventory differs")
+                    current_found = True
                     continue
                 require(False,
                         "Unreviewed Oracle publisher owner exists")
@@ -538,6 +542,7 @@ def verify_predecessor(immutable_verified=False):
         else:
             raise IdentityFailure("Incomplete Oracle owner inventory", {})
         require(len(identifiers) == total, "Incomplete workflow inventory")
+        require(current_found == (repository == REPOSITORY), "Current owner missing from inventory")
         require(found == (set()),
                 "Prior Oracle owner inventory changed")
     history = json.loads((ROOT / "oracle561" / "history-manifest.json").read_bytes())
@@ -611,7 +616,7 @@ def verify_authority(source):
     AUTHORITY_PHASE = "current_run"
     scope = verify_run(source)
     AUTHORITY_PHASE = "predecessors"
-    verify_predecessor(immutable_verified)
+    verify_predecessor(scope["workflow_id"], immutable_verified)
     AUTHORITY_PHASE = "checkout"
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
