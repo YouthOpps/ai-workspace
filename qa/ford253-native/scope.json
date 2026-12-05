@@ -1,0 +1,13 @@
+{
+  "pipeline_sha": "40d08d081905234c9df76441803741d0d32db76a",
+  "website_sha": "b1dce1c2af7b808e129b4605739aaade6fe4ffc4",
+  "source_files": {
+    "adapter.py": "c97bc3a350b63423dda9d79b4a416b936843ce4a534b34e4037e6d769f368974",
+    "test_adapter.py": "433d9374a522b230de8f3f8d11e2258cc5167d57fd8b02921aaa61434df289b8",
+    "README.md": "5f80025e0d6bec275e613295a1b062cc9234bb1ba1d2d1dec2415ce664d51768"
+  },
+  "publication": false,
+  "original_test": "adapters/us-ford/test_adapter.py",
+  "complete_scope": "Every official intern-keyword inventory page and every resulting detail, with structured US/youth eligibility and complete closing reconciliation. Not all Ford graduate jobs.",
+  "predecessor_state_sha256": "faca17fbd1c450d89aaa946ad8c5c8e3fb77eeebc7dd445c2c8a8340433b088c"
+}
