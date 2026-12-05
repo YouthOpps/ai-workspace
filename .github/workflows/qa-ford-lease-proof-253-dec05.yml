@@ -1,0 +1,33 @@
+name: Ford metadata-only admission lease proof
+on:
+  push:
+    branches: [qa/ford-lease-proof-253-dec05]
+permissions:
+  contents: read
+  actions: read
+  issues: read
+jobs:
+  contact:
+    if: github.repository == 'YouthOpps/ai-workspace' && github.event.created == true && github.run_attempt == 1
+    name: First contact ford253
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: ford-careers-publisher
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prove immutable lease transfer without publisher access
+        env:
+          SOURCE: ford253
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -B qa/admission-first-contact/lease-proof.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ford-lease-proof-${{ github.run_id }}
+          path: ${{ runner.temp }}/ford-lease-proof.json
+          if-no-files-found: error
+          retention-days: 14
