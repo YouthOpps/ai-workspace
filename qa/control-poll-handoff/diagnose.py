@@ -9,7 +9,9 @@ def canonical(value):
  return json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
 
 def once(path,value):
- with path.open('xb') as stream:stream.write(canonical(value))
+ raw=canonical(value)
+ with path.open('xb') as stream:stream.write(raw)
+ return hashlib.sha256(raw).hexdigest()
 
 def read_handoff(path, expected):
  raw=path.read_bytes()
@@ -26,9 +28,9 @@ def child(incoming,outgoing,expected):
  except identity.IdentityFailure as failure:error={'reason':failure.reason,'fields':failure.fields}
  except Exception as failure:error={'error_type':type(failure).__name__}
  finally:
-  once(outgoing,{'input_sha256':expected,'polling_state':identity.export_polling_state(),
+  receipt_digest=once(outgoing,{'input_sha256':expected,'polling_state':identity.export_polling_state(),
                  'control_metrics':identity.control_metrics(),'elapsed_seconds':time.monotonic()-before,'error':error})
-  sys.stdout.write(hashlib.sha256(outgoing.read_bytes()).hexdigest()+'\n')
+  sys.stdout.write(receipt_digest+'\n')
  if error:raise SystemExit(1)
 
 def parent():
