@@ -1,7 +1,7 @@
-name: Verify US integration live catalogue round two
+name: Verify US integration live catalogue round three
 on:
   push:
-    branches: [qa/live-us-integration-20261205-r2]
+    branches: [qa/live-us-integration-20261205-r3]
 permissions:
   contents: read
 jobs:
@@ -16,13 +16,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/youthopps.github.io
-          ref: cd69db1ad359f77c42060a74844b75013e3fbbe6
+          ref: c5ec09a8fbe53d5cb8e4b5522a100d52c7826ac0
           path: website
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-source
-          ref: f054f641a3f13b3dd7570ada5752c653141ddbd2
+          ref: b5998dee23f2b2228b114ed982e18d6a3981a00c
           path: data-source
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -33,32 +33,32 @@ jobs:
           python - <<'PYCODE'
           import subprocess
           cursor = subprocess.check_output(['git', '-C', 'website', 'ls-tree', 'HEAD', 'data-source'], text=True).split()
-          assert cursor[:3] == ['160000', 'commit', 'f054f641a3f13b3dd7570ada5752c653141ddbd2']
+          assert cursor[:3] == ['160000', 'commit', 'b5998dee23f2b2228b114ed982e18d6a3981a00c']
           PYCODE
       - name: Build exact published input without changing upstream data
         working-directory: website
         env:
           DATA_PATH: ${{ github.workspace }}/data-source/datas
         run: npm run build
-      - name: Verify every live corpus ID and all nine new opportunity pages
+      - name: Verify every live corpus ID and all three new opportunity pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
           python -B .github/qa/verify-live-catalog-44796017283.py
-          f054f641a3f13b3dd7570ada5752c653141ddbd2 amd
+          b5998dee23f2b2228b114ed982e18d6a3981a00c us-ford general-motors
           --all-source-details
-          --website-revision cd69db1ad359f77c42060a74844b75013e3fbbe6
+          --website-revision c5ec09a8fbe53d5cb8e4b5522a100d52c7826ac0
           --output ${{ runner.temp }}/us-live-catalog.json
       - name: Verify every source card, source index and sitemap
         run: >-
           python -B .github/qa/verify-live-source-directory-44796017283.py
-          f054f641a3f13b3dd7570ada5752c653141ddbd2
-          --website-revision cd69db1ad359f77c42060a74844b75013e3fbbe6
+          b5998dee23f2b2228b114ed982e18d6a3981a00c
+          --website-revision c5ec09a8fbe53d5cb8e4b5522a100d52c7826ac0
           --output ${{ runner.temp }}/us-live-source-directory.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: us-integration-live-proof-r2
+          name: us-integration-live-proof-r3
           path: |
             ${{ runner.temp }}/us-live-catalog.json
             ${{ runner.temp }}/us-live-source-directory.json
