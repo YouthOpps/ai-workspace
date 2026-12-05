@@ -61,7 +61,7 @@ def native():
  orig_parse=m.parse_inventory_record
  def observed_parse(item):
   result=orig_parse(item)
-  CAPTURE['classifications'].append({'item':copy.deepcopy(item),'record':copy.deepcopy(result[0]),'reason':result[1]})
+  CAPTURE['classifications'].append({'round':len(CAPTURE['catalogues']),'item':copy.deepcopy(item),'record':copy.deepcopy(result[0]),'reason':result[1]})
   return result
  m.parse_inventory_record=observed_parse
  stdout,stderr=io.StringIO(),io.StringIO()
@@ -85,12 +85,15 @@ def native():
  assert all(g>=12.2 for g in gaps) and maximum<=5 and all(g>=30 for g in pagegaps)
  CAPTURE['checks'].update(minimum_physical_completion_gap=min(gaps,default=None),maximum_starts_rolling60=maximum,minimum_inventory_completion_gap=min(pagegaps,default=None),physical_requests=len(requests))
  if len(CAPTURE['catalogues'])==2:
-  assert CAPTURE['catalogues'][0][0]==CAPTURE['catalogues'][1][0]
   cards,totals=CAPTURE['catalogues'][0]
-  assert CAPTURE['catalogues'][1][1]==totals
-  classified=CAPTURE['classifications']
-  assert {x['item']['job']['req_id'] for x in classified}==set(cards) and len(classified)==len(cards)
-  CAPTURE['checks'].update(complete_inventory_reconciled=True,inventory_totals=totals,global_unique_candidates=len(cards),included_us_opportunities=sum(x['record'] is not None for x in classified))
+  closing,closing_totals=CAPTURE['catalogues'][1]
+  first=[x for x in CAPTURE['classifications'] if x['round']==1]
+  second=[x for x in CAPTURE['classifications'] if x['round']==2]
+  assert {x['item']['job']['req_id'] for x in first}==set(cards) and len(first)==len(cards)
+  assert {x['item']['job']['req_id'] for x in second}==set(closing) and len(second)==len(closing)
+  m.parse_inventory_record=orig_parse
+  assert m.admitted_snapshot(cards)[2]==m.admitted_snapshot(closing)[2]
+  CAPTURE['checks'].update(complete_inventory_reconciled=True,inventory_totals=totals,closing_inventory_totals=closing_totals,global_unique_candidates=len(cards),global_ids_added=len(set(closing)-set(cards)),global_ids_removed=len(set(cards)-set(closing)),included_us_opportunities=sum(x['record'] is not None for x in first))
  if CAPTURE['original_outcome']!=0:return
  records=json.loads(stdout.getvalue());m.validate_records(records)
  assert CAPTURE['checks'].get('complete_inventory_reconciled')
