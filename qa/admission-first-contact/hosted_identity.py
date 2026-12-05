@@ -46,7 +46,7 @@ class GitHubControlFailure(IdentityFailure):
 
 def require(condition, message):
     if not condition:
-        raise RuntimeError(message)
+        raise IdentityFailure(message, {})
 
 
 class RejectRedirect(urllib.request.HTTPRedirectHandler):
