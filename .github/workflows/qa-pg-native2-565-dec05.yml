@@ -1,7 +1,7 @@
-name: QA Procter and Gamble complete US native 565 Dec05
+name: QA Procter and Gamble complete US native 2 for 565 Dec05
 on:
   push:
-    branches: [qa/pg-native-565-dec05]
+    branches: [qa/pg-native2-565-dec05]
 permissions:
   contents: read
   actions: read
@@ -14,7 +14,7 @@ jobs:
   collect:
     if: >-
       github.repository == 'YouthOpps/ai-workspace' &&
-      github.ref == 'refs/heads/qa/pg-native-565-dec05' &&
+      github.ref == 'refs/heads/qa/pg-native2-565-dec05' &&
       github.event.created == true &&
       github.event.deleted == false &&
       github.run_attempt == 1
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-pipeline
-          ref: e5bb8bf859909e32846505b64d444a8f54ee8fae
+          ref: f3fdfbc7912741794bb85b07d04e15135b56bb1b
           path: data-pipeline
           persist-credentials: false
       - uses: actions/checkout@v4
