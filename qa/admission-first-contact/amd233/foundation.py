@@ -839,11 +839,23 @@ class Visible(HTMLParser):
 def challenge(journal, body, headers, robots, status):
     encoding = headers.get_content_charset() or 'utf-8'
     text = body.decode(encoding, 'strict')
+    if headers.get('cf-mitigated', '').casefold() == 'challenge':
+        state = journal.read()
+        state['blocked'] = True
+        journal.save(state)
+        raise Stop('Publisher challenge header retained')
     javascript = headers.get_content_type() in (
         'application/javascript', 'text/javascript', 'application/x-javascript')
-    if (not robots and status == 200 and javascript
-            and not re.match(r'\s*<(?:!doctype|html|head|body|main)\b', text, re.I)
-            and headers.get('cf-mitigated', '').casefold() != 'challenge'):
+    prefix = text.lstrip(' \t\r\n\ufeff')
+    while prefix.startswith(('/*', '//')):
+        boundary = prefix.find('*/', 2) if prefix.startswith('/*') else prefix.find('\n')
+        if boundary < 0:
+            break
+        prefix = prefix[boundary + (2 if prefix.startswith('/*') else 1):].lstrip()
+    script_prefix = re.match(
+        r"(?:[!(]|(?:var|let|const|function|import|export)\b|"
+        r"(?:self|window|globalThis)[.\[]|[\"']use strict)", prefix)
+    if not robots and status == 200 and javascript and script_prefix:
         return text
     if '<' in text:
         visible = Visible()
