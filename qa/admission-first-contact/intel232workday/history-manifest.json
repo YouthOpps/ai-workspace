@@ -1,0 +1,148 @@
+{
+  "issue": 232,
+  "owners": [
+    {
+      "conclusion": "failure",
+      "head_branch": "qa/intel-inventory-discovery-232",
+      "head_sha": "95d930e030777013b4689916d273ea773b655817",
+      "id": 44921369876,
+      "job_id": 136897910544,
+      "job_name": "First contact intel232",
+      "path": ".github/workflows/qa-intel-inventory-discovery-232.yml",
+      "workflow_id": 426090240
+    },
+    {
+      "conclusion": "failure",
+      "head_branch": "qa/intel-robots-redirect-232",
+      "head_sha": "ea7d3264c081429a66e901eb3bbc4d4fd7e92f17",
+      "id": 47578776159,
+      "job_id": 145858169077,
+      "job_name": "First contact intel232redirect",
+      "path": ".github/workflows/qa-intel-robots-redirect-232.yml",
+      "workflow_id": 442453595
+    }
+  ],
+  "pipeline_main": "4fb9c13870ab4b64322a7dc414a424749845cf1f",
+  "publisher": "Intel",
+  "reviewed_receipt": {
+    "archive_sha256": "66944b6e374ea6c52c4d5e7d920d071c2a92d498a337117956b02adb54d0e3b6",
+    "body_sha256": "754a842d71702f50b884bfa7528588f1d76d648f613df182253aa250cc44e446",
+    "landing": "https://intel.wd1.myworkdayjobs.com/External/page/6042070b79e01001f04fa9b468070000",
+    "new_authority": "https://intel.wd1.myworkdayjobs.com/robots.txt",
+    "old_origin_rep_unresolved": true,
+    "original_scope": {
+      "created_at": "2026-12-05T22:46:39Z",
+      "head_sha": "ea7d3264c081429a66e901eb3bbc4d4fd7e92f17",
+      "job_id": 145858169077,
+      "ref": "refs/heads/qa/intel-robots-redirect-232",
+      "repository": "YouthOpps/ai-workspace",
+      "run_attempt": 1,
+      "run_id": 47578776159,
+      "scope_sha256": "1f472a6a24b079ac4c1acba202df62a48124207ebe97840637f23b81a85d16a5",
+      "source": "intel232redirect",
+      "workflow": ".github/workflows/qa-intel-robots-redirect-232.yml",
+      "workflow_id": 442453595
+    },
+    "original_state": {
+      "blocked": false,
+      "completed": 1795276346.1627612,
+      "completed_logical_id": "942ddaca3da04cb5900658a4fc5df178",
+      "completed_physical_id": "5b1cd85a35754b4bb5ee80422b95fb5d",
+      "family": "youthopps-intel-careers-publisher-v1",
+      "in_flight": true,
+      "interval": 12.2,
+      "inventory_completed": 0,
+      "legacy_policy_history_unknown": true,
+      "legacy_rate_history_unknown": true,
+      "logical_id": "03208df8256046aea16dc8c7b0352174",
+      "not_before": 1796510873.782889,
+      "observed_at": 1796510873.7863069,
+      "outcome": "reserved",
+      "page_interval": 30,
+      "physical_id": "bf1b8ae6a6854274be56d609901d66ea",
+      "physical_pending": true,
+      "physical_started": 1796510873.7863069,
+      "policy": null,
+      "rate_limit_strikes": 0,
+      "rate_limit_until": 0,
+      "rates": [],
+      "schema": 1,
+      "starts": [
+        1795276344.2605548,
+        1795276345.8276167,
+        1796510873.7863069
+      ],
+      "target": "https://corpredirect.intel.com/Redirector/404Redirector.aspx?404;https://jobs.intel.com/robots.txt"
+    },
+    "receipt": {
+      "completion": 232.615378101,
+      "error": "Stop",
+      "headers": [
+        [
+          "Access-Control-Allow-Origin",
+          "*"
+        ],
+        [
+          "Content-Length",
+          "116"
+        ],
+        [
+          "Content-Type",
+          "text/plain; charset=utf-8"
+        ],
+        [
+          "Location",
+          "https://intel.wd1.myworkdayjobs.com/External/page/6042070b79e01001f04fa9b468070000"
+        ],
+        [
+          "X-Powered-By",
+          "Express"
+        ],
+        [
+          "Date",
+          "Sat, 05 Dec 2026 22:47:54 GMT"
+        ],
+        [
+          "Connection",
+          "close"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Strict-Transport-Security",
+          "max-age=31536000 ; includeSubDomains ; preload"
+        ]
+      ],
+      "request_headers": [
+        [
+          "User-agent",
+          "YouthOppsBot/1.0 (+https://youthopps.org/bot/)"
+        ],
+        [
+          "Accept-encoding",
+          "identity"
+        ]
+      ],
+      "request_id": "bf1b8ae6a6854274be56d609901d66ea",
+      "segments": [
+        {
+          "base64": "TW92ZWQgUGVybWFuZW50bHkuIFJlZGlyZWN0aW5nIHRvIGh0dHBzOi8vaW50ZWwud2QxLm15d29ya2RheWpvYnMuY29tL0V4dGVybmFsL3BhZ2UvNjA0MjA3MGI3OWUwMTAwMWYwNGZhOWI0NjgwNzAwMDA="
+        },
+        {
+          "base64": ""
+        }
+      ],
+      "start": 232.303074933,
+      "status": 301,
+      "url": "https://corpredirect.intel.com/Redirector/404Redirector.aspx?404;https://jobs.intel.com/robots.txt",
+      "wall_completion": 1796510874.100831,
+      "wall_start": 1796510873.7885284
+    },
+    "state_sha256": "01be2e2642c72c83d319163d0ec03072febbd2698f8a665b58bc39cf7f67fbb7"
+  },
+  "scope": "New witnessed public Workday recruitment authority only. Original jobs.intel.com REP remains unresolved. Fresh Workday robots then exact witnessed landing; no redirects, ATS/API guessing or collection.",
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}

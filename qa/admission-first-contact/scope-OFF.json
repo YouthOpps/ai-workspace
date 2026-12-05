@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "e87e6bbb3a0ee0d9e59c765a4306f9a4a9720c925bc6812c1c3f6576a4780c3c",
+  "sources": {
+    "intel232workday": {
+      "env_prefix": "INTEL232WORKDAY",
+      "foundation_sha256": "3d7dd04a73109935e2664f11118b88ecefd111332abad1bbc39287cab4a65cd9",
+      "history_sha256": "53fa0dc665fc399e0585218b5a06a2d2537565e81007f4e3271c54318cc16067",
+      "issue": 232,
+      "urls": [
+        "https://intel.wd1.myworkdayjobs.com/robots.txt",
+        "https://intel.wd1.myworkdayjobs.com/External/page/6042070b79e01001f04fa9b468070000"
+      ]
+    }
+  }
+}
