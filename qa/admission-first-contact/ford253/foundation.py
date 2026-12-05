@@ -916,6 +916,8 @@ def robot_policy(journal, body, status):
     state = journal.read()
     unassessed = []
     permitted = []
+    target = urllib.parse.urlsplit(ENTRY)
+    policy_target = target.path + ('?' + target.query if target.query else '')
     for token in ('youthoppsbot', 'youthopps'):
         exact = [(max(len(a) for a in g[0] if a != '*'
                       and token.startswith(a)), g) for g in groups
@@ -958,7 +960,7 @@ def robot_policy(journal, body, status):
                 if end:
                     pattern += '$'
                 if re.search(pattern, normalize_octets(
-                        ENTRY)):
+                        policy_target)):
                     matches.append((len(prefix.replace('*', '')),
                                     name == 'allow'))
         if matches:
