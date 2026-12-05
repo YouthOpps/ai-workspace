@@ -1,10 +1,10 @@
 {
-  "pipeline_sha": "7abda59f04f7ebac7eaea9c7dcf7d9e5197b16e2",
+  "pipeline_sha": "d841a2d6313ac86a01a47345d0b634d5d34bc10d",
   "website_sha": "b1dce1c2af7b808e129b4605739aaade6fe4ffc4",
   "source_files": {
-    "adapter.py": "68f29a06be770165b477e607ae77503804f6ec2e2844c47a25919e543e200a0e",
+    "adapter.py": "4905d746526ffaa59c5b57c8811bc190fa9a17d1eabb578a90e28589bfd91c81",
     "test_adapter.py": "da022cd334851bfe7ce2260e16e8cd3299b7af9c0791b09896acd2ebe908f056",
-    "README.md": "469dad3a2c7f1ec2a41d72c208e1e46c427ac2829b3a63c3a607cb4934769d22"
+    "README.md": "d333445b981f2d618b25be7813f68c982af31b074dc0aab5be3cf20c85cec36c"
   },
   "publication": false,
   "original_test": "adapters/amd/test_adapter.py",
