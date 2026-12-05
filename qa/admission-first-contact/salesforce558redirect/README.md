@@ -1,20 +1,21 @@
 # Salesforce received REP compatibility research (OFF)
 
-Authentic run47579802041 returned complete14,256-byte200text/plain REP, then
-stopped on seven legacy full user-agent labels for MS Search/Mozilla/Acunetix.
-Those exact independently reviewed labels are preserved as separate group
+Actual run 47579802041 returned a complete 14,256-byte HTTP 200 text/plain REP,
+then stopped on seven legacy full user-agent labels for MS Search, Mozilla and
+Acunetix. Those exact independently reviewed labels remain separate group
 owners with all rules; none matches either YouthOpps identity. Unrecognized
-malformed labels still refuse. Both wildcard groups remain combined and all
-matching-group rules, longest matches, deny and pacing semantics remain.
+malformed labels still refuse. Both wildcard groups remain combined, with
+matching-group rules, longest matches, refusal and pacing semantics preserved.
 
-Only newest actual pending09bddabc from exact encryptedZIP09b2692c is used.
-The original response body is hash-bound and independently inspected. Its
-received response is semantically assessed in memory before owned initializer
-commit, retaining every MAX/start/hold/unknown. Original closure identities
-are preserved; no new physical receipt or historic success is fabricated.
-All four prior workflows must remain retired and exact latest attempts match.
+Only the newest actual pending state 09bddabc from exact encrypted ZIP 09b2692c
+is used. The original response body is hash-bound and independently inspected.
+Its received response is assessed in memory before the owned initializer commit,
+retaining every MAX value, start, hold and unknown flag. Actual closure and
+request identities are preserved; no new physical receipt or historical success
+is fabricated. All four prior workflows must remain retired and their exact
+latest attempts must match.
 
 The sole new request is the witnessed canonical internship landing, admitted
-only under the actual received new-origin REP and existing300-second frozen
-lease. No robots refetch, new redirect, cookie reuse, identity change or
-challenge flow. This is research only, not a production/index success.
+only under the actual received new-origin REP and existing 300-second frozen
+lease. There is no robots refetch, new redirect, cookie reuse, identity change
+or challenge flow. This is research, not a production or indexing success.
