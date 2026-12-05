@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "reviewer_sha256": "61564f17645d4bc11ee40d6a21f1b590ed9c3d499594f31480198caaaeec8502",
   "sources": {
     "qualcomm235": {

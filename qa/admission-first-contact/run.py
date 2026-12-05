@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from hosted_identity import IdentityFailure, ROOT, SOURCES, display, require, verify_authority, control_metrics
+from hosted_identity import IdentityFailure, ROOT, SOURCES, display, require, verify_authority, control_metrics, control_phase
 
 LIMIT = 16_384
 
@@ -150,8 +150,10 @@ def run():
         "run_id": display(os.environ.get("GITHUB_RUN_ID")),
         "attempt": display(os.environ.get("GITHUB_RUN_ATTEMPT")),
     }))
+    stage = "authority"
     try:
         scope, manifest, row = verify_authority(source)
+        stage = "recipient"
         recipient = ROOT / "reviewer.pem"
         checked_bytes(recipient, manifest["reviewer_sha256"])
         trial = subprocess.run(
@@ -166,6 +168,8 @@ def run():
             "classification": "failed_before_initializer_or_publisher",
             "source": source,
             "error_type": type(error).__name__,
+            "phase": control_phase() if stage == "authority" else stage,
+            "control_plane": control_metrics(),
         }
         if isinstance(error, IdentityFailure):
             evidence.update({"reason": error.reason, "fields": error.fields})

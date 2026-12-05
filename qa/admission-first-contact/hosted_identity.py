@@ -127,7 +127,6 @@ def _control_json_once(repository, path):
         or repository == PIPELINE and (
             path == "/git/ref/heads/main"
             or re.fullmatch(r"/actions/workflows\?per_page=100&page=[0-9]+", path)
-            or re.fullmatch(r"/actions/workflows\?per_page=100&page=[0-9]+", path)
             or re.fullmatch(rf"/issues/{ISSUE}/comments\?per_page=100&page=[1-5]", path)))
     require(allowed, "Unreviewed GitHub control endpoint")
     token = os.environ["GITHUB_TOKEN"]
@@ -443,7 +442,7 @@ def verify_predecessor(current_workflow, immutable_verified):
             if len(rows) < 100:
                 break
         else:
-            raise RuntimeError("Incomplete Qualcomm owner inventory")
+            raise IdentityFailure("Incomplete Qualcomm owner inventory", {})
         require(len(identifiers) == total, "Incomplete workflow inventory")
         require(found == (known_ids if repository == REPOSITORY else set()),
                 "Prior Qualcomm owner inventory changed")
@@ -528,6 +527,13 @@ def verify_retained_receipt():
             "Original authenticated artifact receipt does not match")
 
 
+_PHASE = "scope"
+
+
+def control_phase():
+    return _PHASE
+
+
 _LOCAL_AUTHORITY = None
 _LOCAL_BINDING = None
 _AUTHORITY_CHECKS = {"remote": 0, "local": 0}
@@ -570,7 +576,8 @@ def verify_local_authority(source):
 
 
 def verify_authority(source):
-    global _LOCAL_AUTHORITY, _LOCAL_BINDING
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING, _PHASE
+    _PHASE = "scope"
     _AUTHORITY_CHECKS["remote"] += 1
     raw = (ROOT / "scope-OFF.json").read_bytes()
     manifest = json.loads(raw)
@@ -579,12 +586,17 @@ def verify_authority(source):
     row = dict(manifest["sources"][source])
     require(row.get("issue") == ISSUE and "decision" not in row, "Invalid committed maintainer gate")
     immutable_verified = _LOCAL_AUTHORITY is not None and local_binding(source, raw) == _LOCAL_BINDING
+    _PHASE = "run"
     scope = verify_run(source)
+    _PHASE = "predecessors"
     verify_predecessor(scope["workflow_id"], immutable_verified)
+    _PHASE = "checkout"
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
+    _PHASE = "grant"
     row["decision"] = verify_approval(scope, scope["scope_sha256"])
     accepted = (scope, manifest, row)
+    _PHASE = "binding"
     binding = local_binding(source, raw)
     _LOCAL_AUTHORITY = copy.deepcopy(accepted)
     _LOCAL_BINDING = binding
