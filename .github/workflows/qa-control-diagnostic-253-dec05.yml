@@ -1,0 +1,28 @@
+name: Metadata-only diagnostic 253
+on:
+  push:
+    branches: [qa/control-diagnostic-253-dec05]
+permissions:
+  contents: read
+  actions: read
+  issues: read
+jobs:
+  diagnose:
+    if: github.repository == 'YouthOpps/ai-workspace' && github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read exact metadata without source collection
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -B qa/control-diagnostic/diagnose.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: control-diagnostic-${{ github.run_id }}
+          path: ${{ runner.temp }}/control-diagnostic.json
+          if-no-files-found: error
+          retention-days: 14
