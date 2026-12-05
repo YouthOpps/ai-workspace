@@ -1048,6 +1048,9 @@ def _request(journal, url):
                 or [r['url'] for r in AUDIT['requests']] != list(URLS[:URLS.index(url)])):
             raise Stop('Exact current policy is required for the entry')
     wait_for_request(journal, not robots)
+    # Refresh mutable hosted authority before reserving this publisher request.
+    from hosted_identity import verify_authority
+    verify_authority("qualcomm235")
     gate('capture')
     journal.verify_capture()
     state = journal.read()

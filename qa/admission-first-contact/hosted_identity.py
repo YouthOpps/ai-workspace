@@ -1,5 +1,6 @@
 """Identity checks for this temporary, nonpublishing GitHub Actions workflow."""
 
+import copy
 import hashlib
 import json
 import os
@@ -52,22 +53,6 @@ class RejectRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def control_json(repository, path):
-    try:
-        return read_control(repository, path)
-    except GitHubControlFailure as error:
-        fields = error.fields
-        reset = fields.get("rate_limit_reset")
-        if (fields.get("status") not in (403, 429)
-                or fields.get("rate_limit_remaining") != 0 or type(reset) is not int):
-            raise
-        delay = max(reset - time.time() + 2, fields.get("retry_after_seconds", 0), 0)
-        if delay > 3602:
-            raise
-        time.sleep(delay)
-        return read_control(repository, path)
-
-
-def read_control(repository, path):
     allowed = (
         repository == REPOSITORY and re.fullmatch(r"/actions/[a-zA-Z0-9/?=_&%-]+", path)
         or repository == PIPELINE and (
@@ -385,7 +370,50 @@ def verify_retained_receipt():
             "Original authenticated artifact receipt does not match")
 
 
+_LOCAL_AUTHORITY = None
+_LOCAL_BINDING = None
+_AUTHORITY_CHECKS = {"remote": 0, "local": 0}
+
+
+def local_binding(source, raw):
+    """Bind an accepted remote decision to the exact local execution inputs."""
+    names = (
+        "SOURCE", "GITHUB_ACTIONS", "GITHUB_REPOSITORY", "GITHUB_REF",
+        "GITHUB_EVENT_NAME", "GITHUB_RUN_ATTEMPT", "GITHUB_RUN_ID",
+        "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_WORKFLOW_REF",
+        "GITHUB_JOB", "GITHUB_ACTOR_ID", "GITHUB_EVENT_PATH",
+    )
+    environment = tuple((name, os.environ.get(name)) for name in names)
+    token = hashlib.sha256(os.environ.get("GITHUB_TOKEN", "").encode()).hexdigest()
+    event = Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes()
+    files = (
+        ROOT / "hosted_identity.py", ROOT / "run.py", ROOT / "reviewer.pem",
+        ROOT / source / "foundation.py", ROOT / source / "history-manifest.json",
+        ROOT.parent.parent / WORKFLOW,
+    )
+    digests = []
+    for path in files:
+        require(path.resolve() == path, "Accepted local path became indirect")
+        digests.append((str(path), hashlib.sha256(path.read_bytes()).hexdigest()))
+    return (source, hashlib.sha256(raw).hexdigest(), environment, token,
+            hashlib.sha256(event).hexdigest(), tuple(digests))
+
+
+def verify_local_authority(source):
+    """Check only immutable local custody; this never admits a new request."""
+    require(_LOCAL_AUTHORITY is not None, "No accepted remote authority")
+    raw = (ROOT / "scope-OFF.json").read_bytes()
+    require(local_binding(source, raw) == _LOCAL_BINDING,
+            "Accepted local execution binding changed")
+    require("DATA_SOURCE_TOKEN" not in os.environ,
+            "Publication credential appeared during research")
+    _AUTHORITY_CHECKS["local"] += 1
+    return copy.deepcopy(_LOCAL_AUTHORITY)
+
+
 def verify_authority(source):
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING
+    _AUTHORITY_CHECKS["remote"] += 1
     raw = (ROOT / "scope-OFF.json").read_bytes()
     manifest = json.loads(raw)
     require(__debug__ and manifest.get("enabled") is True and set(manifest["sources"]) == SOURCES,
@@ -397,4 +425,8 @@ def verify_authority(source):
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
     row["decision"] = verify_approval(scope, scope["scope_sha256"])
-    return scope, manifest, row
+    accepted = (scope, manifest, row)
+    binding = local_binding(source, raw)
+    _LOCAL_AUTHORITY = copy.deepcopy(accepted)
+    _LOCAL_BINDING = binding
+    return copy.deepcopy(accepted)

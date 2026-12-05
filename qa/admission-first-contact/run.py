@@ -60,8 +60,8 @@ def prepare(source, row, directory):
         b"        raise Stop('Nonpublishing local research only')"
     )
     new_gate = (
-        b"    from hosted_identity import verify_authority\n"
-        + f"    _, _, authority = verify_authority({source!r})\n".encode("ascii")
+        b"    from hosted_identity import verify_local_authority\n"
+        + f"    _, _, authority = verify_local_authority({source!r})\n".encode("ascii")
         + b"    if authority['decision'] != selected:\n"
         + b"        raise Stop('Original maintainer decision differs')"
     )
@@ -93,6 +93,7 @@ def prepare(source, row, directory):
 
 
 def initialize(path):
+    verify_authority(os.environ["SOURCE"])
     module = load(path)
     result = module.initialize()
     sys.stdout.buffer.write(canonical(result) + b"\n")

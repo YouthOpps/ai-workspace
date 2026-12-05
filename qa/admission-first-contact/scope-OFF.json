@@ -4,7 +4,7 @@
   "sources": {
     "qualcomm235": {
       "env_prefix": "QUALCOMM235",
-      "foundation_sha256": "29306b892b7ba1296244a5eb751ae0f854de00627020129ec2a97522fe1d480a",
+      "foundation_sha256": "19e3c4a0feabc9d81879cab6da6aaecdeb46cfa5d778aca797f7f9e8d63e5186",
       "history_sha256": "63860540482572992d6805dcfce9bad5ff7fbd827c8bc006696498376140855c",
       "issue": 235,
       "urls": [
