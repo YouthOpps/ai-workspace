@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "reviewer_sha256": "3cc135d4cb29bee423fbe1f450ee217f95fd8fe54299221c2dca875768815f16",
+  "sources": {
+    "amd233": {
+      "env_prefix": "AMD233",
+      "foundation_sha256": "5ce8cc1813974c615d248ea2791614e815b48aeb02f2bd16a7ea9204e03bc931",
+      "history_sha256": "87b1b3fb7641fcd948bd025e9f56bdd167ea4eda76e481c5a9793c2dab5e70c9",
+      "issue": 233,
+      "urls": [
+        "https://app.jibecdn.com/robots.txt",
+        "https://app.jibecdn.com/prod/search/4.11.228/main.js"
+      ]
+    }
+  }
+}
