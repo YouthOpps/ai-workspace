@@ -73,7 +73,9 @@ def _control_json_once(repository, path):
             require(response.status == 200, "Unexpected GitHub control response")
             payload = response.read(2_000_001)
     except urllib.error.HTTPError as failure:
-        fields = {"endpoint": endpoint, "status": failure.code}
+        fields = {"endpoint": endpoint, "status": failure.code,
+                  "retry_after_present": failure.headers is not None
+                  and failure.headers.get_all("Retry-After") is not None}
         for header, field in (
             ("X-RateLimit-Limit", "rate_limit"),
             ("X-RateLimit-Remaining", "rate_limit_remaining"),
@@ -100,7 +102,9 @@ def control_json(repository, path):
         try:
             return _control_json_once(repository, path)
         except GitHubControlFailure as error:
-            if error.fields.get("status") not in (502, 503, 504) or attempt == 2:
+            if (error.fields.get("status") not in (502, 503, 504)
+                    or error.fields.get("retry_after_present")
+                    or error.fields.get("close_error") or attempt == 2):
                 raise
             time.sleep(attempt + 1)
     raise IdentityFailure("GitHub metadata retry exhausted", {})

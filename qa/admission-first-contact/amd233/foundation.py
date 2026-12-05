@@ -1069,6 +1069,8 @@ def _request(journal, url):
     wait_for_request(journal, not robots)
     gate('capture')
     journal.verify_capture()
+    if now() > RETAINED_POLICY_EXPIRES:
+        raise Stop('Retained policy expired before reservation')
     state = journal.read()
     state.update(logical_id=uuid.uuid4().hex,
                  physical_id=uuid.uuid4().hex, physical_started=now(),
@@ -1098,6 +1100,8 @@ def _request(journal, url):
         with operation_deadline():
             try:
                 try:
+                    if now() > RETAINED_POLICY_EXPIRES:
+                        raise Stop('Retained policy expired before physical open')
                     response = OPENER.open(req, timeout=BODY_SECONDS)
                 except urllib.error.HTTPError as error:
                     response = error
