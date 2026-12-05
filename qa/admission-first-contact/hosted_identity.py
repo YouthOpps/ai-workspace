@@ -737,7 +737,8 @@ def verify_run(source):
             break
         # Only a genuinely empty propagation window is retryable, before initialization.
         check_fields(github_json(f"/actions/runs/{run_id}"),
-                     dict(expected_run, status="in_progress", created_at=run["created_at"]),
+                     dict(expected_run, status="in_progress", created_at=run["created_at"],
+                          workflow_id=run["workflow_id"]),
                      "Current run changed while branch inventory was invisible")
         if visibility_attempt < 4:
             time.sleep(2)
