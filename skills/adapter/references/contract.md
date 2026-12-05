@@ -40,6 +40,48 @@ For verified robots.txt retrieval only, treat HTTP 4xx responses other than 429,
 
 Under the robots-only exception, a legacy durable hold may be reclassified only through an explicitly scoped, independently reviewed migration with exact-run provenance proving it arose solely from a robots-only 403 and contains no other content refusal or applicable restriction supporting that hold. Preserve physical request history, pacing, `Retry-After`, backoff and stronger embargoes; unknown or mixed provenance must not be blindly cleared. Apply robots-purpose classification through transport, retries and redirects before writing durable refusal state. Any subsequent real content block stops retrieval and remains retained. This narrow recovery exception qualifies the retained-refusal and disabled-hold rules below; it does not itself authorize production execution or certify complete collection.
 
+### Reviewed robots redirect chains
+
+[RFC 9309 section 2.3.1.2](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1.2)
+permits robots retrieval through redirects across authorities and binds the
+resulting rules to the original authority. A different destination path alone
+does not establish an access prohibition. For this catalogue, an independently
+reviewed redirect chain may retain robots purpose under these requirements:
+
+- Start at the original HTTPS origin's literal `/robots.txt`. Before following
+  a nonliteral destination, independent review must bind the exact originating
+  request, actual redirect status and `Location`, complete response/closure
+  evidence, source revision, and proposed next URL. Keep the witnessed chain and
+  its original authority in the source README and issue evidence. New or changed
+  destinations require review before access; a caller-supplied robots flag,
+  guessed URL or path alias is insufficient.
+- Permit at most five redirect hops, with loop detection and HTTPS public
+  destinations validated at every hop. Reject credentials, authentication/login
+  routes, private or special-address targets, unsafe URLs and unreviewed origin
+  changes. Do not send credentials, rotate identity, use proxies or enter an
+  authentication flow. Assess actual headers and visible challenge/refusal
+  content before each follow; genuine protections and existing applicable
+  restrictions still stop access.
+- Preserve every physical start, completion, pending transaction, response and
+  policy provenance, shared publisher pacing, `Retry-After`, MAX/backoff values,
+  holds and unknown-history flags. The redirect chain creates no new allowance.
+  A failed or interrupted assessment remains unresolved; later redirects or a
+  rules change cannot settle it automatically.
+- Apply the terminal REP result only to the initial authority. A verified
+  terminal 4xx other than 429 is unavailable REP under the robots-only policy;
+  429 retains all rate-limit and challenge handling. A 5xx, network failure,
+  unverified chain or exhausted redirect bound is unresolved/unreachable, not
+  an empty policy. HTTP 200 HTML, a soft-404 page or ambiguous content is not a
+  valid empty REP result. Parse genuine REP and retain its applicable rules.
+  The redirect destination does not thereby authorize ordinary content access
+  on that authority, and ordinary content refusals remain refusals.
+
+This changes the reviewable transport scope, not source execution authority.
+Historical pending or held state still requires its own authenticated,
+independently reviewed resolution; missing receipts cannot be recreated from
+this rule. Collection, native testing, production and index verification remain
+separate gates.
+
 ### Independently reviewed refusal scope
 
 The robots-only exception above removes an incorrectly inferred content refusal; it does not erase a real content refusal. A separately authorized maintainer decision may instead retain a real refusal and establish its effective scope for unrelated resources. This is an explicit migration, not an automatic interpretation of HTTP 403, a new runner, a renamed family or a new source allowance. Before any further publisher request, independent review must accept all of the following:
@@ -103,7 +145,7 @@ storage or unassessed policy failure as a new ordinary connection retry. Keep
 existing retry/redirect bounds and document deliberately tightened error cases;
 a policy-only transaction is not an extra physical request.
 
-Inspect challenge bodies before following any content redirect, including 3xx responses. Determine refusal from primary visible content; hidden attributes, `aria-hidden="true"`, inline display/visibility suppression, script/template content and unrelated footer/navigation/aside text must not alone trigger a hold. Preserve genuine visible refusals within an otherwise normal publisher DOM. Robots-only status handling requires the literal `/robots.txt` path on each physical request: reject a robots redirect to another path before following it, and reject a robots-purpose flag on a content path before transport. Retain all other access and pacing protections above.
+Inspect challenge bodies before following any content redirect, including 3xx responses. Determine refusal from primary visible content; hidden attributes, `aria-hidden="true"`, inline display/visibility suppression, script/template content and unrelated footer/navigation/aside text must not alone trigger a hold. Preserve genuine visible refusals within an otherwise normal publisher DOM. Robots-only status handling starts at the literal `/robots.txt`; a later nonliteral path requires the exact [reviewed robots redirect chain](#reviewed-robots-redirect-chains), not a robots-purpose flag on arbitrary content. Reject unproved purpose before transport. Retain all other access and pacing protections above.
 
 When hosted pacing restoration uses run history and owned artifacts, require the current run to be present and validate its workflow, source, head and attempt. Require explicit job identity fields to match the exact run/attempt/head, and order completed attempts by exact-attempt job completion times rather than mutable run `updated_at`. Restore the newest applicable attempt's exact owned state before publisher access; missing, expired, mismatched or incomplete state must fail closed without falling back to an older artifact or resetting restrictions. Any exceptional legacy migration still requires its separately scoped provenance and review.
 
