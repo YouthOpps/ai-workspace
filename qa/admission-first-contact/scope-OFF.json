@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "61564f17645d4bc11ee40d6a21f1b590ed9c3d499594f31480198caaaeec8502",
+  "sources": {
+    "qualcomm235": {
+      "env_prefix": "QUALCOMM235",
+      "foundation_sha256": "62ee0045becc2082f81dc19c7e42aac08e5f35c6e9e77a0b598e3b0e38b0c944",
+      "history_sha256": "e1f2060444a5375148496a51105c79277b7d10754bcb7aba2da0485ba87305e4",
+      "issue": 235,
+      "urls": [
+        "https://careers.qualcomm.com/robots.txt",
+        "https://careers.qualcomm.com/careers/sitemap_index.xml?domain=qualcomm.com"
+      ]
+    }
+  }
+}

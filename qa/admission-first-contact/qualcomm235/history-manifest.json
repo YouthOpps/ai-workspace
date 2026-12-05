@@ -1,0 +1,60 @@
+{
+  "aggregate_data_reviewed_at": "51e2ae394402c1d1c0d2621e00216bdf031eee40",
+  "candidate_urls": [
+    "https://careers.qualcomm.com/robots.txt",
+    "https://careers.qualcomm.com/careers/sitemap_index.xml?domain=qualcomm.com"
+  ],
+  "issue": 235,
+  "known_producer_absence_reviewed_at": "299bb83f92ed2aea9e2e47650afa523147eeeada",
+  "latest_acknowledged_state": {
+    "blocked": false,
+    "completed": 1796503444.0461838,
+    "completed_logical_id": "7f40317d85354cd9ba365f73d0cf03ec",
+    "completed_physical_id": "36aec8eacb7147c3aa8561ef6627ad29",
+    "family": "youthopps-qualcomm-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1796503444.0461838,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "7f40317d85354cd9ba365f73d0cf03ec",
+    "not_before": 1796503456.2461839,
+    "observed_at": 1796503444.0461838,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "36aec8eacb7147c3aa8561ef6627ad29",
+    "physical_pending": false,
+    "physical_started": 1796503438.9388258,
+    "policy": {
+      "body_sha256": "0a24fa739f64c45eaeb4884ae8e7fc0653f94d0480ea1850c1a7822cfc0d9867",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://careers.qualcomm.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1795275266.026566,
+      1795275283.1874752,
+      1796502789.0989654,
+      1796502812.6120703,
+      1796503411.397603,
+      1796503438.9388258
+    ],
+    "target": "https://careers.qualcomm.com/careers?seniority=Intern&pid=446700567832&domain=qualcomm.com&sort_by=relevance"
+  },
+  "previous_artifact": 15952476668,
+  "previous_job": 145820695131,
+  "previous_run": 47566932221,
+  "previous_state_sha256": "6c146820f1b675cc8e0ea5ddf8d61213b91f02a555c29e898bf74b8cf6dc6be2",
+  "previous_zip_sha256": "ffb835470a1159aa7e7630ec0674443dc5c086648fcfef9a2e3bedd7d3a3267c",
+  "publisher": "Qualcomm",
+  "publisher_host": "www.qualcomm.com",
+  "publisher_requests": 0,
+  "unknown_history_preserved": true,
+  "workspace_main": "f94d7b09b77c42b800ce5003410b7f7894718e3d"
+}
