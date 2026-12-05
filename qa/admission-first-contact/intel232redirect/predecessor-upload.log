@@ -1,0 +1,175 @@
+﻿2026-11-21T15:51:12.8074513Z Current runner version: '2.338.2'
+2026-11-21T15:51:12.8092383Z ##[group]Runner Image Provisioner
+2026-11-21T15:51:12.8093039Z Hosted Compute Agent
+2026-11-21T15:51:12.8093504Z Version: 20261111.635
+2026-11-21T15:51:12.8094027Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-21T15:51:12.8094551Z Build Date: 2026-11-11T01:49:01Z
+2026-11-21T15:51:12.8095082Z Worker ID: {7d176d85-9be2-44fb-a904-9adfb1c929af}
+2026-11-21T15:51:12.8095605Z Region: us-west-2
+2026-11-21T15:51:12.8096016Z Cloud: AWS
+2026-11-21T15:51:12.8096430Z ##[endgroup]
+2026-11-21T15:51:12.8097320Z ##[group]Operating System
+2026-11-21T15:51:12.8097777Z Ubuntu
+2026-11-21T15:51:12.8098158Z 26.04.1
+2026-11-21T15:51:12.8098753Z LTS
+2026-11-21T15:51:12.8099200Z ##[endgroup]
+2026-11-21T15:51:12.8099594Z ##[group]Runner Image
+2026-11-21T15:51:12.8100024Z Image: ubuntu-26.04
+2026-11-21T15:51:12.8100431Z Version: 20261116.88.1
+2026-11-21T15:51:12.8101626Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261116.88/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-21T15:51:12.8102750Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261116.88
+2026-11-21T15:51:12.8103453Z ##[endgroup]
+2026-11-21T15:51:12.8104363Z ##[group]GITHUB_TOKEN Permissions
+2026-11-21T15:51:12.8106007Z Actions: read
+2026-11-21T15:51:12.8106415Z Contents: read
+2026-11-21T15:51:12.8106801Z Issues: read
+2026-11-21T15:51:12.8107214Z Metadata: read
+2026-11-21T15:51:12.8107611Z ##[endgroup]
+2026-11-21T15:51:12.8109324Z Secret source: Actions
+2026-11-21T15:51:12.8109941Z Cache mode: write
+2026-11-21T15:51:12.8110468Z Prepare workflow directory
+2026-11-21T15:51:12.8335167Z Prepare all required actions
+2026-11-21T15:51:12.8370580Z Getting action download info
+2026-11-21T15:51:13.2060956Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-21T15:51:14.3134795Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-21T15:51:14.6337311Z Complete job name: First contact intel232
+2026-11-21T15:51:14.7056139Z ##[group]Run actions/checkout@v4
+2026-11-21T15:51:14.7057385Z with:
+2026-11-21T15:51:14.7058180Z   persist-credentials: false
+2026-11-21T15:51:14.7059169Z   repository: YouthOpps/ai-workspace
+2026-11-21T15:51:14.7066025Z   token: ***
+2026-11-21T15:51:14.7066814Z   ssh-strict: true
+2026-11-21T15:51:14.7067658Z   ssh-user: git
+2026-11-21T15:51:14.7068433Z   clean: true
+2026-11-21T15:51:14.7069252Z   sparse-checkout-cone-mode: true
+2026-11-21T15:51:14.7070223Z   fetch-depth: 1
+2026-11-21T15:51:14.7071157Z   fetch-tags: false
+2026-11-21T15:51:14.7072019Z   show-progress: true
+2026-11-21T15:51:14.7072829Z   lfs: false
+2026-11-21T15:51:14.7073587Z   submodules: false
+2026-11-21T15:51:14.7074452Z   set-safe-directory: true
+2026-11-21T15:51:14.7075353Z   allow-unsafe-pr-checkout: false
+2026-11-21T15:51:14.7076490Z ##[endgroup]
+2026-11-21T15:51:16.9713557Z Syncing repository: YouthOpps/ai-workspace
+2026-11-21T15:51:16.9715883Z ##[group]Getting Git version info
+2026-11-21T15:51:16.9716697Z Working directory is '/home/runner/work/ai-workspace/ai-workspace'
+2026-11-21T15:51:16.9717709Z [command]/usr/bin/git version
+2026-11-21T15:51:16.9718119Z git version 2.56.1
+2026-11-21T15:51:16.9722740Z ##[endgroup]
+2026-11-21T15:51:16.9733368Z Temporarily overriding HOME='/home/runner/work/_temp/6754ff6c-8a63-4c80-a4cf-20d374ab3c1a' before making global git config changes
+2026-11-21T15:51:16.9734602Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-21T15:51:16.9736975Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-workspace/ai-workspace
+2026-11-21T15:51:16.9821341Z Deleting the contents of '/home/runner/work/ai-workspace/ai-workspace'
+2026-11-21T15:51:16.9823758Z ##[group]Initializing the repository
+2026-11-21T15:51:16.9827010Z [command]/usr/bin/git init /home/runner/work/ai-workspace/ai-workspace
+2026-11-21T15:51:17.0443840Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-21T15:51:17.0445239Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-21T15:51:17.0445908Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-21T15:51:17.0446448Z hint: call:
+2026-11-21T15:51:17.0446739Z hint:
+2026-11-21T15:51:17.0447150Z hint: 	git config --global init.defaultBranch <name>
+2026-11-21T15:51:17.0447484Z hint:
+2026-11-21T15:51:17.0447915Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-21T15:51:17.0448606Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-21T15:51:17.0449062Z hint:
+2026-11-21T15:51:17.0449421Z hint: 	git branch -m <name>
+2026-11-21T15:51:17.0449772Z hint:
+2026-11-21T15:51:17.0450224Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-21T15:51:17.0468681Z Initialized empty Git repository in /home/runner/work/ai-workspace/ai-workspace/.git/
+2026-11-21T15:51:17.0477011Z [command]/usr/bin/git remote add origin https://github.com/YouthOpps/ai-workspace
+2026-11-21T15:51:17.0531718Z ##[endgroup]
+2026-11-21T15:51:17.0532241Z ##[group]Disabling automatic garbage collection
+2026-11-21T15:51:17.0534481Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-21T15:51:17.0557315Z ##[endgroup]
+2026-11-21T15:51:17.0557968Z ##[group]Setting up auth
+2026-11-21T15:51:17.0561891Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-21T15:51:17.0585792Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-21T15:51:17.2592272Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-21T15:51:17.2616620Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-21T15:51:17.2790209Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-21T15:51:17.2816567Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-21T15:51:17.2984220Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-21T15:51:17.3008488Z ##[endgroup]
+2026-11-21T15:51:17.3009033Z ##[group]Fetching the repository
+2026-11-21T15:51:17.3015293Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +95d930e030777013b4689916d273ea773b655817:refs/remotes/origin/qa/intel-inventory-discovery-232
+2026-11-21T15:51:17.7881035Z From https://github.com/YouthOpps/ai-workspace
+2026-11-21T15:51:17.7881778Z  * [new ref]         95d930e030777013b4689916d273ea773b655817 -> origin/qa/intel-inventory-discovery-232
+2026-11-21T15:51:17.7885789Z ##[endgroup]
+2026-11-21T15:51:17.7886515Z ##[group]Determining the checkout info
+2026-11-21T15:51:17.7887510Z ##[endgroup]
+2026-11-21T15:51:17.7893094Z [command]/usr/bin/git sparse-checkout disable
+2026-11-21T15:51:17.7939399Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-21T15:51:17.7960315Z ##[group]Checking out the ref
+2026-11-21T15:51:17.7963939Z [command]/usr/bin/git checkout --progress --force -B qa/intel-inventory-discovery-232 refs/remotes/origin/qa/intel-inventory-discovery-232
+2026-11-21T15:51:17.8049055Z Switched to a new branch 'qa/intel-inventory-discovery-232'
+2026-11-21T15:51:17.8056435Z branch 'qa/intel-inventory-discovery-232' set up to track 'origin/qa/intel-inventory-discovery-232'.
+2026-11-21T15:51:17.8063678Z ##[endgroup]
+2026-11-21T15:51:17.8096547Z [command]/usr/bin/git log -1 --format=%H
+2026-11-21T15:51:17.8114151Z 95d930e030777013b4689916d273ea773b655817
+2026-11-21T15:51:17.8120284Z ##[group]Removing auth
+2026-11-21T15:51:17.8123207Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-21T15:51:17.8142884Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-21T15:51:17.8328570Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-21T15:51:17.8344339Z http.https://github.com/.extraheader
+2026-11-21T15:51:17.8349260Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-21T15:51:17.8368316Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-21T15:51:17.8540365Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-21T15:51:17.8559865Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-21T15:51:17.8727830Z ##[endgroup]
+2026-11-21T15:51:17.8892959Z ##[group]Run python -B qa/admission-first-contact/run.py
+2026-11-21T15:51:17.8893390Z [36;1mpython -B qa/admission-first-contact/run.py[0m
+2026-11-21T15:51:17.8915816Z shell: /usr/bin/bash -e {0}
+2026-11-21T15:51:17.8916152Z env:
+2026-11-21T15:51:17.8916404Z   SOURCE: intel232
+2026-11-21T15:51:17.8918253Z   GITHUB_TOKEN: ***
+2026-11-21T15:51:17.8918566Z ##[endgroup]
+2026-11-21T15:52:26.1694737Z intel232: stopped, requests=1, complete encrypted evidence=yes
+2026-11-21T15:52:26.4114228Z Traceback (most recent call last):
+2026-11-21T15:52:26.4118727Z   File "/home/runner/work/ai-workspace/ai-workspace/qa/admission-first-contact/run.py", line 269, in <module>
+2026-11-21T15:52:26.4120044Z     run()
+2026-11-21T15:52:26.4120523Z     ~~~^^
+2026-11-21T15:52:26.4121774Z   File "/home/runner/work/ai-workspace/ai-workspace/qa/admission-first-contact/run.py", line 262, in run
+2026-11-21T15:52:26.4123641Z     require(settled and complete, "First contact did not settle with complete retained evidence")
+2026-11-21T15:52:26.4124941Z     ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-21T15:52:26.4126395Z   File "/home/runner/work/ai-workspace/ai-workspace/qa/admission-first-contact/hosted_identity.py", line 46, in require
+2026-11-21T15:52:26.4127784Z     raise RuntimeError(message)
+2026-11-21T15:52:26.4128733Z RuntimeError: First contact did not settle with complete retained evidence
+2026-11-21T15:52:26.4334174Z ##[error]Process completed with exit code 1.
+2026-11-21T15:52:26.4415835Z ##[group]Run actions/upload-artifact@v4
+2026-11-21T15:52:26.4416111Z with:
+2026-11-21T15:52:26.4416356Z   name: first-contact-intel232-44921369876-1
+2026-11-21T15:52:26.4416723Z   path: /home/runner/work/_temp/admissions-first-contact/intel232/
+2026-11-21T15:52:26.4417046Z   if-no-files-found: error
+2026-11-21T15:52:26.4417322Z   retention-days: 14
+2026-11-21T15:52:26.4417555Z   compression-level: 6
+2026-11-21T15:52:26.4417782Z   overwrite: false
+2026-11-21T15:52:26.4418084Z   include-hidden-files: false
+2026-11-21T15:52:26.4418319Z ##[endgroup]
+2026-11-21T15:52:26.5673980Z (node:2509) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-21T15:52:26.5674661Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-21T15:52:26.5716634Z With the provided path, there will be 5 files uploaded
+2026-11-21T15:52:26.5731785Z Artifact name is valid!
+2026-11-21T15:52:26.5732402Z Root directory input is valid!
+2026-11-21T15:52:27.1604020Z Beginning upload of artifact content to blob storage
+2026-11-21T15:52:27.1781509Z (node:2509) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-21T15:52:27.5073720Z Uploaded bytes 10564
+2026-11-21T15:52:27.5957544Z Finished uploading artifact content to blob storage!
+2026-11-21T15:52:27.5958480Z SHA256 digest of uploaded artifact zip is 4e426de70b45025d10474b5fd3a10be35eae274951fa474dd52fe0cacd93b3c7
+2026-11-21T15:52:27.5958974Z Finalizing artifact upload
+2026-11-21T15:52:27.9859901Z Artifact first-contact-intel232-44921369876-1.zip successfully finalized. Artifact ID 14713268866
+2026-11-21T15:52:27.9860611Z Artifact first-contact-intel232-44921369876-1 has been successfully uploaded! Final size is 10564 bytes. Artifact ID is 14713268866
+2026-11-21T15:52:27.9864748Z Artifact download URL: https://github.com/YouthOpps/ai-workspace/actions/runs/44921369876/artifacts/14713268866
+2026-11-21T15:52:28.0033131Z Post job cleanup.
+2026-11-21T15:52:28.0667423Z [command]/usr/bin/git version
+2026-11-21T15:52:28.0687274Z git version 2.56.1
+2026-11-21T15:52:28.0712442Z Temporarily overriding HOME='/home/runner/work/_temp/4af1b913-8f8d-495c-b323-bb96efeea974' before making global git config changes
+2026-11-21T15:52:28.0713505Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-21T15:52:28.0714466Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-workspace/ai-workspace
+2026-11-21T15:52:28.0741777Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-21T15:52:28.0764165Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-21T15:52:28.0950467Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-21T15:52:28.0971413Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-21T15:52:28.1170212Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-21T15:52:28.1191910Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-21T15:52:28.1482635Z Cleaning up orphan processes
+2026-11-21T15:52:28.1719294Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

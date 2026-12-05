@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "4e426de70b45025d10474b5fd3a10be35eae274951fa474dd52fe0cacd93b3c7",
+  "artifact_id": 14713268866,
+  "artifact_name": "first-contact-intel232-44921369876-1",
+  "current_artifact_inventory_count": 0,
+  "evidence_kind": "Authenticated original Actions upload step, not a reconstructed artifact API response",
+  "head_sha": "95d930e030777013b4689916d273ea773b655817",
+  "job_id": 136897910544,
+  "run_attempt": 1,
+  "run_id": 44921369876,
+  "size_in_bytes": 10564,
+  "upload_log_sha256": "7870bb81c4112ee0f7af26b1ab886450bb8375a76b1f3796f46fc03508188262"
+}
