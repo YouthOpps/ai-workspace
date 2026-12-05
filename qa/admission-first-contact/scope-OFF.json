@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "1d9843e873a4486159a2567af67e339e0d95c35c026ffd3baf6ccc75b84dac25",
+  "sources": {
+    "salesforce558": {
+      "env_prefix": "SALESFORCE558",
+      "foundation_sha256": "caf680ffbacf9149b2da62dea74413c4450b857321cfbc9eb6e5b4c52fc95e11",
+      "history_sha256": "2ccd9b95e1b876b234a9925189e992e1587f0301d2f24766fd252c765e00cc8e",
+      "issue": 558,
+      "urls": [
+        "https://careers.salesforce.com/robots.txt",
+        "https://careers.salesforce.com/en/university/"
+      ]
+    }
+  }
+}

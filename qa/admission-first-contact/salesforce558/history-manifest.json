@@ -1,0 +1,21 @@
+{
+  "absence_checks": [
+    "No Salesforce/Futureforce normal or research workflow found across canonical full inventories",
+    "No adapter or workflow text match in pipeline main; zero Salesforce adapter commit history",
+    "All-state source issue search returned only assigned558 and umbrella475",
+    "No prior Salesforce/Futureforce retained research filename or top-level research-manifest content found"
+  ],
+  "aggregate_data_reviewed_at": "51e2ae394402c1d1c0d2621e00216bdf031eee40",
+  "candidate_urls": [
+    "https://careers.salesforce.com/robots.txt",
+    "https://careers.salesforce.com/en/university/"
+  ],
+  "issue": 558,
+  "known_producer_absence_reviewed_at": "ed142c4bd3095dafa8ec924d4a58b235d120f0ad",
+  "limitation": "This records searched known sources; it does not assert universal zero historical publisher access.",
+  "publisher": "Salesforce",
+  "publisher_host": "careers.salesforce.com",
+  "publisher_requests": 0,
+  "unknown_history_preserved": true,
+  "workspace_main": "f94d7b09b77c42b800ce5003410b7f7894718e3d"
+}
