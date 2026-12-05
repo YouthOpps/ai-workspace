@@ -1,0 +1,40 @@
+{
+  "issue": 566,
+  "publisher": "Cloudflare",
+  "publisher_host": "www.cloudflare.com",
+  "candidate_urls": [
+    "https://www.cloudflare.com/robots.txt",
+    "https://www.cloudflare.com/careers/"
+  ],
+  "known_owned_predecessors": [],
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3",
+  "pipeline_main": "e6e2599f9dabc8eb1ed0ba4f3110e39f8d7f590c",
+  "audit": {
+    "ai-workspace-workflows": {
+      "sha256": "2e8428eed21f55fcc35782a782be913fbd08f7c131ce3d0cef54d413441eb0cb",
+      "rows": 202
+    },
+    "ai-workspace-branches": {
+      "sha256": "4cfd333c41282d03de6495fd8220f2bcbdd4426e650424d9f1853efe3703ccc3",
+      "rows": 233
+    },
+    "data-pipeline-workflows": {
+      "sha256": "761c33abc4e705f2339ad2dcd61f515c7f43e74f45540ab2427ad68989d83578",
+      "rows": 203
+    },
+    "data-pipeline-branches": {
+      "sha256": "b21f343e42172c5e7f9e8e53c6f765e2577d7c4683957fa0795b6ca00dc2a9d4",
+      "rows": 242
+    },
+    "local-origin-alias-scan": {
+      "sha256": "bafcfce80afcba25e309c2afc04d83c12ce890c64729d95a1b620a42d638b6f5",
+      "rows": 2
+    },
+    "legacy-site-workflows": {
+      "sha256": "7692eefc2f3adb8f7d13566c316502d742c980568721c164ae900b1d479795c2",
+      "rows": 4
+    }
+  },
+  "limits": "No retained www.cloudflare.com origin journal or publisher owner found, including research-global-access. Four retired name-matching workflows are YouthOpps live website verifiers, with their actual revision scripts and sole run identities reviewed. They are not Cloudflare employer-source predecessors. No inference of historical zero requests: both legacy unknown flags remain true, startup quiet60 seconds and all discovered stronger constraints retained. New owner or changed legacy verifier history stops access."
+}
