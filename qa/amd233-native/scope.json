@@ -1,0 +1,13 @@
+{
+  "pipeline_sha": "e0863c9e4062099b25cac85dc9ce58de7b87d7f1",
+  "website_sha": "b1dce1c2af7b808e129b4605739aaade6fe4ffc4",
+  "source_files": {
+    "adapter.py": "63bf10c828046462b4dacdda3bb770f901fb550fc1bf0c4afde052b8b3cba39d",
+    "test_adapter.py": "da022cd334851bfe7ce2260e16e8cd3299b7af9c0791b09896acd2ebe908f056",
+    "README.md": "3780cd43bf59cf4acac2dc4cd05beae3ca8a775d3ef2e30a5045eeb8734cff25"
+  },
+  "publication": false,
+  "original_test": "adapters/amd/test_adapter.py",
+  "complete_scope": "Both complete publisher-labelled student and graduate inventories with all page totals reconciled, closing full inventory comparison and actual US country filtering.",
+  "predecessor_state_sha256": "89b66b164b91589d2273d46ad4114aa3cf53db2d050e513aad723d2f6cdb5d43"
+}
