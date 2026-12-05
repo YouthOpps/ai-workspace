@@ -127,6 +127,7 @@ def _control_json_once(repository, path):
         or repository == PIPELINE and (
             path == "/git/ref/heads/main"
             or re.fullmatch(r"/actions/workflows\?per_page=100&page=[0-9]+", path)
+            or re.fullmatch(r"/actions/workflows\?per_page=100&page=[0-9]+", path)
             or re.fullmatch(rf"/issues/{ISSUE}/comments\?per_page=100&page=[1-5]", path)))
     require(allowed, "Unreviewed GitHub control endpoint")
     token = os.environ["GITHUB_TOKEN"]
@@ -418,21 +419,34 @@ def verify_predecessor(current_workflow, immutable_verified):
     """Reject new attempts on all owners; require the latest authentic state artifact."""
     predecessors = ((426077529, 44919791044, 136893107715, 'a1ed001eb9dd3983324225a59d9c19c5abda458d', 'qa/qualcomm-inventory-discovery-235', '.github/workflows/qa-qualcomm-inventory-discovery-235.yml', 'success', 'First contact qualcomm235', 14713078527, 'first-contact-qualcomm235-44919791044-1', 66202, 'c60cfc4e8a00b79df56105ff7d5c09bce58f267a5dd3c9f855205eb2b5b8fa27'), (442365319, 47565927303, 145817535509, 'ded8065e09abf1e97a86ad052b548e478b956f6a', 'qa/qualcomm-americas-markdown-dec05', '.github/workflows/qa-qualcomm-americas-markdown-dec05.yml', 'success', 'First contact qualcomm235', 15952440631, 'first-contact-qualcomm235-47565927303-1', 70297, '2d666f1929a746d896c3db7b865b95489c9173a0a35fa34126af79aedb9b5015'), (442372518, 47566932221, 145820695131, '9ece6c132e7fa608c47859cbc84b2dec5a756950', 'qa/qualcomm-intern-search-dec05', '.github/workflows/qa-qualcomm-intern-search-dec05.yml', 'success', 'First contact qualcomm235', 15952476668, 'first-contact-qualcomm235-47566932221-1', 465847, 'ffb835470a1159aa7e7630ec0674443dc5c086648fcfef9a2e3bedd7d3a3267c'), (442376988, 47567558317, 145822671938, 'e83824d1d8111709d7d86121fc094a42e9ba550a', 'qa/qualcomm-careers-sitemap-dec05', '.github/workflows/qa-qualcomm-careers-sitemap-dec05.yml', 'success', 'First contact qualcomm235', 15953315558, 'first-contact-qualcomm235-47567558317-1', 68091, '0e714322b54927e6f089801fbe87d3368ef92093ae9738b9e4055b0abfcfd4a8'), (442382127, 47568212023, 145824751026, '6e179c49536d884d0ff5f3d969600d050ef0962b', 'qa/qualcomm-careers-children-dec05', '.github/workflows/qa-qualcomm-careers-children-dec05.yml', 'success', 'First contact qualcomm235', 15952603618, 'first-contact-qualcomm235-47568212023-1', 819277, '43a5d7590b358a3ea03b6b486aae3d69119ef94572c21f40ffbb3dd18cf7cea2'), (442386786, 47568857505, 145826784857, '7b71303647a834dc476ec54de820cff098127a3b', 'qa/qualcomm-careers-details-dec05', '.github/workflows/qa-qualcomm-careers-details-dec05.yml', 'failure', 'First contact qualcomm235', 15952799196, 'first-contact-qualcomm235-47568857505-1', 689, '98813682beea1ec68e864b9a7d3f6adb8bed5e5fcda9c69b0caaa5c2ef2217e0'))
     known_ids = {row[0] for row in predecessors} | {current_workflow}
-    observed_ids = set()
-    for page in range(1, 11):
-        listing = github_json(f"/actions/workflows?per_page=100&page={page}")
-        rows = listing.get("workflows")
-        require(type(rows) is list, "Workflow inventory is unavailable")
-        for item in rows:
-            if "qualcomm" in (str(item.get("name", "")) + " " + str(item.get("path", ""))).casefold():
-                require(type(item.get("id")) is int and item["id"] in known_ids,
-                        "Unreviewed Qualcomm workflow owner")
-                observed_ids.add(item["id"])
-        if len(rows) < 100:
-            break
-    else:
-        raise IdentityFailure("Qualcomm workflow inventory pagination is incomplete", {})
-    require(observed_ids == known_ids, "Qualcomm owner inventory changed")
+    for repository in (REPOSITORY, PIPELINE):
+        found, identifiers, total = set(), set(), None
+        for page in range(1, 21):
+            reader = github_json if repository == REPOSITORY else public_pipeline_json
+            listing = reader(f"/actions/workflows?per_page=100&page={page}")
+            rows = listing.get("workflows")
+            require(type(rows) is list and type(listing.get("total_count")) is int,
+                    "Unknown workflow inventory")
+            if total is None:
+                total = listing["total_count"]
+            require(total == listing["total_count"], "Workflow inventory changed during scan")
+            for workflow in rows:
+                identifier = workflow.get("id")
+                require(type(identifier) is int and identifier not in identifiers,
+                        "Duplicate or malformed workflow identifier")
+                identifiers.add(identifier)
+                if "qualcomm" not in (str(workflow.get("name", "")) + str(workflow.get("path", ""))).lower():
+                    continue
+                require(repository == REPOSITORY and identifier in known_ids,
+                        "Unreviewed Qualcomm publisher owner exists")
+                found.add(identifier)
+            if len(rows) < 100:
+                break
+        else:
+            raise RuntimeError("Incomplete Qualcomm owner inventory")
+        require(len(identifiers) == total, "Incomplete workflow inventory")
+        require(found == (known_ids if repository == REPOSITORY else set()),
+                "Prior Qualcomm owner inventory changed")
 
     for (workflow, run_id, job_id, head, branch, path, conclusion, job_name,
          artifact_id, artifact_name, size, archive_digest) in predecessors:
