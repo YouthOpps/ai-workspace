@@ -176,9 +176,14 @@
     "workflow_id": 442460398
   },
   "rep_received_receipt": {
+    "age_present": false,
     "body_bytes": 14256,
     "body_sha256": "905d8800d5cc13bac380697922770b4c201bd32e570b858ff481cab029bbe20d",
+    "cache_control": "max-age=86400",
     "complete_eof": true,
+    "date": "Sat, 05 Dec 2026 22:59:14 GMT",
+    "expires": "Sun, 06 Dec 2026 22:59:14 GMT",
+    "expires_at": 1796597954.0,
     "headers_sha256": "82064808faecdd0276519c77db30207cbe5116f4dae06f38306e933c1b83d24e",
     "request_id": "0e8091958eb14179ad9aa0794940ed39",
     "retry_after_present": false,

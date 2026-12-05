@@ -5,8 +5,8 @@
   "sources": {
     "salesforce558redirect": {
       "env_prefix": "SALESFORCE558REDIRECT",
-      "foundation_sha256": "08c4702910f7234330c87c08500fd532f036fbc8ca63490b415926f10aead520",
-      "history_sha256": "cc9740ff8af6832804936798e40ed88b402d384e42249d9ea198c511b4232c05",
+      "foundation_sha256": "eb99113b0baea76d32a48942812c0fdee5661f7d56569019bfff826a3a82e9d6",
+      "history_sha256": "de9e1f9f0b390111f13eaa4606b51e5859e5f967ff4d10c82283e1e43750197e",
       "issue": 558,
       "reviewed_robots_sha256": "905d8800d5cc13bac380697922770b4c201bd32e570b858ff481cab029bbe20d",
       "urls": [

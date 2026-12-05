@@ -33,6 +33,7 @@ REDIRECT_ROBOTS = 'https://www.salesforce.com/404/'
 URLS = (ENTRY,)
 HISTORICAL_TARGETS = (OLD_ROBOTS, OLD_ENTRY, REDIRECT_ROBOTS, ROBOTS) + URLS
 RECEIPT_SHA256 = '41f6d0f35610f2448daa32cdbadab987be04a3581c98b32bdf302981cc8861f7'
+REVIEWED_REP_EXPIRES_AT = 1796597954.0
 REVIEWED_REP_SHA256 = '905d8800d5cc13bac380697922770b4c201bd32e570b858ff481cab029bbe20d'
 REVIEWED_OTHER_AGENTS = frozenset(('acunetix security scanner', 'acunetix web vulnerability scanner', 'mozilla/4.0 (compatible; msie 4.01; windows nt; ms search 4.0 robot)', 'mozilla/4.0 (compatible; msie 4.01; windows nt; ms search 5.0 robot)', 'mozilla/4.0 (compatible; msie 6.0; windows nt; ms search 4.0 robot)', 'mozilla/4.0 (compatible; msie 6.0; windows nt; ms search 5.0 robot)', 'ms search 4.0 robot'))
 ROOT_INITIALIZATION_DECISION = None
@@ -196,7 +197,7 @@ def initial_state():
     body = (WORK / 'reviewed-robots.txt').read_bytes()
     validate(state)
     if (digest(canonical(state)) != '09bddabcaa49a41f867c30b16838828065e097e099b0816490ac20eccc27c425'
-            or digest(canonical(proof)) != 'e556d93e60de1d1ab01ddceee545e8f2f4065fe42e73a9baf2b93bd4f8ee0271'
+            or digest(canonical(proof)) != 'dd45d338f6691e9b8eac27768bcd597f94c1ff7e40546ad9b52f51e901ff1324'
             or digest(body) != REVIEWED_REP_SHA256
             or state['target'] != ROBOTS or not state['in_flight']
             or not state['physical_pending'] or state['blocked']
@@ -215,6 +216,8 @@ def initial_state():
         state['blocked'] = True
     closed = proof['wall_completion']
     stamp = now()
+    if stamp >= REVIEWED_REP_EXPIRES_AT:
+        raise Stop('Reviewed REP expired before initialization')
     if not state['observed_at'] <= proof['wall_start'] <= closed <= stamp:
         raise Stop('Received REP clock differs')
     state.update(completed=closed, observed_at=stamp,
@@ -1112,6 +1115,8 @@ def _request(journal, url):
                 or AUDIT['requests']):
             raise Stop('Exact current policy is required for the entry')
     wait_for_request(journal, not robots)
+    if now() >= REVIEWED_REP_EXPIRES_AT:
+        raise Stop('Reviewed REP expired before reservation')
     # Check the immutable exclusive admission lease before reservation.
     from hosted_identity import verify_admission
     verify_admission('salesforce558redirect')

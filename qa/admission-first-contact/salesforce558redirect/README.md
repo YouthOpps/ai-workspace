@@ -19,3 +19,8 @@ The sole new request is the witnessed canonical internship landing, admitted
 only under the actual received new-origin REP and existing 300-second frozen
 lease. There is no robots refetch, new redirect, cookie reuse, identity change
 or challenge flow. This is research, not a production or indexing success.
+
+The actual REP response permits caching for 86,400 seconds and expires at
+2026-12-06 22:59:14 UTC. Both initialization and the post-pacing admission check
+refuse at that exact publisher deadline; the retained body cannot authorize a
+later request merely because its hash and original owner still match.
