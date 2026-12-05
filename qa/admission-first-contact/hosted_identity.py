@@ -276,9 +276,26 @@ def verify_run(source):
     }
 
 
-def verify_predecessor():
-    """Require every prior owner to retain its only retired attempt and artifact."""
-    predecessors = ((431492450, 45805407788, 139859215743, 'f69fdfdb4259d57dbe940a545a255d98be4549da', 'qa/amd-reviewed-category-233', '.github/workflows/qa-amd-reviewed-category-233.yml', 'success', 'First contact amd233', 15109117249, 'first-contact-amd233-45805407788-1', 620199, '20c796ac399ff8fe8fc0db6e7cb8f2a0f03f10d7de728347327a7716ca8c013e'),)
+def verify_predecessor(current_workflow):
+    """Reject new attempts on all owners; require the latest authentic state artifact."""
+    predecessors = ((426077440, 44919779094, 136893073360, '469b58d11ec18a18c3a12184c1e46081f722552f', 'qa/amd-inventory-discovery-233', '.github/workflows/qa-amd-inventory-discovery-233.yml', 'success', 'First contact amd233', 14713023434, 'first-contact-amd233-44919779094-1', 642033, 'a607a4eb050d2a0f3fb3f64895e8c0c8671653e7772461bdaf455645851472f2'), (431481439, 45803623927, 139852980183, 'b114cd0a96c190e2f93dcc2995075424535058eb', 'qa/amd-student-inventory-233', '.github/workflows/qa-amd-student-inventory-233.yml', 'failure', 'First contact amd233', 15109000816, 'first-contact-amd233-45803623927-1', 51875, 'add11f474ee4c4deb00b55e6bfb515387b9514186738de28405638ae67c0fc98'), (431486019, 45804418485, 139855758115, '5d9b8d179dcf59cb649fa783b8a0e39182f02cfe', 'qa/233-amd-student-redirect-settlement', '.github/workflows/qa-amd-student-redirect-settlement.yml', 'success', 'settle', 15107579523, 'amd233-redirect-settlement', 1453, '5c1f0fef57e94d941fdf10ef535d5204977d269fcf8401a72132f258a2cba266'), (431488037, 45804743890, 139856888944, 'db9eb05eac4b1610caf76c07f6bbdb5edbec6277', 'qa/amd-canonical-student-233', '.github/workflows/qa-amd-canonical-student-233.yml', 'failure', 'First contact amd233', 15109280236, 'first-contact-amd233-45804743890-1', 548, '6f87f276f71dc1168f19b026502917d66b817d1221a93d30d4f6a8b3d9ea69e3'), (431492450, 45805407788, 139859215743, 'f69fdfdb4259d57dbe940a545a255d98be4549da', 'qa/amd-reviewed-category-233', '.github/workflows/qa-amd-reviewed-category-233.yml', 'success', 'First contact amd233', 15109117249, 'first-contact-amd233-45805407788-1', 620199, '20c796ac399ff8fe8fc0db6e7cb8f2a0f03f10d7de728347327a7716ca8c013e'))
+    known_ids = {row[0] for row in predecessors} | {current_workflow}
+    observed_ids = set()
+    for page in range(1, 11):
+        listing = github_json(f"/actions/workflows?per_page=100&page={page}")
+        rows = listing.get("workflows")
+        require(type(rows) is list, "Workflow inventory is unavailable")
+        for item in rows:
+            if "amd" in (str(item.get("name", "")) + " " + str(item.get("path", ""))).casefold():
+                require(type(item.get("id")) is int and item["id"] in known_ids,
+                        "Unreviewed AMD workflow owner")
+                observed_ids.add(item["id"])
+        if len(rows) < 100:
+            break
+    else:
+        raise IdentityFailure("AMD workflow inventory pagination is incomplete", {})
+    require(observed_ids == known_ids, "AMD owner inventory changed")
+
     for (workflow, run_id, job_id, head, branch, path, conclusion, job_name,
          artifact_id, artifact_name, size, archive_digest) in predecessors:
         expected = {
@@ -304,6 +321,11 @@ def verify_predecessor():
             "id": job_id, "run_id": run_id, "head_sha": head, "name": job_name,
             "head_branch": branch, "run_attempt": 1, "status": "completed", "conclusion": conclusion,
         }, "Predecessor job differs")
+        # Older archives can expire without superseding this exact latest
+        # completed owner. Their full run/attempt/job/retirement checks above
+        # remain mandatory; only the latest archive can restore access state.
+        if run_id != 45805407788:
+            continue
         artifacts = github_json(f"/actions/runs/{run_id}/artifacts?per_page=2")
         require(artifacts["total_count"] == 1 and len(artifacts["artifacts"]) == 1,
                 "Exact predecessor artifact inventory differs")
@@ -322,7 +344,7 @@ def verify_authority(source):
     row = dict(manifest["sources"][source])
     require(row.get("issue") == ISSUE and "decision" not in row, "Invalid committed maintainer gate")
     scope = verify_run(source)
-    verify_predecessor()
+    verify_predecessor(scope["workflow_id"])
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
     row["decision"] = verify_approval(scope, scope["scope_sha256"])
