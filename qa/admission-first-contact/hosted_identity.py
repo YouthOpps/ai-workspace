@@ -21,7 +21,7 @@ SOURCES = frozenset(("cisco236",))
 PIPELINE = "YouthOpps/data-pipeline"
 ISSUE = 236
 SUBTREE = "qa/admission-first-contact"
-PIPELINE_SHA = "ed142c4bd3095dafa8ec924d4a58b235d120f0ad"
+PIPELINE_SHA = "299bb83f92ed2aea9e2e47650afa523147eeeada"
 MAINTAINER_ID = 12278069
 UTC_SECOND = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 STARTUP_STATES = frozenset(("queued", "requested", "pending", "waiting"))
@@ -57,6 +57,7 @@ def control_json(repository, path):
         repository == REPOSITORY and re.fullmatch(r"/actions/[a-zA-Z0-9/?=_&%-]+", path)
         or repository == PIPELINE and (
             path == "/git/ref/heads/main"
+            or re.fullmatch(r"/actions/workflows\?per_page=100&page=[1-9][0-9]?", path)
             or re.fullmatch(rf"/issues/{ISSUE}/comments\?per_page=100&page=[1-5]", path)))
     require(allowed, "Unreviewed GitHub control endpoint")
     request = urllib.request.Request(
@@ -252,7 +253,7 @@ def verify_run(source):
         return selected[0]
 
     job = poll_active(f"/actions/runs/{run_id}/attempts/1/jobs?per_page=10", {
-        "run_id": run_id, "head_sha": sha,
+        "run_id": run_id, "head_sha": sha, "run_attempt": 1, "head_branch": BRANCH,
     }, "Job API", select_job)
     require(type(run.get("workflow_id")) is int and type(job.get("id")) is int,
             "Unexpected current workflow or job identifier")
@@ -310,25 +311,41 @@ def verify_predecessor():
                 "workflow_run.id": run_id, "workflow_run.head_sha": head,
                 "workflow_run.head_branch": branch,
             }, "Retained predecessor artifact metadata differs")
-    expected_workflows = {426078993, 442364420}
-    found = set()
-    for page in range(1, 21):
-        listing = github_json(f"/actions/workflows?per_page=100&page={page}")
-        rows = listing.get("workflows")
-        require(type(rows) is list, "Unknown workflow inventory")
-        for workflow in rows:
-            if "cisco" not in (str(workflow.get("name", "")) + str(workflow.get("path", ""))).lower():
-                continue
-            if workflow.get("path") == WORKFLOW:
-                continue
-            require(workflow.get("id") in expected_workflows,
-                    "Unreviewed Cisco publisher owner exists")
-            found.add(workflow["id"])
-        if len(rows) < 100:
-            break
-    else:
-        raise RuntimeError("Incomplete Cisco owner inventory")
-    require(found == expected_workflows, "Prior Cisco owner inventory changed")
+    for repository, fetch, expected_workflows in (
+        (REPOSITORY, github_json, {426078993, 442364420}),
+        (PIPELINE, public_pipeline_json, set()),
+    ):
+        found = set()
+        all_ids = set()
+        expected_total = None
+        for page in range(1, 21):
+            listing = fetch(f"/actions/workflows?per_page=100&page={page}")
+            rows = listing.get("workflows")
+            total = listing.get("total_count")
+            require(type(rows) is list and type(total) is int and total >= 0,
+                    "Unknown workflow inventory")
+            if expected_total is None:
+                expected_total = total
+            require(total == expected_total, "Workflow inventory total changed")
+            for workflow in rows:
+                workflow_id = workflow.get("id")
+                require(type(workflow_id) is int and workflow_id not in all_ids,
+                        "Duplicate or invalid workflow identity")
+                all_ids.add(workflow_id)
+                if "cisco" not in (str(workflow.get("name", "")) + str(workflow.get("path", ""))).lower():
+                    continue
+                if repository == REPOSITORY and workflow.get("path") == WORKFLOW:
+                    continue
+                require(workflow_id in expected_workflows,
+                        "Unreviewed Cisco publisher owner exists")
+                found.add(workflow_id)
+            if len(rows) < 100:
+                break
+        else:
+            raise RuntimeError("Incomplete Cisco owner inventory")
+        require(len(all_ids) == expected_total,
+                "Incomplete enumerated workflow inventory")
+        require(found == expected_workflows, "Prior Cisco owner inventory changed")
     owner = ROOT / "cisco236"
     archive = (owner / "predecessor.zip").read_bytes()
     require(hashlib.sha256(archive).hexdigest() ==
