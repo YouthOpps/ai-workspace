@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "c8bfa742ffcd2638a1926c8068b58c3f0cc9bcda7077b95ab3ac8a8ac5b01531",
+  "sources": {
+    "ford253": {
+      "env_prefix": "FORD253",
+      "foundation_sha256": "cdb8aa1025b35d8e6d1a8f45629dae28b28fdf237e7c49710e7b8fed5ab8c3aa",
+      "history_sha256": "f50f1b681fb51d213f727d4eb745bcdeb0038868a4ad0d60c28f14e95dced083",
+      "issue": 253,
+      "urls": [
+        "https://tbcdn.talentbrew.com/robots.txt",
+        "https://tbcdn.talentbrew.com/js/client/search.js"
+      ]
+    }
+  }
+}
