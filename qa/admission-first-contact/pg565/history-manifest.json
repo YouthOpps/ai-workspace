@@ -1,0 +1,67 @@
+{
+  "audit": {
+    "\"P&G\"": {
+      "titles": [
+        [
+          565,
+          "[Integration] Procter & Gamble \u2014 US internships and early careers"
+        ]
+      ],
+      "total": 1
+    },
+    "Procter": {
+      "titles": [
+        [
+          565,
+          "[Integration] Procter & Gamble \u2014 US internships and early careers"
+        ]
+      ],
+      "total": 1
+    },
+    "ai-workspace": {
+      "matches": [],
+      "total": 196
+    },
+    "data-pipeline": {
+      "matches": [],
+      "total": 202
+    },
+    "data-pipeline-tree": {
+      "matches": [],
+      "truncated": false
+    },
+    "data-source-tree": {
+      "matches": [],
+      "truncated": false
+    },
+    "pgcareers": {
+      "titles": [
+        [
+          565,
+          "[Integration] Procter & Gamble \u2014 US internships and early careers"
+        ]
+      ],
+      "total": 1
+    },
+    "retained": [
+      "pg565-controls",
+      "pg565-off",
+      "pg-us-candidate-dec05"
+    ]
+  },
+  "data_main": "b91d12f758e0e740a9a34ab06a6e036485d9efb9",
+  "earlier_research": "research-global-companies.md also documents external web reader observations. Complete state for any historical reader is unknown.",
+  "entry_urls": [
+    "https://www.pgcareers.com/robots.txt",
+    "https://www.pgcareers.com/"
+  ],
+  "issue": 565,
+  "pipeline_main": "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59",
+  "prior_known_robots": "HTTP 200 on 16 November; historical summary records exclusions for application, authentication, job-cart and tracking and advertised global/regional sitemaps. Fresh policy required for this grant. No content/application route or sitemap is authorized beyond the literal careers root.",
+  "publisher": "Procter & Gamble",
+  "publisher_requests_this_intake": 0,
+  "retained_ledger_raw": "{\"host\": \"www.pgcareers.com\", \"purpose\": \"robots-only discovery\", \"interval\": 12.2, \"page_interval\": 30, \"starts\": [1794849458.3653305], \"pending\": false, \"legacy_history_unknown\": true, \"status\": 200, \"completed\": 1794849460.3166003}",
+  "retained_ledger_sha256": "507483b899208700406f1246969d435f289cac60475f44f701154178065ad2fd",
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}
