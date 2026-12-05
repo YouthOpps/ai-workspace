@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "reviewer_sha256": "e87e6bbb3a0ee0d9e59c765a4306f9a4a9720c925bc6812c1c3f6576a4780c3c",
   "sources": {
     "intel232redirect": {
