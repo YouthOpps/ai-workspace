@@ -1,0 +1,63 @@
+{
+  "aggregate_data_reviewed_at": "c958fa65a69518471473d974c598a47e15185a3c",
+  "candidate_urls": [
+    "https://careers.cisco.com/robots.txt",
+    "https://careers.cisco.com/global/en/sitemap1.xml",
+    "https://careers.cisco.com/global/en/sitemap2.xml",
+    "https://careers.cisco.com/global/en/sitemap3.xml"
+  ],
+  "issue": 236,
+  "known_producer_absence_reviewed_at": "286f436823a6e4d262469a533e2e22b6b429c1db",
+  "latest_acknowledged_state": {
+    "blocked": false,
+    "completed": 1796502750.4988756,
+    "completed_logical_id": "40d55c29a76445779df0214609b33ea9",
+    "completed_physical_id": "2fa4fd9609ba48faac1dd6a5f4ad9efe",
+    "family": "youthopps-cisco-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1796502750.4988756,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "40d55c29a76445779df0214609b33ea9",
+    "not_before": 1796502762.6988757,
+    "observed_at": 1796502750.4988756,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "2fa4fd9609ba48faac1dd6a5f4ad9efe",
+    "physical_pending": false,
+    "physical_started": 1796502746.6028666,
+    "policy": {
+      "body_sha256": "bca21fd3833f9888853966f597cb62f39cbd29823364d7113f1ba9f0423c193c",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://careers.cisco.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1795275391.578585,
+      1795275409.786824,
+      1796502723.3591151,
+      1796502746.6028666
+    ],
+    "target": "https://careers.cisco.com/global/en/sitemap_index.xml"
+  },
+  "latest_state_provenance": {
+    "archive_sha256": "7113029c29703f9910fbcf41ea9ed7ee1139b58501add799146a474502b6662a",
+    "artifact_id": 15951563171,
+    "head_sha": "a629bdd70d79ecfc65a123d827610ddaf4e77a19",
+    "run_id": 47565815752,
+    "state_sha256": "f063925e11d5476dbd4c3cf018cb0232a6928d6396ba2e0cd2de4ba5997d41d7",
+    "transfer": "exact retained owned archive and actual GitHub artifact metadata; no state reset"
+  },
+  "publisher": "Cisco",
+  "publisher_host": "careers.cisco.com",
+  "publisher_requests": 0,
+  "unknown_history_preserved": true,
+  "workspace_main": "8761de48a6c955b328d9aef8fe49230920763098"
+}

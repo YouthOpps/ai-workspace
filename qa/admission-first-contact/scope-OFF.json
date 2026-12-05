@@ -1,0 +1,18 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "c8bfa742ffcd2638a1926c8068b58c3f0cc9bcda7077b95ab3ac8a8ac5b01531",
+  "sources": {
+    "cisco236": {
+      "env_prefix": "CISCO236",
+      "foundation_sha256": "edd724fa44ce356ebe8ae72eedf7355ecdba8ac28c3b3699f597b9fe42bc0c98",
+      "history_sha256": "fdd0e8021348f4d43e5b384fbd8ac001c823328b7812facba95f78c7bafae5db",
+      "issue": 236,
+      "urls": [
+        "https://careers.cisco.com/robots.txt",
+        "https://careers.cisco.com/global/en/sitemap1.xml",
+        "https://careers.cisco.com/global/en/sitemap2.xml",
+        "https://careers.cisco.com/global/en/sitemap3.xml"
+      ]
+    }
+  }
+}
