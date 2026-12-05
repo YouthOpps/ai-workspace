@@ -1069,8 +1069,8 @@ def _request(journal, url):
             raise Stop('Exact current policy is required for the entry')
     wait_for_request(journal, not robots)
     # Fallible remote checks precede reservation and publisher response custody.
-    from hosted_identity import verify_authority
-    verify_authority('gm254')
+    from hosted_identity import verify_admission
+    verify_admission('gm254')
     gate('capture')
     journal.verify_capture()
     state = journal.read()

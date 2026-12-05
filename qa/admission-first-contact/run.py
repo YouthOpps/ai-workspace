@@ -1,6 +1,8 @@
 """Run the original bounded first-contact protocol inside the reviewed job."""
 
 import base64
+import hosted_identity
+import re
 import hashlib
 import importlib.util
 import json
@@ -92,11 +94,22 @@ def prepare(source, row, directory):
     return path, sha(active)
 
 
-def initialize(path):
-    verify_authority(os.environ["SOURCE"])
-    module = load(path)
-    result = module.initialize()
-    sys.stdout.buffer.write(canonical(result) + b"\n")
+def initialize(path, expected_context_sha256):
+    context_raw = (path.parent / "admission-parent.json").read_bytes()
+    try:
+        hosted_identity.import_admission_context(
+            os.environ["SOURCE"], context_raw, expected_context_sha256)
+        module = load(path)
+        result = module.initialize()
+        # Preserve the exact original initializer claim as the first stdout line.
+        sys.stdout.buffer.write(canonical(result) + b"\n")
+    finally:
+        custody = {"input_sha256": expected_context_sha256,
+                   "lease": hosted_identity._ADMISSION_LEASE,
+                   "polling_state": hosted_identity.export_polling_state()}
+        raw = canonical(custody)
+        write_once(path.parent / "admission-child.json", raw)
+        sys.stdout.buffer.write(sha(raw).encode("ascii") + b"\n")
 
 
 def collect_state(module, result, journal_directory, output):
@@ -195,17 +208,35 @@ def run():
         error = None
         journal_directory, _ = module.paths()
         try:
+            context = hosted_identity.export_admission_context(source)
+            context_raw = canonical(context)
+            context_sha = sha(context_raw)
+            write_once(path.parent / "admission-parent.json", context_raw)
             child = subprocess.run(
-                [sys.executable, "-B", str(Path(__file__).resolve()), "initialize", str(path)],
-                capture_output=True, timeout=45, check=False,
+                [sys.executable, "-B", str(Path(__file__).resolve()), "initialize", str(path), context_sha],
+                capture_output=True, timeout=60, check=False,
             )
             original_init = {"exit": child.returncode, "stdout": child.stdout, "stderr": child.stderr}
-            require(child.returncode == 0 and not child.stderr, "Original initializer did not exit cleanly")
-            candidate = json.loads(child.stdout)
-            require(child.stdout == canonical(candidate) + b"\n"
+            lines = child.stdout.splitlines()
+            require(lines and re.fullmatch(b"[0-9a-f]{64}", lines[-1]) is not None,
+                    "Initializer polling custody digest missing")
+            custody_raw = (path.parent / "admission-child.json").read_bytes()
+            require(sha(custody_raw).encode("ascii") == lines[-1],
+                    "Initializer polling custody bytes changed")
+            custody = json.loads(custody_raw)
+            require(custody["input_sha256"] == context_sha,
+                    "Initializer parent context digest differs")
+            hosted_identity.import_polling_state(custody["polling_state"])
+            require(custody["lease"] == context["lease"], "Initializer extended admission lease")
+            require(child.returncode == 0 and not child.stderr and len(lines) == 2,
+                    "Original initializer did not exit cleanly")
+            candidate_raw = lines[0] + b"\n"
+            candidate = json.loads(candidate_raw)
+            require(candidate_raw == canonical(candidate) + b"\n"
                     and candidate["source_sha256"] == active_sha
                     and candidate["history_sha256"] == row["history_sha256"]
                     and candidate["publisher_requests"] == 0, "Original initializer receipt differs")
+            original_init["receipt_stdout"] = candidate_raw
             preceding = candidate
             proof = {
                 "initializer_exit": child.returncode, "source_sha256": active_sha,
@@ -270,8 +301,8 @@ def run():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "initialize":
-        initialize(Path(sys.argv[2]))
+    if len(sys.argv) == 4 and sys.argv[1] == "initialize":
+        initialize(Path(sys.argv[2]), sys.argv[3])
     elif len(sys.argv) == 1:
         run()
     else:
