@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "1d9843e873a4486159a2567af67e339e0d95c35c026ffd3baf6ccc75b84dac25",
+  "sources": {
+    "salesforce558redirect": {
+      "env_prefix": "SALESFORCE558REDIRECT",
+      "foundation_sha256": "72af41f16f2ea5045d2bfaa1835829a0ab665ac1e1708c57bd6eaba8bbba536f",
+      "history_sha256": "4e3b731af2b8618f408d9ae6ab6f06199599f99de231f262e9fce15fc674916c",
+      "issue": 558,
+      "urls": [
+        "https://www.salesforce.com/404/",
+        "https://careers.salesforce.com/en/university/"
+      ]
+    }
+  }
+}
