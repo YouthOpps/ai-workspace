@@ -26,16 +26,11 @@ USER_AGENT = 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)'
 ROBOTS = 'https://www.careers.ford.com/robots.txt'
 PREDECESSOR_ROBOTS = 'https://tbcdn.talentbrew.com/robots.txt'
 PREDECESSOR_TARGET = 'https://tbcdn.talentbrew.com/js/client/search.js'
+# Bounded semantics probe of published GET parameters, not a browser replay.
 ENTRY = (
-    'https://www.careers.ford.com/en/search-jobs/results?ActiveFacetID=0&Curr'
-    'entPage=2&RecordsPerPage=15&Distance=50&RadiusUnitType=0&Keywords=intern'
-    '&Location=&Latitude=&Longitude=&ShowRadius=false&IsPagination=True&Custo'
-    'mFacetName=&FacetTerm=&FacetType=0&SearchResultsModuleName=Section+6+-+S'
-    'earch+Results+List&SearchFiltersModuleName=Section+6+-+Search+Filters&So'
-    'rtCriteria=0&SortDirection=0&SearchType=1&CategoryFacetTerm=&CategoryFac'
-    'etType=&LocationFacetTerm=&LocationFacetType=&KeywordType=&LocationType='
-    '&LocationPath=&OrganizationIds=&PostalCode=&ResultsType=0&fc=&fl=&fcf=&a'
-    'fc=&afl=&afcf='
+    'https://www.careers.ford.com/en/search-jobs/results?CurrentPage=2&Record'
+    'sPerPage=15&Keywords=intern&SearchResultsModuleName=Section+6+-+Search+R'
+    'esults+List&SearchFiltersModuleName=Section+6+-+Search+Filters'
 )
 URLS = (
     ROBOTS,

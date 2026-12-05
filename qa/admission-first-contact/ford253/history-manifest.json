@@ -2,7 +2,7 @@
   "aggregate_data_reviewed_at": "c958fa65a69518471473d974c598a47e15185a3c",
   "candidate_urls": [
     "https://www.careers.ford.com/robots.txt",
-    "https://www.careers.ford.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=2&RecordsPerPage=15&Distance=50&RadiusUnitType=0&Keywords=intern&Location=&Latitude=&Longitude=&ShowRadius=false&IsPagination=True&CustomFacetName=&FacetTerm=&FacetType=0&SearchResultsModuleName=Section+6+-+Search+Results+List&SearchFiltersModuleName=Section+6+-+Search+Filters&SortCriteria=0&SortDirection=0&SearchType=1&CategoryFacetTerm=&CategoryFacetType=&LocationFacetTerm=&LocationFacetType=&KeywordType=&LocationType=&LocationPath=&OrganizationIds=&PostalCode=&ResultsType=0&fc=&fl=&fcf=&afc=&afl=&afcf=",
+    "https://www.careers.ford.com/en/search-jobs/results?CurrentPage=2&RecordsPerPage=15&Keywords=intern&SearchResultsModuleName=Section+6+-+Search+Results+List&SearchFiltersModuleName=Section+6+-+Search+Filters",
     "https://www.careers.ford.com/en/job/long-beach/cae-engineer-early-career-program-advanced-ev/48560/102781971680"
   ],
   "issue": 253,
@@ -70,6 +70,7 @@
   "publisher": "Ford",
   "publisher_host": "www.careers.ford.com",
   "publisher_requests": 0,
+  "research_scope": "Bounded public GET semantics probe using only witnessed scalar parameters; defaults, serialization equivalence, complete coverage and US restriction remain unverified.",
   "settled_by": {
     "head_sha": "691e518a17cce2e7ee0ccbbf60756ca4e1a1beaa",
     "previous_archive_id": 14714150666,
