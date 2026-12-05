@@ -16,14 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPOSITORY = "YouthOpps/ai-workspace"
-WORKFLOW = ".github/workflows/qa-amd-listing-recovery-233-dec05.yml"
-BRANCH = "qa/amd-listing-recovery-233-dec05"
+WORKFLOW = ".github/workflows/qa-amd-listing-lease-233-dec05.yml"
+BRANCH = "qa/amd-listing-lease-233-dec05"
 REF = "refs/heads/" + BRANCH
 SOURCES = frozenset(("amd233",))
 PIPELINE = "YouthOpps/data-pipeline"
 ISSUE = 233
 SUBTREE = "qa/admission-first-contact"
-PIPELINE_SHA = "299bb83f92ed2aea9e2e47650afa523147eeeada"
+PIPELINE_SHA = "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59"
 MAINTAINER_ID = 12278069
 UTC_SECOND = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 STARTUP_STATES = frozenset(("queued", "requested", "pending", "waiting"))
@@ -58,6 +58,10 @@ class RejectRedirect(urllib.request.HTTPRedirectHandler):
 CONTROL_CACHE = {}
 CONTROL_POLL_AFTER = {}
 CONTROL_AUTH_AFTER = {}
+CONTROL_MONOTONIC_AFTER = {}
+CONTROL_OPERATION_DEADLINE = time.monotonic() + 600
+CONTROL_WAIT_LIMIT = 120
+CONTROL_WAIT_METRICS = {"waits": 0, "slept_seconds": 0.0}
 CONTROL_METRICS = {
     "requests": 0, "status_200": 0, "status_304": 0,
     "etag_present": 0, "validated_cache_hits": 0,
@@ -67,7 +71,7 @@ CONTROL_METRICS = {
 
 def control_metrics():
     """Return aggregate counters without endpoints, credentials or body data."""
-    return dict(CONTROL_METRICS)
+    return dict(CONTROL_METRICS, **CONTROL_WAIT_METRICS)
 
 
 def response_etag(headers):
@@ -107,18 +111,96 @@ def retain_poll_constraints(headers, key, auth, endpoint):
         require(math.isfinite(deadline) and 0 <= deadline <= 253402300799,
                 "Unsupported GitHub polling deadline")
         target[target_key] = max(target.get(target_key, 0), deadline)
+        monotonic_key = ("auth", auth) if header == "Retry-After" else ("endpoint", key)
+        CONTROL_MONOTONIC_AFTER[monotonic_key] = max(
+            CONTROL_MONOTONIC_AFTER.get(monotonic_key, 0),
+            time.monotonic() + max(0, deadline - stamp))
+
+
+def polling_binding():
+    """Same hosted job/authentication and boot; no credential leaves memory."""
+    token = hashlib.sha256(os.environ["GITHUB_TOKEN"].encode()).hexdigest()
+    names = ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+             "GITHUB_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_JOB")
+    return {"auth": token, "job": {name: os.environ.get(name) for name in names},
+            "boot": hashlib.sha256(Path("/proc/sys/kernel/random/boot_id").read_bytes()).hexdigest()}
+
+
+def export_polling_state():
+    return {"schema": 1, "binding": polling_binding(),
+            "operation_deadline": CONTROL_OPERATION_DEADLINE,
+            "auth": [[key, value, CONTROL_MONOTONIC_AFTER.get(("auth", key), 0)]
+                     for key, value in CONTROL_AUTH_AFTER.items()],
+            "endpoints": [[list(key), value, CONTROL_MONOTONIC_AFTER.get(("endpoint", key), 0)]
+                          for key, value in CONTROL_POLL_AFTER.items()]}
+
+
+def import_polling_state(state):
+    """Import only exact-job same-boot MAX constraints; never source authority."""
+    global CONTROL_OPERATION_DEADLINE
+    require(type(state) is dict and set(state) ==
+            {"schema", "binding", "operation_deadline", "auth", "endpoints"}
+            and state["schema"] == 1 and state["binding"] == polling_binding(),
+            "Polling handoff identity differs")
+    deadline = state["operation_deadline"]
+    require(type(deadline) in (int, float) and math.isfinite(deadline)
+            and 0 <= deadline <= time.monotonic() + 600,
+            "Invalid polling operation budget")
+    parsed = []
+    seen = set()
+    for kind in ("auth", "endpoints"):
+        require(type(state[kind]) is list and len(state[kind]) <= 1000,
+                "Invalid polling handoff capacity")
+        for row in state[kind]:
+            require(type(row) is list and len(row) == 3, "Invalid polling handoff row")
+            key, wall, mono = row
+            if kind == "auth":
+                require(key == state["binding"]["auth"], "Polling auth binding differs")
+                mono_key = ("auth", key)
+            else:
+                require(type(key) is list and len(key) == 5
+                        and key[0] in (REPOSITORY, PIPELINE)
+                        and type(key[1]) is str and key[1].startswith("/")
+                        and key[2:] == [state["binding"]["auth"], "application/vnd.github+json", "2022-11-28"],
+                        "Polling endpoint binding differs")
+                key = tuple(key)
+                mono_key = ("endpoint", key)
+            require(mono_key not in seen, "Duplicate polling handoff entry")
+            seen.add(mono_key)
+            require(all(type(value) in (int, float) and math.isfinite(value)
+                        and 0 <= value <= 253402300799 for value in (wall, mono)),
+                    "Invalid polling deadline")
+            parsed.append((kind, key, wall, mono, mono_key))
+    CONTROL_OPERATION_DEADLINE = min(CONTROL_OPERATION_DEADLINE, deadline)
+    for kind, key, wall, mono, mono_key in parsed:
+        target = CONTROL_AUTH_AFTER if kind == "auth" else CONTROL_POLL_AFTER
+        target[key] = max(target.get(key, 0), wall)
+        CONTROL_MONOTONIC_AFTER[mono_key] = max(CONTROL_MONOTONIC_AFTER.get(mono_key, 0), mono)
 
 
 def wait_for_control(key, auth, endpoint):
-    deadline = max(CONTROL_POLL_AFTER.get(key, 0), CONTROL_AUTH_AFTER.get(auth, 0))
-    delay = deadline - time.time()
-    if delay > 5:
-        raise GitHubControlFailure("GitHub polling deferred", {
-            "endpoint": endpoint, "retry_at": deadline,
-        })
-    if delay > 0:
-        time.sleep(delay)
-    require(time.time() >= deadline, "GitHub polling wait incomplete")
+    wall = max(CONTROL_POLL_AFTER.get(key, 0), CONTROL_AUTH_AFTER.get(auth, 0))
+    mono = max(CONTROL_MONOTONIC_AFTER.get(("endpoint", key), 0),
+               CONTROL_MONOTONIC_AFTER.get(("auth", auth), 0))
+    start = time.monotonic()
+    bound = min(start + CONTROL_WAIT_LIMIT, CONTROL_OPERATION_DEADLINE)
+    while True:
+        now_mono = time.monotonic()
+        delay = max(wall - time.time(), mono - now_mono, 0)
+        require(now_mono < CONTROL_OPERATION_DEADLINE, "GitHub control operation budget exhausted")
+        if delay <= 0:
+            return
+        if delay > bound - now_mono:
+            raise GitHubControlFailure("GitHub polling deferred", {
+                "endpoint": endpoint, "retry_at": wall,
+                "bounded_wait_seconds": CONTROL_WAIT_LIMIT,
+            })
+        CONTROL_WAIT_METRICS["waits"] += 1
+        before = time.monotonic()
+        time.sleep(min(delay, 30))
+        elapsed = time.monotonic() - before
+        require(elapsed > 0, "GitHub polling monotonic clock did not advance")
+        CONTROL_WAIT_METRICS["slept_seconds"] += elapsed
 
 
 def _control_json_once(repository, path):
@@ -126,7 +208,7 @@ def _control_json_once(repository, path):
         repository == REPOSITORY and re.fullmatch(r"/actions/[a-zA-Z0-9/?=_&%-]+", path)
         or repository == PIPELINE and (
             path == "/git/ref/heads/main"
-            or re.fullmatch(r"/actions/workflows\?per_page=100&page=([1-9]|1[0-9]|20)", path)
+            or re.fullmatch(r"/actions/workflows\?per_page=100&page=[0-9]+", path)
             or re.fullmatch(rf"/issues/{ISSUE}/comments\?per_page=100&page=[1-5]", path)))
     require(allowed, "Unreviewed GitHub control endpoint")
     token = os.environ["GITHUB_TOKEN"]
@@ -177,6 +259,10 @@ def _control_json_once(repository, path):
                 reset = fields["rate_limit_reset"] + 2
                 require(reset <= 253402300799, "Unsupported GitHub reset deadline")
                 CONTROL_AUTH_AFTER[auth] = max(CONTROL_AUTH_AFTER.get(auth, 0), reset)
+                mono_key = ("auth", auth)
+                CONTROL_MONOTONIC_AFTER[mono_key] = max(
+                    CONTROL_MONOTONIC_AFTER.get(mono_key, 0),
+                    time.monotonic() + max(0, reset - time.time()))
             raise GitHubControlFailure("GitHub control HTTP failure", fields)
         CONTROL_METRICS["status_" + str(status)] += 1
         etag = response_etag(response.headers)
@@ -416,7 +502,7 @@ def verify_run(source):
 
 def verify_predecessor(current_workflow, immutable_verified=False):
     """Reject new attempts on all owners; require the latest authentic state artifact."""
-    predecessors = ((426077440, 44919779094, 136893073360, '469b58d11ec18a18c3a12184c1e46081f722552f', 'qa/amd-inventory-discovery-233', '.github/workflows/qa-amd-inventory-discovery-233.yml', 'success', 'First contact amd233', 14713023434, 'first-contact-amd233-44919779094-1', 642033, 'a607a4eb050d2a0f3fb3f64895e8c0c8671653e7772461bdaf455645851472f2'), (431481439, 45803623927, 139852980183, 'b114cd0a96c190e2f93dcc2995075424535058eb', 'qa/amd-student-inventory-233', '.github/workflows/qa-amd-student-inventory-233.yml', 'failure', 'First contact amd233', 15109000816, 'first-contact-amd233-45803623927-1', 51875, 'add11f474ee4c4deb00b55e6bfb515387b9514186738de28405638ae67c0fc98'), (431486019, 45804418485, 139855758115, '5d9b8d179dcf59cb649fa783b8a0e39182f02cfe', 'qa/233-amd-student-redirect-settlement', '.github/workflows/qa-amd-student-redirect-settlement.yml', 'success', 'settle', 15107579523, 'amd233-redirect-settlement', 1453, '5c1f0fef57e94d941fdf10ef535d5204977d269fcf8401a72132f258a2cba266'), (431488037, 45804743890, 139856888944, 'db9eb05eac4b1610caf76c07f6bbdb5edbec6277', 'qa/amd-canonical-student-233', '.github/workflows/qa-amd-canonical-student-233.yml', 'failure', 'First contact amd233', 15109280236, 'first-contact-amd233-45804743890-1', 548, '6f87f276f71dc1168f19b026502917d66b817d1221a93d30d4f6a8b3d9ea69e3'), (431492450, 45805407788, 139859215743, 'f69fdfdb4259d57dbe940a545a255d98be4549da', 'qa/amd-reviewed-category-233', '.github/workflows/qa-amd-reviewed-category-233.yml', 'success', 'First contact amd233', 15109117249, 'first-contact-amd233-45805407788-1', 620199, '20c796ac399ff8fe8fc0db6e7cb8f2a0f03f10d7de728347327a7716ca8c013e'), (442362730, 47565606392, 145816552529, 'e8a1aa112b58266a5dbb4843c70970e0e0387394', 'qa/amd-search-script-233-dec05', '.github/workflows/qa-amd-search-script-233-dec05.yml', 'success', 'First contact amd233', 15951872182, 'first-contact-amd233-47565606392-1', 65841, '60fc00f64636ba0944ae87cc23697b6073936d823bccaefff04086d445ebbeb0'), (442372124, 47566866741, 145820487308, '15fbf33dff64c1b53f00e21637251f1eb863a3bd', 'qa/amd-search-bundle-233-dec05', '.github/workflows/qa-amd-search-bundle-233-dec05.yml', 'failure', 'First contact amd233', 15952292484, 'first-contact-amd233-47566866741-1', 39532, 'a9abc3d0b7734a2f90f0467ee73aa3a38354b5be3f9d309ef2647e2c5eaa0925'), (442378023, 47567710168, 145823152729, '51f27d0ff964bafc0d70570139ec3c63c50cd87d', 'qa/amd-search-bundle-resume-233-dec05', '.github/workflows/qa-amd-search-bundle-resume-233-dec05.yml', 'success', 'First contact amd233', 15952946923, 'first-contact-amd233-47567710168-1', 852806, '54cd7d9068960fd2c3d160693e2959146a1739ad11de5bd099c85a68e71512d7'), (442384824, 47568611648, 145826041271, '39abdb7940c1438aa6f6dcee8b46ea2f6986d3bc', 'qa/amd-us-listing-233-dec05', '.github/workflows/qa-amd-us-listing-233-dec05.yml', 'failure', 'First contact amd233', 15952679513, 'first-contact-amd233-47568611648-1', 13885, 'f295b1b2e4ffd2b2e8dd879f174955e146cb4be6283418c8b9e1300b94ccee80'))
+    predecessors = ((426077440, 44919779094, 136893073360, '469b58d11ec18a18c3a12184c1e46081f722552f', 'qa/amd-inventory-discovery-233', '.github/workflows/qa-amd-inventory-discovery-233.yml', 'success', 'First contact amd233', 14713023434, 'first-contact-amd233-44919779094-1', 642033, 'a607a4eb050d2a0f3fb3f64895e8c0c8671653e7772461bdaf455645851472f2'), (431481439, 45803623927, 139852980183, 'b114cd0a96c190e2f93dcc2995075424535058eb', 'qa/amd-student-inventory-233', '.github/workflows/qa-amd-student-inventory-233.yml', 'failure', 'First contact amd233', 15109000816, 'first-contact-amd233-45803623927-1', 51875, 'add11f474ee4c4deb00b55e6bfb515387b9514186738de28405638ae67c0fc98'), (431486019, 45804418485, 139855758115, '5d9b8d179dcf59cb649fa783b8a0e39182f02cfe', 'qa/233-amd-student-redirect-settlement', '.github/workflows/qa-amd-student-redirect-settlement.yml', 'success', 'settle', 15107579523, 'amd233-redirect-settlement', 1453, '5c1f0fef57e94d941fdf10ef535d5204977d269fcf8401a72132f258a2cba266'), (431488037, 45804743890, 139856888944, 'db9eb05eac4b1610caf76c07f6bbdb5edbec6277', 'qa/amd-canonical-student-233', '.github/workflows/qa-amd-canonical-student-233.yml', 'failure', 'First contact amd233', 15109280236, 'first-contact-amd233-45804743890-1', 548, '6f87f276f71dc1168f19b026502917d66b817d1221a93d30d4f6a8b3d9ea69e3'), (431492450, 45805407788, 139859215743, 'f69fdfdb4259d57dbe940a545a255d98be4549da', 'qa/amd-reviewed-category-233', '.github/workflows/qa-amd-reviewed-category-233.yml', 'success', 'First contact amd233', 15109117249, 'first-contact-amd233-45805407788-1', 620199, '20c796ac399ff8fe8fc0db6e7cb8f2a0f03f10d7de728347327a7716ca8c013e'), (442362730, 47565606392, 145816552529, 'e8a1aa112b58266a5dbb4843c70970e0e0387394', 'qa/amd-search-script-233-dec05', '.github/workflows/qa-amd-search-script-233-dec05.yml', 'success', 'First contact amd233', 15951872182, 'first-contact-amd233-47565606392-1', 65841, '60fc00f64636ba0944ae87cc23697b6073936d823bccaefff04086d445ebbeb0'), (442372124, 47566866741, 145820487308, '15fbf33dff64c1b53f00e21637251f1eb863a3bd', 'qa/amd-search-bundle-233-dec05', '.github/workflows/qa-amd-search-bundle-233-dec05.yml', 'failure', 'First contact amd233', 15952292484, 'first-contact-amd233-47566866741-1', 39532, 'a9abc3d0b7734a2f90f0467ee73aa3a38354b5be3f9d309ef2647e2c5eaa0925'), (442378023, 47567710168, 145823152729, '51f27d0ff964bafc0d70570139ec3c63c50cd87d', 'qa/amd-search-bundle-resume-233-dec05', '.github/workflows/qa-amd-search-bundle-resume-233-dec05.yml', 'success', 'First contact amd233', 15952946923, 'first-contact-amd233-47567710168-1', 852806, '54cd7d9068960fd2c3d160693e2959146a1739ad11de5bd099c85a68e71512d7'), (442384824, 47568611648, 145826041271, '39abdb7940c1438aa6f6dcee8b46ea2f6986d3bc', 'qa/amd-us-listing-233-dec05', '.github/workflows/qa-amd-us-listing-233-dec05.yml', 'failure', 'First contact amd233', 15952679513, 'first-contact-amd233-47568611648-1', 13885, 'f295b1b2e4ffd2b2e8dd879f174955e146cb4be6283418c8b9e1300b94ccee80'), (442410897, 47572386500, 145837941032, '9125ee61d75775c9f267d91a99d7112ac9c54f55', 'qa/amd-listing-recovery-233-dec05', '.github/workflows/qa-amd-listing-recovery-233-dec05.yml', 'failure', 'First contact amd233', 15953998954, 'first-contact-amd233-47572386500-1', 13895, '6f655536a01370fd06f449bc61a4dba8156ce73e985f986bc753224b4c40c33a'))
     known_ids = {row[0] for row in predecessors} | {current_workflow}
     for repository in (REPOSITORY, PIPELINE):
         found, identifiers, total = set(), set(), None
@@ -477,7 +563,7 @@ def verify_predecessor(current_workflow, immutable_verified=False):
         # Older archives can expire without superseding this exact latest
         # completed owner. Their full run/attempt/job/retirement checks above
         # remain mandatory; only the latest archive can restore access state.
-        if run_id != 47568611648:
+        if run_id != 47572386500:
             continue
         artifacts = github_json(f"/actions/runs/{run_id}/artifacts?per_page=2")
         require(artifacts["total_count"] == 1 and len(artifacts["artifacts"]) == 1,
@@ -489,6 +575,10 @@ def verify_predecessor(current_workflow, immutable_verified=False):
         }, "Predecessor artifact differs")
 
 
+AUTHORITY_PHASE = "not_started"
+_ADMISSION_FAILED = False
+_ADMISSION_LEASE = None
+_AUTHORITY_STARTED = False
 _LOCAL_AUTHORITY = None
 _LOCAL_BINDING = None
 _AUTHORITY_CHECKS = {"remote": 0, "local": 0}
@@ -531,22 +621,113 @@ def verify_local_authority(source):
 
 
 def verify_authority(source):
-    global _LOCAL_AUTHORITY, _LOCAL_BINDING
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING, AUTHORITY_PHASE, _ADMISSION_LEASE, _AUTHORITY_STARTED
+    require(not _AUTHORITY_STARTED and _ADMISSION_LEASE is None, "Admission lease cannot renew")
+    _AUTHORITY_STARTED = True
+    started_wall, started_mono = time.time(), time.monotonic()
     _AUTHORITY_CHECKS["remote"] += 1
+    AUTHORITY_PHASE = "local_scope"
     raw = (ROOT / "scope-OFF.json").read_bytes()
     manifest = json.loads(raw)
     require(__debug__ and manifest.get("enabled") is True and set(manifest["sources"]) == SOURCES,
             "AMD careers inventory contact is OFF")
+    require(manifest.get("admission_lease_seconds") == 300, "Unreviewed admission lease duration")
     row = dict(manifest["sources"][source])
     require(row.get("issue") == ISSUE and "decision" not in row, "Invalid committed maintainer gate")
-    scope = verify_run(source)
     immutable_verified = _LOCAL_AUTHORITY is not None and local_binding(source, raw) == _LOCAL_BINDING
+    AUTHORITY_PHASE = "current_run"
+    scope = verify_run(source)
+    AUTHORITY_PHASE = "predecessors"
     verify_predecessor(scope["workflow_id"], immutable_verified)
+    AUTHORITY_PHASE = "checkout"
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
+    AUTHORITY_PHASE = "approval"
     row["decision"] = verify_approval(scope, scope["scope_sha256"])
     accepted = (scope, manifest, row)
     binding = local_binding(source, raw)
+    require(time.time() < started_wall + 300 and time.monotonic() < started_mono + 300,
+            "Fresh authority verification exhausted lease")
     _LOCAL_AUTHORITY = copy.deepcopy(accepted)
     _LOCAL_BINDING = binding
+    _ADMISSION_LEASE = {"source": source, "started_wall": started_wall,
+                        "started_mono": started_mono, "expires_wall": started_wall + 300,
+                        "expires_mono": started_mono + 300, "binding": polling_binding()}
     return copy.deepcopy(accepted)
+
+
+def lease_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                     allow_nan=False).encode()).hexdigest()
+
+
+def verify_admission(source):
+    """Admit one reservation within the coordinator-frozen exclusive lease."""
+    global _ADMISSION_FAILED
+    try:
+        require(not _ADMISSION_FAILED, "Admission lease is latched closed")
+        accepted = verify_local_authority(source)
+        lease = _ADMISSION_LEASE
+        require(type(lease) is dict and lease["source"] == source
+                and lease["binding"] == polling_binding(), "Admission lease binding differs")
+        require(time.time() < lease["expires_wall"] and time.monotonic() < lease["expires_mono"],
+                "Admission lease expired before reservation")
+        return accepted
+    except BaseException:
+        _ADMISSION_FAILED = True
+        raise
+
+
+def export_admission_context(source):
+    accepted = verify_admission(source)
+    return {"schema": 1, "accepted": accepted,
+            "local_binding_sha256": lease_digest(_LOCAL_BINDING),
+            "lease": copy.deepcopy(_ADMISSION_LEASE),
+            "polling_state": export_polling_state()}
+
+
+def import_admission_context(source, raw, expected_sha256):
+    """Child only: exact RAM-bound parent decision, never a new remote lease."""
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING, _ADMISSION_LEASE, _AUTHORITY_STARTED
+    require(not _AUTHORITY_STARTED and _LOCAL_AUTHORITY is None,
+            "Admission context is already initialized")
+    _AUTHORITY_STARTED = True
+    require(hashlib.sha256(raw).hexdigest() == expected_sha256,
+            "Parent admission bytes changed")
+    packet = json.loads(raw)
+    require(type(packet) is dict and set(packet) ==
+            {"schema", "accepted", "local_binding_sha256", "lease", "polling_state"}
+            and packet["schema"] == 1, "Invalid parent admission packet")
+    binding = local_binding(source, (ROOT / "scope-OFF.json").read_bytes())
+    require(lease_digest(binding) == packet["local_binding_sha256"],
+            "Parent admission local binding differs")
+    lease = packet["lease"]
+    require(type(lease) is dict and set(lease) ==
+            {"source", "started_wall", "started_mono", "expires_wall", "expires_mono", "binding"}
+            and lease["source"] == source and lease["binding"] == polling_binding(),
+            "Parent admission lease owner differs")
+    for key in ("started_wall", "started_mono", "expires_wall", "expires_mono"):
+        require(type(lease[key]) in (int, float) and math.isfinite(lease[key])
+                and lease[key] >= 0, "Invalid admission lease clock")
+    require(lease["expires_wall"] == lease["started_wall"] + 300
+            and lease["expires_mono"] == lease["started_mono"] + 300
+            and lease["started_wall"] <= time.time()
+            and lease["started_mono"] <= time.monotonic(), "Parent admission duration differs")
+    accepted = packet["accepted"]
+    require(type(accepted) is list and len(accepted) == 3
+            and accepted[1] == json.loads((ROOT / "scope-OFF.json").read_bytes())
+            and accepted[1].get("enabled") is True
+            and accepted[1].get("admission_lease_seconds") == 300
+            and accepted[0]["source"] == source
+            and accepted[0]["scope_sha256"] == hashlib.sha256((ROOT / "scope-OFF.json").read_bytes()).hexdigest()
+            and {key: value for key, value in accepted[2].items() if key != "decision"}
+                == accepted[1]["sources"][source]
+            and type(accepted[2].get("decision")) is str
+            and accepted[0]["head_sha"] == os.environ["GITHUB_SHA"]
+            and str(accepted[0]["run_id"]) == os.environ["GITHUB_RUN_ID"]
+            and accepted[0]["run_attempt"] == 1, "Parent admitted scope differs")
+    import_polling_state(packet["polling_state"])
+    _LOCAL_AUTHORITY = copy.deepcopy(accepted)
+    _LOCAL_BINDING = binding
+    _ADMISSION_LEASE = copy.deepcopy(lease)
+    return verify_admission(source)

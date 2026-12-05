@@ -3,7 +3,7 @@ name: AMD student and graduate listing control-plane recovery
 on:
   push:
     branches:
-      - qa/amd-listing-recovery-233-dec05
+      - qa/amd-listing-lease-233-dec05
 
 permissions:
   contents: read
