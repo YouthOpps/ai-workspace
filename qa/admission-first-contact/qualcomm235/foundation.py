@@ -1049,8 +1049,8 @@ def _request(journal, url):
             raise Stop('Exact current policy is required for the entry')
     wait_for_request(journal, not robots)
     # Refresh mutable hosted authority before reserving this publisher request.
-    from hosted_identity import verify_authority
-    verify_authority("qualcomm235")
+    from hosted_identity import verify_admission
+    verify_admission("qualcomm235")
     gate('capture')
     journal.verify_capture()
     state = journal.read()
