@@ -1,12 +1,13 @@
 {
-  "pipeline_sha": "771571eebd2f131235011ed00070fae68e65314d",
+  "pipeline_sha": "f1adb0571be81b51bddaa9cac2b4b375fdef7979",
   "website_sha": "74b123c7941eb445d623187a670eba0c769858ce",
   "source_files": {
-    "adapter.py": "c1684b871cfc1963761602955d95bcbee6c224a6089ee97196e03dbcce984f2d",
+    "adapter.py": "271a50257434fa52115cbbedba4fce12b41a042dcf7866fe7b35f176f9c652b1",
     "test_adapter.py": "766346e59b2baf4324d595fb6601abc0f1b75844b2b1a17293a4c9ab2cad2ea1",
-    "README.md": "51fcade15177eab4b05f17a5dcb488d52e73364621f445385cd9a575410af2e1"
+    "README.md": "e7198ec2ef7e4a91612e6989d20cf4dc44dc1c6ef753095a2afbaf7d982e564a"
   },
   "publication": false,
   "original_test": "adapters/cisco/test_adapter.py",
-  "complete_scope": "Every current advertised English sitemap partition and every explicit youth candidate detail; actual US vacancies excluding potential-only registrations."
+  "complete_scope": "Every current advertised English sitemap partition and every explicit youth candidate detail; actual US vacancies excluding potential-only registrations.",
+  "predecessor_state_sha256": "5e4dc6947617d5cf9f596f1c98f456c1f0be9f00383229849e9bf6cb47370666"
 }

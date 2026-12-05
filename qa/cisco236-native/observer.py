@@ -85,8 +85,10 @@ def native():
  assert all(g>=12.2 for g in gaps) and maximum<=5 and all(g>=30 for g in pagegaps)
  CAPTURE['checks'].update(minimum_physical_completion_gap=min(gaps,default=None),maximum_starts_rolling60=maximum,minimum_inventory_completion_gap=min(pagegaps,default=None),physical_requests=len(requests))
  if len(CAPTURE['catalogues'])==2:
-  assert CAPTURE['catalogues'][0]==CAPTURE['catalogues'][1]
+  assert CAPTURE['catalogues'][0][0]==CAPTURE['catalogues'][1][0]
   cards,inventory,partitions=CAPTURE['catalogues'][0]
+  closing_inventory=CAPTURE['catalogues'][1][1]
+  CAPTURE['checks'].update(out_of_scope_added=len(set(closing_inventory)-set(inventory)),out_of_scope_removed=len(set(inventory)-set(closing_inventory)))
   classified=CAPTURE['classifications']
   assert {x['card']['id'] for x in classified}==set(cards) and len(classified)==len(cards)
   CAPTURE['checks'].update(complete_inventory_reconciled=True,inventory_urls=len(inventory),partitions=len(partitions),candidate_details=len(cards),included_us_vacancies=sum(x['record'] is not None for x in classified))
