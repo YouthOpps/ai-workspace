@@ -879,6 +879,8 @@ def framing(headers):
 
 
 def robot_policy(journal, body, status, target):
+    parsed = urllib.parse.urlsplit(target)
+    policy_target = parsed.path + ('?' + parsed.query if parsed.query else '')
     if 400 <= status < 500 and status != 429:
         return True, True, True
     if status != 200:
@@ -958,7 +960,7 @@ def robot_policy(journal, body, status, target):
                 if end:
                     pattern += '$'
                 if re.search(pattern, normalize_octets(
-                        urllib.parse.urlsplit(target).path + ("?" + urllib.parse.urlsplit(target).query if urllib.parse.urlsplit(target).query else ""))):
+                        policy_target)):
                     matches.append((len(prefix.replace('*', '')),
                                     name == 'allow'))
         if matches:
