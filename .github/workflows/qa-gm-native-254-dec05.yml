@@ -13,6 +13,7 @@ concurrency:
 jobs:
   collect:
     if: >-
+      false &&
       github.repository == 'YouthOpps/ai-workspace' &&
       github.ref == 'refs/heads/qa/gm-native-254-dec05' &&
       github.event.created == true &&
@@ -25,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-pipeline
-          ref: ada82d508f922adb8eb9c3001cfe0dedd0c14a5f
+          ref: 77c7697885b543b20f7fd2d2a078969ca18b1d78
           path: data-pipeline
           persist-credentials: false
       - uses: actions/checkout@v4
