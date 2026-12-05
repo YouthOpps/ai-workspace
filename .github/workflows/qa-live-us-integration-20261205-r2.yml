@@ -1,7 +1,7 @@
-name: Verify AMD integration live catalogue
+name: Verify US integration live catalogue round two
 on:
   push:
-    branches: [qa/live-amd-integration-20261205]
+    branches: [qa/live-us-integration-20261205-r2]
 permissions:
   contents: read
 jobs:
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: amd-integration-live-proof
+          name: us-integration-live-proof-r2
           path: |
             ${{ runner.temp }}/us-live-catalog.json
             ${{ runner.temp }}/us-live-source-directory.json
