@@ -56,6 +56,7 @@ class RejectRedirect(urllib.request.HTTPRedirectHandler):
 
 
 # Cache entries remain process-local and are never authority without a fresh 304.
+_AUTHORITY_PHASE = "not_started"
 CONTROL_CACHE = {}
 CONTROL_POLL_AFTER = {}
 CONTROL_AUTH_AFTER = {}
@@ -68,7 +69,9 @@ CONTROL_METRICS = {
 
 def control_metrics():
     """Return aggregate counters without endpoints, credentials or body data."""
-    return dict(CONTROL_METRICS)
+    return dict(CONTROL_METRICS, authority_phase=_AUTHORITY_PHASE,
+                authority_remote_checks=_AUTHORITY_CHECKS["remote"],
+                authority_local_checks=_AUTHORITY_CHECKS["local"])
 
 
 def response_etag(headers):
@@ -574,7 +577,8 @@ def verify_local_authority(source):
 
 
 def verify_authority(source):
-    global _LOCAL_AUTHORITY, _LOCAL_BINDING
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING, _AUTHORITY_PHASE
+    _AUTHORITY_PHASE = "manifest"
     _AUTHORITY_CHECKS["remote"] += 1
     raw = (ROOT / "scope-OFF.json").read_bytes()
     manifest = json.loads(raw)
@@ -584,14 +588,21 @@ def verify_authority(source):
     require(row.get("issue") == ISSUE and "decision" not in row, "Invalid committed maintainer gate")
     immutable_verified = (_LOCAL_AUTHORITY is not None
                           and local_binding(source, raw) == _LOCAL_BINDING)
+    _AUTHORITY_PHASE = "current_run"
     scope = verify_run(source)
+    _AUTHORITY_PHASE = "predecessors"
     verify_predecessor(immutable_verified)
+    _AUTHORITY_PHASE = "family_inventory"
     verify_family_inventory(scope)
+    _AUTHORITY_PHASE = "checkout"
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
+    _AUTHORITY_PHASE = "grant"
     row["decision"] = verify_approval(scope, scope["scope_sha256"])
     accepted = (scope, manifest, row)
+    _AUTHORITY_PHASE = "local_binding"
     binding = local_binding(source, raw)
     _LOCAL_AUTHORITY = copy.deepcopy(accepted)
     _LOCAL_BINDING = binding
+    _AUTHORITY_PHASE = "accepted"
     return copy.deepcopy(accepted)

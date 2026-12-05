@@ -150,10 +150,13 @@ def run():
         "run_id": display(os.environ.get("GITHUB_RUN_ID")),
         "attempt": display(os.environ.get("GITHUB_RUN_ATTEMPT")),
     }))
+    preflight_phase = "authority"
     try:
         scope, manifest, row = verify_authority(source)
+        preflight_phase = "recipient"
         recipient = ROOT / "reviewer.pem"
         checked_bytes(recipient, manifest["reviewer_sha256"])
+        preflight_phase = "encryption_probe"
         trial = subprocess.run(
             ["openssl", "cms", "-encrypt", "-binary", "-outform", "DER", "-aes-256-gcm",
              "-recip", str(recipient)], input=b"gm-careers-evidence-check", capture_output=True,
@@ -166,6 +169,8 @@ def run():
             "classification": "failed_before_initializer_or_publisher",
             "source": source,
             "error_type": type(error).__name__,
+            "preflight_phase": preflight_phase,
+            "control_plane": control_metrics(),
         }
         if isinstance(error, IdentityFailure):
             evidence.update({"reason": error.reason, "fields": error.fields})
