@@ -1,0 +1,198 @@
+{
+  "audit": {
+    "\"P&G\"": {
+      "titles": [
+        [
+          565,
+          "[Integration] Procter & Gamble \u2014 US internships and early careers"
+        ]
+      ],
+      "total": 1
+    },
+    "Procter": {
+      "titles": [
+        [
+          565,
+          "[Integration] Procter & Gamble \u2014 US internships and early careers"
+        ]
+      ],
+      "total": 1
+    },
+    "ai-workspace": {
+      "matches": [],
+      "total": 196
+    },
+    "data-pipeline": {
+      "matches": [],
+      "total": 202
+    },
+    "data-pipeline-tree": {
+      "matches": [],
+      "truncated": false
+    },
+    "data-source-tree": {
+      "matches": [],
+      "truncated": false
+    },
+    "pgcareers": {
+      "titles": [
+        [
+          565,
+          "[Integration] Procter & Gamble \u2014 US internships and early careers"
+        ]
+      ],
+      "total": 1
+    },
+    "retained": [
+      "pg565-controls",
+      "pg565-off",
+      "pg-us-candidate-dec05"
+    ]
+  },
+  "current_pipeline_revision": "e6e2599f9dabc8eb1ed0ba4f3110e39f8d7f590c",
+  "data_main": "b91d12f758e0e740a9a34ab06a6e036485d9efb9",
+  "detail_frontier": [
+    "https://www.pgcareers.com/us/en/job/R000157499/Data-AI-Engineering-Internship"
+  ],
+  "earlier_research": "research-global-companies.md also documents external web reader observations. Complete state for any historical reader is unknown.",
+  "entry_urls": [
+    "https://www.pgcareers.com/robots.txt",
+    "https://www.pgcareers.com/"
+  ],
+  "frontier": [
+    "https://www.pgcareers.com/us/en/sitemap.xml"
+  ],
+  "issue": 565,
+  "known_wire_observations": [
+    1796511867.3457637,
+    1796511879.7628906,
+    1796512444.6130564,
+    1796512457.249091
+  ],
+  "latest_archive_sha256": "5bce3327970265ff365adb96564ef322887a498124186162ffc36b1fea667492",
+  "latest_scope": {
+    "created_at": "2026-12-05T23:12:53Z",
+    "head_sha": "ef5c17f777c69f1b850df2fd0e568cda72cec70e",
+    "job_id": 145865787266,
+    "ref": "refs/heads/qa/pg-us-sitemap-565",
+    "repository": "YouthOpps/ai-workspace",
+    "run_attempt": 1,
+    "run_id": 47581197268,
+    "scope_sha256": "bacffe88ec9d85022ba3a20903cf83aed8333ab8bdaeaf90483787e8b12a96e5",
+    "source": "pg565",
+    "workflow": ".github/workflows/qa-pg-us-sitemap-565.yml",
+    "workflow_id": 442470816
+  },
+  "latest_state": {
+    "blocked": false,
+    "completed": 1796512457.4682112,
+    "completed_logical_id": "8b6688dad1924fa3a79056d385baf6f0",
+    "completed_physical_id": "b651c55fa98846ff91497daaa79bfe88",
+    "family": "youthopps-pgcareers-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1796512457.4682112,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "8b6688dad1924fa3a79056d385baf6f0",
+    "not_before": 1796512469.6682112,
+    "observed_at": 1796512457.4682112,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "b651c55fa98846ff91497daaa79bfe88",
+    "physical_pending": false,
+    "physical_started": 1796512457.2470374,
+    "policy": {
+      "body_sha256": "e6e86ce8d86f53e0fb38777d8595fe903bdeb12aed9d5427852c5c5b19f7b4f1",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://www.pgcareers.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1794849458.3653305,
+      1796511867.344154,
+      1796511879.7615216,
+      1796511879.7628906,
+      1796512444.6106923,
+      1796512457.2470374
+    ],
+    "target": "https://www.pgcareers.com/us/en/sitemap.xml"
+  },
+  "owned_pending_state": {
+    "blocked": false,
+    "completed": 1796511867.5594149,
+    "completed_logical_id": "acef95b5b4814c07bddb92dd639d597e",
+    "completed_physical_id": "b5db0da38bfd4f0da4aa21990b7010d3",
+    "family": "youthopps-pgcareers-careers-publisher-v1",
+    "in_flight": true,
+    "interval": 12.2,
+    "inventory_completed": 1794849460.3166003,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "f6fab599be3e4326861817a328fee4c5",
+    "not_before": 1796511879.759415,
+    "observed_at": 1796511879.7615216,
+    "outcome": "reserved",
+    "page_interval": 30,
+    "physical_id": "f2dd9915901644dcb14c007798903c54",
+    "physical_pending": true,
+    "physical_started": 1796511879.7615216,
+    "policy": {
+      "body_sha256": "28957172dfde07837f3417dfce4a1238bca7b2f1fb74303c3db9c1f45d9de3eb",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://www.pgcareers.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1794849458.3653305,
+      1796511867.344154,
+      1796511879.7615216
+    ],
+    "target": "https://www.pgcareers.com/"
+  },
+  "pipeline_main": "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59",
+  "policy_provenance": "The complete no-cache,no-store robots response explicitly advertised the US sitemap. Fetch current robots before any new content. The homepage redirect is retained as evidence and is not followed.",
+  "predecessor_scope": {
+    "created_at": "2026-12-05T23:03:16Z",
+    "head_sha": "c44e70ba2c3678263274fd08b7845d06ee05b6ea",
+    "job_id": 145862959249,
+    "ref": "refs/heads/qa/pg-inventory-discovery-565",
+    "repository": "YouthOpps/ai-workspace",
+    "run_attempt": 1,
+    "run_id": 47580295473,
+    "scope_sha256": "67b030d30d742859eaa6d7030b7ddc2ee7c2d1c34879b56531656ede9211dbd2",
+    "source": "pg565",
+    "workflow": ".github/workflows/qa-pg-inventory-discovery-565.yml",
+    "workflow_id": 442463717
+  },
+  "prior_known_robots": "HTTP 200 on 16 November; historical summary records exclusions for application, authentication, job-cart and tracking and advertised global/regional sitemaps. Fresh policy required for this grant. No content/application route or sitemap is authorized beyond the literal careers root.",
+  "publisher": "Procter & Gamble",
+  "publisher_requests_this_intake": 0,
+  "received_redirect_receipt": {
+    "empty_eof_closed": true,
+    "headers_sha256": "3fd3562390c9cc75481c25e32df488cb5ee662010a4b64392b88cffe29901f9e",
+    "location": "/us/en",
+    "request_id": "f2dd9915901644dcb14c007798903c54",
+    "status": 303,
+    "url": "https://www.pgcareers.com/",
+    "wall_completion": 1796511879.9634278,
+    "wall_start": 1796511879.7628906
+  },
+  "retained_ledger_raw": "{\"host\": \"www.pgcareers.com\", \"purpose\": \"robots-only discovery\", \"interval\": 12.2, \"page_interval\": 30, \"starts\": [1794849458.3653305], \"pending\": false, \"legacy_history_unknown\": true, \"status\": 200, \"completed\": 1794849460.3166003}",
+  "retained_ledger_sha256": "507483b899208700406f1246969d435f289cac60475f44f701154178065ad2fd",
+  "retained_zip_sha256": "77828bcbada7a3eca33778ad8064c0e88aea3285f7332e103d240eb5360e47bb",
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}

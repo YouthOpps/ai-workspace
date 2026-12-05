@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "d99fb273d2c2bd355bffb8686266afabdf2d6e396566ddd9ed44b6ba04d6260a",
+  "sources": {
+    "pg565": {
+      "env_prefix": "PG565",
+      "foundation_sha256": "320478e581ef5cf76da10b86b1986094612c10def661348ac6f4ba2c768f41c9",
+      "history_sha256": "c7017ec71e1e99135e1c05754c608addc7176604e9f2bb2310559651ddacf00e",
+      "issue": 565,
+      "urls": [
+        "https://www.pgcareers.com/robots.txt",
+        "https://www.pgcareers.com/us/en/job/R000157499/Data-AI-Engineering-Internship"
+      ]
+    }
+  }
+}
