@@ -5,7 +5,7 @@
   "sources": {
     "gm254": {
       "env_prefix": "GM254",
-      "foundation_sha256": "4488b3df882272ce17bcf154fc125b863ef09c2d3f1faeb45c46a96ad7b51c59",
+      "foundation_sha256": "6e295634942972bc02bbafb8f4b8f57641b92ea451093bbd55ba68ecd6ddb1c6",
       "history_sha256": "3fe3946f79f4d5b8aade05869e90810451c41f94a12543ba5c3e811b98c7af55",
       "issue": 254,
       "urls": [

@@ -1273,6 +1273,70 @@ def read_private_claim(parent, name):
 
 
 
+class FeaturedMembership(HTMLParser):
+    """Require the pre-established detail in the fresh publisher featured section."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.sections = 0
+        self.current = None
+        self.cards = []
+
+    def handle_starttag(self, tag, pairs):
+        attrs = dict(pairs)
+        classes = (attrs.get('class') or '').split()
+        hidden = (any(row[2] for row in self.stack)
+                  or tag in ('script', 'style', 'template', 'noscript')
+                  or 'hidden' in attrs or attrs.get('aria-hidden') == 'true'
+                  or re.search(r'display\s*:\s*none|visibility\s*:\s*hidden',
+                               attrs.get('style', ''), re.I) is not None)
+        role = None
+        if not hidden:
+            if tag == 'section' and 'js-jobs-block' in classes:
+                self.sections += 1
+                if self.sections != 1 or 'section-jobs' not in classes:
+                    raise Stop('Ambiguous fresh featured careers section')
+                role = 'section'
+            elif any(row[1] == 'section' for row in self.stack):
+                if tag == 'div' and 'card-job' in classes:
+                    if self.current is not None:
+                        raise Stop('Nested featured card')
+                    self.current = {'ids': [], 'links': []}
+                    role = 'card'
+                elif self.current is not None:
+                    if 'js-job' in classes:
+                        self.current['ids'].append(attrs.get('data-id', '').lower())
+                    if tag == 'a' and 'stretched-link' in classes:
+                        self.current['links'].append(urllib.parse.urljoin(
+                            ENTRY, attrs.get('href', '')))
+        if tag not in {'area', 'base', 'br', 'col', 'embed', 'hr', 'img',
+                       'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}:
+            self.stack.append((tag, role, hidden))
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                removed = self.stack[index:]
+                del self.stack[index:]
+                if any(row[1] == 'card' for row in removed):
+                    self.cards.append(self.current)
+                    self.current = None
+                return
+
+
+def require_fresh_featured_detail(body, target):
+    parser = FeaturedMembership()
+    parser.feed(body.decode('utf-8'))
+    parser.close()
+    expected_id = urllib.parse.urlsplit(target).path.split('/')[3]
+    if (parser.sections != 1 or parser.current is not None
+            or any(row[1] == 'section' for row in parser.stack)
+            or sum(card == {'ids': [expected_id], 'links': [target]}
+                   for card in parser.cards) != 1):
+        raise Stop('Pre-established detail is not in the fresh featured hub')
+
+
 def collect_assets(journal):
     policy = request(journal, ROBOTS)
     policy_types = [value.partition(';')[0].strip().lower()
@@ -1291,6 +1355,8 @@ def collect_assets(journal):
         allowed = ('text/html', 'application/xhtml+xml')
         if not body or len(types) != 1 or types[0] not in allowed:
             raise Stop('Unassessed public discovery asset representation')
+        if url == ENTRY:
+            require_fresh_featured_detail(body, URLS[2])
 
 
 def _capture(initialization):
