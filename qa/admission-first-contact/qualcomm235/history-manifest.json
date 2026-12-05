@@ -1,0 +1,56 @@
+{
+  "aggregate_data_reviewed_at": "51e2ae394402c1d1c0d2621e00216bdf031eee40",
+  "candidate_urls": [
+    "https://www.qualcomm.com/robots.txt",
+    "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas.md"
+  ],
+  "issue": 235,
+  "known_producer_absence_reviewed_at": "ed142c4bd3095dafa8ec924d4a58b235d120f0ad",
+  "latest_acknowledged_state": {
+    "blocked": false,
+    "completed": 1795275285.1893797,
+    "completed_logical_id": "eef23488cef94bc59c0e36682cf6285a",
+    "completed_physical_id": "f4f2e6d0e2314c7bb1efd78d2ede986b",
+    "family": "youthopps-qualcomm-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1795275285.1893797,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "eef23488cef94bc59c0e36682cf6285a",
+    "not_before": 1795275297.3893797,
+    "observed_at": 1795275285.1893797,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "f4f2e6d0e2314c7bb1efd78d2ede986b",
+    "physical_pending": false,
+    "physical_started": 1795275283.1874752,
+    "policy": {
+      "body_sha256": "f1867556a1802a43711fe15690c57b2c9f71c762ffab771fef2dedea7e992ce8",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://www.qualcomm.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1795275266.026566,
+      1795275283.1874752
+    ],
+    "target": "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas"
+  },
+  "previous_artifact": 14713078527,
+  "previous_job": 136893107715,
+  "previous_run": 44919791044,
+  "previous_state_sha256": "c25cac3b441341da204aa5e5aadbeb734c5744e343587bcfda999077fbea9057",
+  "previous_zip_sha256": "c60cfc4e8a00b79df56105ff7d5c09bce58f267a5dd3c9f855205eb2b5b8fa27",
+  "publisher": "Qualcomm",
+  "publisher_host": "www.qualcomm.com",
+  "publisher_requests": 0,
+  "unknown_history_preserved": true,
+  "workspace_main": "f94d7b09b77c42b800ce5003410b7f7894718e3d"
+}

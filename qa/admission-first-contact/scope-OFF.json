@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "61564f17645d4bc11ee40d6a21f1b590ed9c3d499594f31480198caaaeec8502",
+  "sources": {
+    "qualcomm235": {
+      "env_prefix": "QUALCOMM235",
+      "foundation_sha256": "f5afb3c1ab383973b09a36d45c488f43d4c5ac5fd5743f9297b93fd05e7a08c5",
+      "history_sha256": "a95a936a0e22211cd99dc9719f9f4ad36cda44c1f34694ee4c0526a8de594542",
+      "issue": 235,
+      "urls": [
+        "https://www.qualcomm.com/robots.txt",
+        "https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities/americas.md"
+      ]
+    }
+  }
+}
