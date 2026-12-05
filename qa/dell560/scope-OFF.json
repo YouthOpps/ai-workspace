@@ -1,0 +1,15 @@
+{
+  "enabled": false,
+  "issue": 560,
+  "source": "dell-us-early-careers",
+  "research_only": true,
+  "publisher_family": "youthopps-dell-careers-publisher-v1",
+  "urls": [
+    "https://jobs.dell.com/robots.txt",
+    "https://jobs.dell.com/"
+  ],
+  "implementation_status": "Awaiting independently accepted common control protocol; not executable",
+  "history_status": "No prior owner found in issue/PR/local evidence search; fresh complete remote family audit required",
+  "access_clearance": false,
+  "production_authorization": false
+}
