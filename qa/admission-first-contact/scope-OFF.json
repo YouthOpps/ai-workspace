@@ -1,0 +1,17 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "eae8ce16c074baeae1836f0bc2adeace45516c74c01aae18e881487609470bac",
+  "sources": {
+    "gm254": {
+      "env_prefix": "GM254",
+      "foundation_sha256": "162f02459872ecf620e7a1fa79d27d42878a7f0457db4ae39ac92510026a0f8a",
+      "history_sha256": "a37aaa0b44b4ca2fdaf9bd8605649dc4f0683a1cee2248c2e06a51c8d6fd2a83",
+      "issue": 254,
+      "urls": [
+        "https://www.gm.com/robots.txt",
+        "https://www.gm.com/user-guidelines.html",
+        "https://www.gm.com/copyright-trademark.html"
+      ]
+    }
+  }
+}
