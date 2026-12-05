@@ -1093,9 +1093,9 @@ def _request(journal, url):
                 or len(AUDIT['requests']) != 1):
             raise Stop('Exact current policy is required for the entry')
     wait_for_request(journal, not robots)
-    # Refresh the complete remote authority after pacing, before reservation.
-    from hosted_identity import verify_authority
-    verify_authority('intel232redirect')
+    # Check the immutable exclusive admission lease before reservation.
+    from hosted_identity import verify_admission
+    verify_admission('intel232redirect')
     gate('capture')
     journal.verify_capture()
     gate('capture')

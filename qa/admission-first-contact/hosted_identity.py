@@ -24,7 +24,7 @@ SOURCES = frozenset(("intel232redirect",))
 PIPELINE = "YouthOpps/data-pipeline"
 ISSUE = 232
 SUBTREE = "qa/admission-first-contact"
-PIPELINE_SHA = "299bb83f92ed2aea9e2e47650afa523147eeeada"
+PIPELINE_SHA = "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59"
 MAINTAINER_ID = 12278069
 UTC_SECOND = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
 STARTUP_STATES = frozenset(("queued", "requested", "pending", "waiting"))
@@ -59,6 +59,10 @@ class RejectRedirect(urllib.request.HTTPRedirectHandler):
 CONTROL_CACHE = {}
 CONTROL_POLL_AFTER = {}
 CONTROL_AUTH_AFTER = {}
+CONTROL_MONOTONIC_AFTER = {}
+CONTROL_OPERATION_DEADLINE = time.monotonic() + 600
+CONTROL_WAIT_LIMIT = 120
+CONTROL_WAIT_METRICS = {"waits": 0, "slept_seconds": 0.0}
 CONTROL_METRICS = {
     "requests": 0, "status_200": 0, "status_304": 0,
     "etag_present": 0, "validated_cache_hits": 0,
@@ -68,7 +72,7 @@ CONTROL_METRICS = {
 
 def control_metrics():
     """Return aggregate counters without endpoints, credentials or body data."""
-    return dict(CONTROL_METRICS)
+    return dict(CONTROL_METRICS, **CONTROL_WAIT_METRICS)
 
 
 def response_etag(headers):
@@ -108,18 +112,96 @@ def retain_poll_constraints(headers, key, auth, endpoint):
         require(math.isfinite(deadline) and 0 <= deadline <= 253402300799,
                 "Unsupported GitHub polling deadline")
         target[target_key] = max(target.get(target_key, 0), deadline)
+        monotonic_key = ("auth", auth) if header == "Retry-After" else ("endpoint", key)
+        CONTROL_MONOTONIC_AFTER[monotonic_key] = max(
+            CONTROL_MONOTONIC_AFTER.get(monotonic_key, 0),
+            time.monotonic() + max(0, deadline - stamp))
+
+
+def polling_binding():
+    """Same hosted job/authentication and boot; no credential leaves memory."""
+    token = hashlib.sha256(os.environ["GITHUB_TOKEN"].encode()).hexdigest()
+    names = ("GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+             "GITHUB_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_JOB")
+    return {"auth": token, "job": {name: os.environ.get(name) for name in names},
+            "boot": hashlib.sha256(Path("/proc/sys/kernel/random/boot_id").read_bytes()).hexdigest()}
+
+
+def export_polling_state():
+    return {"schema": 1, "binding": polling_binding(),
+            "operation_deadline": CONTROL_OPERATION_DEADLINE,
+            "auth": [[key, value, CONTROL_MONOTONIC_AFTER.get(("auth", key), 0)]
+                     for key, value in CONTROL_AUTH_AFTER.items()],
+            "endpoints": [[list(key), value, CONTROL_MONOTONIC_AFTER.get(("endpoint", key), 0)]
+                          for key, value in CONTROL_POLL_AFTER.items()]}
+
+
+def import_polling_state(state):
+    """Import only exact-job same-boot MAX constraints; never source authority."""
+    global CONTROL_OPERATION_DEADLINE
+    require(type(state) is dict and set(state) ==
+            {"schema", "binding", "operation_deadline", "auth", "endpoints"}
+            and state["schema"] == 1 and state["binding"] == polling_binding(),
+            "Polling handoff identity differs")
+    deadline = state["operation_deadline"]
+    require(type(deadline) in (int, float) and math.isfinite(deadline)
+            and 0 <= deadline <= time.monotonic() + 600,
+            "Invalid polling operation budget")
+    parsed = []
+    seen = set()
+    for kind in ("auth", "endpoints"):
+        require(type(state[kind]) is list and len(state[kind]) <= 1000,
+                "Invalid polling handoff capacity")
+        for row in state[kind]:
+            require(type(row) is list and len(row) == 3, "Invalid polling handoff row")
+            key, wall, mono = row
+            if kind == "auth":
+                require(key == state["binding"]["auth"], "Polling auth binding differs")
+                mono_key = ("auth", key)
+            else:
+                require(type(key) is list and len(key) == 5
+                        and key[0] in (REPOSITORY, PIPELINE)
+                        and type(key[1]) is str and key[1].startswith("/")
+                        and key[2:] == [state["binding"]["auth"], "application/vnd.github+json", "2022-11-28"],
+                        "Polling endpoint binding differs")
+                key = tuple(key)
+                mono_key = ("endpoint", key)
+            require(mono_key not in seen, "Duplicate polling handoff entry")
+            seen.add(mono_key)
+            require(all(type(value) in (int, float) and math.isfinite(value)
+                        and 0 <= value <= 253402300799 for value in (wall, mono)),
+                    "Invalid polling deadline")
+            parsed.append((kind, key, wall, mono, mono_key))
+    CONTROL_OPERATION_DEADLINE = min(CONTROL_OPERATION_DEADLINE, deadline)
+    for kind, key, wall, mono, mono_key in parsed:
+        target = CONTROL_AUTH_AFTER if kind == "auth" else CONTROL_POLL_AFTER
+        target[key] = max(target.get(key, 0), wall)
+        CONTROL_MONOTONIC_AFTER[mono_key] = max(CONTROL_MONOTONIC_AFTER.get(mono_key, 0), mono)
 
 
 def wait_for_control(key, auth, endpoint):
-    deadline = max(CONTROL_POLL_AFTER.get(key, 0), CONTROL_AUTH_AFTER.get(auth, 0))
-    delay = deadline - time.time()
-    if delay > 5:
-        raise GitHubControlFailure("GitHub polling deferred", {
-            "endpoint": endpoint, "retry_at": deadline,
-        })
-    if delay > 0:
-        time.sleep(delay)
-    require(time.time() >= deadline, "GitHub polling wait incomplete")
+    wall = max(CONTROL_POLL_AFTER.get(key, 0), CONTROL_AUTH_AFTER.get(auth, 0))
+    mono = max(CONTROL_MONOTONIC_AFTER.get(("endpoint", key), 0),
+               CONTROL_MONOTONIC_AFTER.get(("auth", auth), 0))
+    start = time.monotonic()
+    bound = min(start + CONTROL_WAIT_LIMIT, CONTROL_OPERATION_DEADLINE)
+    while True:
+        now_mono = time.monotonic()
+        delay = max(wall - time.time(), mono - now_mono, 0)
+        require(now_mono < CONTROL_OPERATION_DEADLINE, "GitHub control operation budget exhausted")
+        if delay <= 0:
+            return
+        if delay > bound - now_mono:
+            raise GitHubControlFailure("GitHub polling deferred", {
+                "endpoint": endpoint, "retry_at": wall,
+                "bounded_wait_seconds": CONTROL_WAIT_LIMIT,
+            })
+        CONTROL_WAIT_METRICS["waits"] += 1
+        before = time.monotonic()
+        time.sleep(min(delay, 30))
+        elapsed = time.monotonic() - before
+        require(elapsed > 0, "GitHub polling monotonic clock did not advance")
+        CONTROL_WAIT_METRICS["slept_seconds"] += elapsed
 
 
 def _control_json_once(repository, path):
@@ -178,6 +260,10 @@ def _control_json_once(repository, path):
                 reset = fields["rate_limit_reset"] + 2
                 require(reset <= 253402300799, "Unsupported GitHub reset deadline")
                 CONTROL_AUTH_AFTER[auth] = max(CONTROL_AUTH_AFTER.get(auth, 0), reset)
+                mono_key = ("auth", auth)
+                CONTROL_MONOTONIC_AFTER[mono_key] = max(
+                    CONTROL_MONOTONIC_AFTER.get(mono_key, 0),
+                    time.monotonic() + max(0, reset - time.time()))
             raise GitHubControlFailure("GitHub control HTTP failure", fields)
         CONTROL_METRICS["status_" + str(status)] += 1
         etag = response_etag(response.headers)
@@ -519,6 +605,10 @@ def verify_run(source):
     }
 
 
+AUTHORITY_PHASE = "not_started"
+_ADMISSION_FAILED = False
+_ADMISSION_LEASE = None
+_AUTHORITY_STARTED = False
 _LOCAL_AUTHORITY = None
 _LOCAL_BINDING = None
 _AUTHORITY_CHECKS = {"remote": 0, "local": 0}
@@ -565,19 +655,112 @@ def verify_local_authority(source):
 
 
 def verify_authority(source):
-    global _LOCAL_AUTHORITY, _LOCAL_BINDING
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING, AUTHORITY_PHASE, _ADMISSION_LEASE, _AUTHORITY_STARTED
+    require(not _AUTHORITY_STARTED and _ADMISSION_LEASE is None, "Admission lease cannot renew")
+    _AUTHORITY_STARTED = True
+    started_wall, started_mono = time.time(), time.monotonic()
     _AUTHORITY_CHECKS["remote"] += 1
+    AUTHORITY_PHASE = "local_scope"
     raw = (ROOT / "scope-OFF.json").read_bytes()
     manifest = json.loads(raw)
     require(__debug__ and manifest.get("enabled") is True and set(manifest["sources"]) == SOURCES,
-            "Intel robots redirect contact is OFF")
+            "Intel research is OFF")
+    require(manifest.get("admission_lease_seconds") == 300, "Unreviewed admission lease duration")
     row = dict(manifest["sources"][source])
     require(row.get("issue") == ISSUE and "decision" not in row, "Invalid committed maintainer gate")
+    immutable_verified = _LOCAL_AUTHORITY is not None and local_binding(source, raw) == _LOCAL_BINDING
+    AUTHORITY_PHASE = "current_run"
     scope = verify_run(source)
+    AUTHORITY_PHASE = "predecessors"
+    AUTHORITY_PHASE = "checkout"
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
+    AUTHORITY_PHASE = "approval"
     row["decision"] = verify_approval(scope, scope["scope_sha256"])
     accepted = (scope, manifest, row)
-    _LOCAL_BINDING = local_binding(source, raw)
+    binding = local_binding(source, raw)
+    require(time.time() < started_wall + 300 and time.monotonic() < started_mono + 300,
+            "Fresh authority verification exhausted lease")
     _LOCAL_AUTHORITY = copy.deepcopy(accepted)
+    _LOCAL_BINDING = binding
+    _ADMISSION_LEASE = {"source": source, "started_wall": started_wall,
+                        "started_mono": started_mono, "expires_wall": started_wall + 300,
+                        "expires_mono": started_mono + 300, "binding": polling_binding()}
     return copy.deepcopy(accepted)
+
+
+def lease_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                     allow_nan=False).encode()).hexdigest()
+
+
+def verify_admission(source):
+    """Admit one reservation within the coordinator-frozen exclusive lease."""
+    global _ADMISSION_FAILED
+    try:
+        require(not _ADMISSION_FAILED, "Admission lease is latched closed")
+        accepted = verify_local_authority(source)
+        lease = _ADMISSION_LEASE
+        require(type(lease) is dict and lease["source"] == source
+                and lease["binding"] == polling_binding(), "Admission lease binding differs")
+        require(time.time() < lease["expires_wall"] and time.monotonic() < lease["expires_mono"],
+                "Admission lease expired before reservation")
+        return accepted
+    except BaseException:
+        _ADMISSION_FAILED = True
+        raise
+
+
+def export_admission_context(source):
+    accepted = verify_admission(source)
+    return {"schema": 1, "accepted": accepted,
+            "local_binding_sha256": lease_digest(_LOCAL_BINDING),
+            "lease": copy.deepcopy(_ADMISSION_LEASE),
+            "polling_state": export_polling_state()}
+
+
+def import_admission_context(source, raw, expected_sha256):
+    """Child only: exact RAM-bound parent decision, never a new remote lease."""
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING, _ADMISSION_LEASE, _AUTHORITY_STARTED
+    require(not _AUTHORITY_STARTED and _LOCAL_AUTHORITY is None,
+            "Admission context is already initialized")
+    _AUTHORITY_STARTED = True
+    require(hashlib.sha256(raw).hexdigest() == expected_sha256,
+            "Parent admission bytes changed")
+    packet = json.loads(raw)
+    require(type(packet) is dict and set(packet) ==
+            {"schema", "accepted", "local_binding_sha256", "lease", "polling_state"}
+            and packet["schema"] == 1, "Invalid parent admission packet")
+    binding = local_binding(source, (ROOT / "scope-OFF.json").read_bytes())
+    require(lease_digest(binding) == packet["local_binding_sha256"],
+            "Parent admission local binding differs")
+    lease = packet["lease"]
+    require(type(lease) is dict and set(lease) ==
+            {"source", "started_wall", "started_mono", "expires_wall", "expires_mono", "binding"}
+            and lease["source"] == source and lease["binding"] == polling_binding(),
+            "Parent admission lease owner differs")
+    for key in ("started_wall", "started_mono", "expires_wall", "expires_mono"):
+        require(type(lease[key]) in (int, float) and math.isfinite(lease[key])
+                and lease[key] >= 0, "Invalid admission lease clock")
+    require(lease["expires_wall"] == lease["started_wall"] + 300
+            and lease["expires_mono"] == lease["started_mono"] + 300
+            and lease["started_wall"] <= time.time()
+            and lease["started_mono"] <= time.monotonic(), "Parent admission duration differs")
+    accepted = packet["accepted"]
+    require(type(accepted) is list and len(accepted) == 3
+            and accepted[1] == json.loads((ROOT / "scope-OFF.json").read_bytes())
+            and accepted[1].get("enabled") is True
+            and accepted[1].get("admission_lease_seconds") == 300
+            and accepted[0]["source"] == source
+            and accepted[0]["scope_sha256"] == hashlib.sha256((ROOT / "scope-OFF.json").read_bytes()).hexdigest()
+            and {key: value for key, value in accepted[2].items() if key != "decision"}
+                == accepted[1]["sources"][source]
+            and type(accepted[2].get("decision")) is str
+            and accepted[0]["head_sha"] == os.environ["GITHUB_SHA"]
+            and str(accepted[0]["run_id"]) == os.environ["GITHUB_RUN_ID"]
+            and accepted[0]["run_attempt"] == 1, "Parent admitted scope differs")
+    import_polling_state(packet["polling_state"])
+    _LOCAL_AUTHORITY = copy.deepcopy(accepted)
+    _LOCAL_BINDING = binding
+    _ADMISSION_LEASE = copy.deepcopy(lease)
+    return verify_admission(source)

@@ -53,10 +53,13 @@ pending state, not an older fallback. The full upload log and encrypted ZIP
 are immutable review inputs. A new review certificate encrypts only future
 captures; the original key remains private for original evidence inspection.
 
-GitHub control requests use the independently reviewed Ford protocol: exact
-authenticated conditional GETs, accepted only after a fresh 304 or complete
-200, with no stale-on-error fallback. Local journal gates bind immutable
-execution inputs. Full remote authority is refreshed after publisher pacing
-and before each new reservation; the initializer establishes its own binding.
-Both canonical workflow inventories are complete and duplicate-free. Original
-owner, retirement, latest attempt and archive guards remain source-specific.
+
+The independently reviewed Ford admission protocol validates all fresh remote
+authority once within a coordinator-frozen exclusive 300-second lease. It
+carries exact immutable authority and all known polling deadlines into the
+initializer child and back, without new child GitHub calls or lease renewal.
+Immediately before each publisher reservation, after pacing, both wall and
+monotonic expiry and immutable local custody are checked. Expiry is latched
+closed while settlement and evidence capture remain possible. No GitHub
+polling deadline is discarded or bypassed by another request. The scope does
+not authorize concurrent changes to its frozen producer/owner/grant controls.

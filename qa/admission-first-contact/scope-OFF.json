@@ -1,11 +1,12 @@
 {
-  "enabled": true,
+  "admission_lease_seconds": 300,
+  "enabled": false,
   "reviewer_sha256": "e87e6bbb3a0ee0d9e59c765a4306f9a4a9720c925bc6812c1c3f6576a4780c3c",
   "sources": {
     "intel232redirect": {
       "env_prefix": "INTEL232REDIRECT",
-      "foundation_sha256": "bfde7d5bfb282806c77c3d418de2e9092eeae61d3e22b54c64f8027e113fd287",
-      "history_sha256": "3524d1daed867323081eb98daade774015219dce8e576546df95cea51dbcdb7a",
+      "foundation_sha256": "0126ffee8f88f253be8b3fdba7880e80ecf367e4dc5a2966277e24505eb4408e",
+      "history_sha256": "b7808182a5d013e13bb0165d487bcf4f127e399e1edcb3d4713e36f64d51a3b2",
       "issue": 232,
       "urls": [
         "https://corpredirect.intel.com/Redirector/404Redirector.aspx?404;https://jobs.intel.com/robots.txt",

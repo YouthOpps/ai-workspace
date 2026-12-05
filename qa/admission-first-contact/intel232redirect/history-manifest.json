@@ -1,6 +1,8 @@
 {
+  "admission_contract": "One frozen 300-second coordinator-exclusive authority lease; no renewal, no remote access from child; original state and all polling deadlines preserved.",
   "issue": 232,
   "original_artifact_retention": "Current authenticated artifact inventory is empty; exact originally uploaded ZIP retained and bound to original upload log and owner, never an older state fallback.",
+  "pipeline_inventory_revision": "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59",
   "publisher": "Intel",
   "reviewed_receipt": {
     "active_foundation_sha256": "65edae3a5e396e32a606c1c5cfe1ad385b3547d561619cdbc12da0de9969244b",
