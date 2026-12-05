@@ -1,0 +1,18 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "61564f17645d4bc11ee40d6a21f1b590ed9c3d499594f31480198caaaeec8502",
+  "sources": {
+    "qualcomm235": {
+      "env_prefix": "QUALCOMM235",
+      "foundation_sha256": "8a25fca8fb5f2f3714c4fefe1c60ec356627050712e3262b9e8f3fbb43798c7e",
+      "history_sha256": "7b8a6057e3a3bec1f92ba09c92f869da7741a93ca2678f79261aba70fde94194",
+      "issue": 235,
+      "urls": [
+        "https://careers.qualcomm.com/robots.txt",
+        "https://careers.qualcomm.com/careers/job/446720737089-embedded-engineering-internship-summer-2027-san-diego-california-united-states-of-america?domain=qualcomm.com",
+        "https://careers.qualcomm.com/careers/job/446720740529-software-engineering-internship-summer-2027-san-diego-california-united-states-of-america?domain=qualcomm.com"
+      ]
+    }
+  }
+}
