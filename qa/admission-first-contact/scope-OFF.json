@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "68bdbc8a867dc7ca36944d6a2b9d801768c1242adcd17fec60d9c6817936a42f",
+  "sources": {
+    "oracle561": {
+      "env_prefix": "ORACLE561",
+      "issue": 561,
+      "foundation_sha256": "85db998592952cb36245ab7e775c2fe9843f38a996b5d7e06e0acf811d62112a",
+      "history_sha256": "ff5deae2f9d674596278e8e0690e016c5e0e2706497cfb4d56983bf3e3c8fc42",
+      "urls": [
+        "https://www.oracle.com/robots.txt",
+        "https://www.oracle.com/careers/"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "issue": 561,
+  "publisher": "Oracle",
+  "publisher_host": "www.oracle.com",
+  "candidate_urls": [
+    "https://www.oracle.com/robots.txt",
+    "https://www.oracle.com/careers/"
+  ],
+  "known_owned_predecessors": [],
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3",
+  "pipeline_main": "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59",
+  "audit": {
+    "ai-workspace-workflows": {
+      "sha256": "7ddec23d401aa58ac6bdea655b588b8d6a1db34642e10cfd57521dc8e1c7c82c",
+      "rows": 197
+    },
+    "ai-workspace-branches": {
+      "sha256": "a284b64b9a1fa738fc34a3f5b3a2fa64cf052cbf5db5c7ef9101a039367c1a46",
+      "rows": 228
+    },
+    "data-pipeline-workflows": {
+      "sha256": "52efb6515af3084d934051ccd19f84c0bb50f2d26c81847cb86e5821d1a60d13",
+      "rows": 202
+    },
+    "data-pipeline-branches": {
+      "sha256": "ddbc96099ce1dfbc8671ba7f4722f7ce3c5e0dc97464841f23d2693911f57d36",
+      "rows": 242
+    },
+    "local-origin-alias-scan": {
+      "sha256": "bafcfce80afcba25e309c2afc04d83c12ce890c64729d95a1b620a42d638b6f5",
+      "rows": 2
+    }
+  },
+  "limits": "No retained Oracle/Taleo origin journal or named owner found. This is not proof of historically zero requests. Both legacy history unknown flags remain true; fresh initializer waits 60 seconds and refuses any overlapping authority."
+}
