@@ -958,7 +958,7 @@ def robot_policy(journal, body, status, target):
                 if end:
                     pattern += '$'
                 if re.search(pattern, normalize_octets(
-                        urllib.parse.urlsplit(target).path + "?" + urllib.parse.urlsplit(target).query)):
+                        urllib.parse.urlsplit(target).path + ("?" + urllib.parse.urlsplit(target).query if urllib.parse.urlsplit(target).query else ""))):
                     matches.append((len(prefix.replace('*', '')),
                                     name == 'allow'))
         if matches:
