@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "reviewer_sha256": "dd3612d1e6de3c1ead4cd605b3c2a36219e8a1de318734fd8eb9c8694ea635a2",
   "sources": {
     "amd233": {
