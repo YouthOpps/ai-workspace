@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "57a3fc3480d7ca9db8a2f7a88e18205c840c4e396f11b10d3076a134f8fc81c5",
+  "sources": {
+    "dell560": {
+      "env_prefix": "DELL560",
+      "foundation_sha256": "4d59a1a87ccc43b3b044995782620b06cf3559fbd9e748dabfc53bd66484e726",
+      "history_sha256": "27ffd542b16d3c6893a536eb7ce4c9cebe692c04ff7fa5e1970cd134974e7ae8",
+      "issue": 560,
+      "urls": [
+        "https://enterpriseplatform.dell.com/robots.txt",
+        "https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/careers"
+      ]
+    }
+  }
+}
