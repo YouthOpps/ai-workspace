@@ -1,0 +1,60 @@
+{
+  "aggregate_data_reviewed_at": "c958fa65a69518471473d974c598a47e15185a3c",
+  "candidate_urls": [
+    "https://careers.cisco.com/robots.txt",
+    "https://careers.cisco.com/global/en/sitemap_index.xml"
+  ],
+  "issue": 236,
+  "known_producer_absence_reviewed_at": "286f436823a6e4d262469a533e2e22b6b429c1db",
+  "latest_acknowledged_state": {
+    "blocked": false,
+    "completed": 1795275411.900225,
+    "completed_logical_id": "62ddeaceca9140a2baf530c431572c6b",
+    "completed_physical_id": "d7899fa521854ab5a49e6a0e43b13785",
+    "family": "youthopps-cisco-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1795275411.900225,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "62ddeaceca9140a2baf530c431572c6b",
+    "not_before": 1795275424.100225,
+    "observed_at": 1795275411.900225,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "d7899fa521854ab5a49e6a0e43b13785",
+    "physical_pending": false,
+    "physical_started": 1795275409.786824,
+    "policy": {
+      "body_sha256": "bca21fd3833f9888853966f597cb62f39cbd29823364d7113f1ba9f0423c193c",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://careers.cisco.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1795275391.578585,
+      1795275409.786824
+    ],
+    "target": "https://careers.cisco.com/global/en/product-intern"
+  },
+  "latest_state_provenance": {
+    "archive_sha256": "47e0ae7919e2c061301b0d417903e0531b75e823cf90ce30ecd574da643c8296",
+    "artifact_id": 14713083948,
+    "head_sha": "de4a1e499a926a40874758b90861034c259f01bc",
+    "original_report": "https://github.com/YouthOpps/data-pipeline/issues/236#issuecomment-7065023962",
+    "run_id": 44919982567,
+    "state_sha256": "18eda970eacba67c162aef646500cd99f9a7e7f392bd85a2ec750c9bc37c1d7e",
+    "transfer": "exact retained owned archive and original public digest report; no state reset"
+  },
+  "publisher": "Cisco",
+  "publisher_host": "careers.cisco.com",
+  "publisher_requests": 0,
+  "unknown_history_preserved": true,
+  "workspace_main": "8761de48a6c955b328d9aef8fe49230920763098"
+}
