@@ -12,7 +12,12 @@ concurrency:
   queue: max
 jobs:
   collect:
-    if: false
+    if: >-
+      github.repository == 'YouthOpps/ai-workspace' &&
+      github.ref == 'refs/heads/qa/cisco-native-236-dec05' &&
+      github.event.created == true &&
+      github.event.deleted == false &&
+      github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 65
     steps:
