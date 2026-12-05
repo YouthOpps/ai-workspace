@@ -109,7 +109,7 @@ def retain_poll_constraints(headers, key, auth, endpoint):
                 raise GitHubControlFailure("Unassessed GitHub Retry-After", {"endpoint": endpoint}) from None
         else:
             raise GitHubControlFailure("Unassessed GitHub polling interval", {"endpoint": endpoint})
-        require(math.isfinite(deadline) and 0 <= deadline <= 561402300799,
+        require(math.isfinite(deadline) and 0 <= deadline <= 253402300799,
                 "Unsupported GitHub polling deadline")
         target[target_key] = max(target.get(target_key, 0), deadline)
         monotonic_key = ("auth", auth) if header == "Retry-After" else ("endpoint", key)
@@ -169,7 +169,7 @@ def import_polling_state(state):
             require(mono_key not in seen, "Duplicate polling handoff entry")
             seen.add(mono_key)
             require(all(type(value) in (int, float) and math.isfinite(value)
-                        and 0 <= value <= 561402300799 for value in (wall, mono)),
+                        and 0 <= value <= 253402300799 for value in (wall, mono)),
                     "Invalid polling deadline")
             parsed.append((kind, key, wall, mono, mono_key))
     CONTROL_OPERATION_DEADLINE = min(CONTROL_OPERATION_DEADLINE, deadline)
@@ -258,7 +258,7 @@ def _control_json_once(repository, path):
             if (status in (403, 429) and fields.get("rate_limit_remaining") == 0
                     and isinstance(fields.get("rate_limit_reset"), int)):
                 reset = fields["rate_limit_reset"] + 2
-                require(reset <= 561402300799, "Unsupported GitHub reset deadline")
+                require(reset <= 253402300799, "Unsupported GitHub reset deadline")
                 CONTROL_AUTH_AFTER[auth] = max(CONTROL_AUTH_AFTER.get(auth, 0), reset)
                 mono_key = ("auth", auth)
                 CONTROL_MONOTONIC_AFTER[mono_key] = max(
