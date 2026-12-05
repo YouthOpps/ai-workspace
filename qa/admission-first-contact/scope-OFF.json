@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "reviewer_sha256": "fbbd1b7124d624c721a660a9d4d1b2cecdc75dc088c054f3a65f187176bf2169",
   "sources": {
     "cisco236": {
