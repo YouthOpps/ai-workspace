@@ -1,0 +1,20 @@
+{
+  "id": 15958549558,
+  "node_id": "MDg6QXJ0aWZhY3QxNTk1ODU0OTU1OA==",
+  "name": "first-contact-cloudflare566-47582156962-1",
+  "size_in_bytes": 466464,
+  "url": "https://api.github.com/repos/YouthOpps/ai-workspace/actions/artifacts/15958549558",
+  "archive_download_url": "https://api.github.com/repos/YouthOpps/ai-workspace/actions/artifacts/15958549558/zip",
+  "expired": false,
+  "digest": "sha256:37e71920d08ae6b2a88e4dd2a904023d27d5e23b5d5ea39fc4c2e136d1bcf96a",
+  "created_at": "2026-12-05T23:24:45Z",
+  "updated_at": "2026-12-05T23:24:45Z",
+  "expires_at": "2026-12-19T23:24:44Z",
+  "workflow_run": {
+    "id": 47582156962,
+    "repository_id": 1410255493,
+    "head_repository_id": 1410255493,
+    "head_branch": "qa/cloudflare-first-contact-566-dec05",
+    "head_sha": "b872027a599cffe4ee5ba21181186bb83b417202"
+  }
+}

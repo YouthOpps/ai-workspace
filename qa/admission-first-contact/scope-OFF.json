@@ -1,0 +1,18 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "0115984c319cb205cadefe45a500448e5e0460c0c845b49c0977a7c9e779dffd",
+  "sources": {
+    "cloudflare566": {
+      "env_prefix": "CLOUDFLARE566",
+      "issue": 566,
+      "foundation_sha256": "a9cf6d897bcd69fbc8116d88edfc7888e50f7b4739b1ff53557b639b0062c469",
+      "history_sha256": "ae62e9bc4aa331e1c8436792d44cd1081dc0052fb460f003b47b606c002f94b8",
+      "urls": [
+        "https://www.cloudflare.com/robots.txt",
+        "https://www.cloudflare.com/policies/terms/",
+        "https://www.cloudflare.com/careers/jobs/"
+      ]
+    }
+  }
+}
