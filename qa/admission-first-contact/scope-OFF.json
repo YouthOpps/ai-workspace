@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "d99fb273d2c2bd355bffb8686266afabdf2d6e396566ddd9ed44b6ba04d6260a",
+  "sources": {
+    "pg565": {
+      "env_prefix": "PG565",
+      "foundation_sha256": "22ba39e2f8c0ea537444a40f4bf93af772050acf92709b4edd33223b5be86ab4",
+      "history_sha256": "ae630afae94f66b7122db872b6ba61eb362ffa9079594d96091801819f429868",
+      "issue": 565,
+      "urls": [
+        "https://www.pgcareers.com/robots.txt",
+        "https://www.pgcareers.com/us/en/sitemap.xml"
+      ]
+    }
+  }
+}
