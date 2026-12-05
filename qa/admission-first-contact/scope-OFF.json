@@ -1,0 +1,17 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "273736852e04e01d948a251f2855b918dec3d0638443c03f2e61f2c0cf048be6",
+  "sources": {
+    "ford253": {
+      "env_prefix": "FORD253",
+      "foundation_sha256": "93800bdbcda06e5357c2aab69efcbf67b78fa4a9aa89a5606796524666fed37e",
+      "history_sha256": "435fb9d3e239b404cd5658bd4fa959a0c9a4716c12756ff554285e46f953ee04",
+      "issue": 253,
+      "urls": [
+        "https://www.careers.ford.com/robots.txt",
+        "https://www.careers.ford.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=2&RecordsPerPage=15&Distance=50&RadiusUnitType=0&Keywords=intern&Location=&Latitude=&Longitude=&ShowRadius=false&IsPagination=True&CustomFacetName=&FacetTerm=&FacetType=0&SearchResultsModuleName=Section+6+-+Search+Results+List&SearchFiltersModuleName=Section+6+-+Search+Filters&SortCriteria=0&SortDirection=0&SearchType=1&CategoryFacetTerm=&CategoryFacetType=&LocationFacetTerm=&LocationFacetType=&KeywordType=&LocationType=&LocationPath=&OrganizationIds=&PostalCode=&ResultsType=0&fc=&fl=&fcf=&afc=&afl=&afcf=",
+        "https://www.careers.ford.com/en/job/long-beach/cae-engineer-early-career-program-advanced-ev/48560/102781971680"
+      ]
+    }
+  }
+}
