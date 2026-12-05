@@ -1,0 +1,104 @@
+{
+  "absence_checks": [
+    "Complete canonical workflow inventories:205 workspace and203 pipeline; no Databricks owner",
+    "All-state issue and PR searches in both repositories: only assigned issue567",
+    "Canonical source/workflow Git content and all-ref commit-subject search: no Databricks integration",
+    "Retained research-global-access, research-global-companies and company-intake records: no Databricks match",
+    "Retained workspace filename inventory: only current candidate and audit files"
+  ],
+  "candidate_urls": [
+    "https://www.databricks.com/robots.txt",
+    "https://www.databricks.com/company/careers/open-positions"
+  ],
+  "checked_at": "2026-12-05T23:19:54.371471+00:00",
+  "current_producer_inventory_revision": "4fb9c13870ab4b64322a7dc414a424749845cf1f",
+  "detail_frontier": [
+    "https://www.databricks.com/legal/terms-of-use",
+    "https://www.databricks.com/company/careers/university-recruiting---engineering/data-science-intern-2027-start-6866538002"
+  ],
+  "issue": 567,
+  "known_producer_absence_reviewed_at": "e6e2599f9dabc8eb1ed0ba4f3110e39f8d7f590c",
+  "known_wire_observations": [
+    1796513278.5591395,
+    1796513290.8654044
+  ],
+  "latest_archive_sha256": "32bd76bf6f8e909a5a998bd5a95395d8275bfa33627b39979db45ed1034e880c",
+  "latest_scope": {
+    "created_at": "2026-12-05T23:26:46Z",
+    "head_sha": "c9536ed905895e3799a5126b8f8ae3c6ee69aabf",
+    "job_id": 145869841653,
+    "ref": "refs/heads/qa/databricks-us-discovery-567-dec05",
+    "repository": "YouthOpps/ai-workspace",
+    "run_attempt": 1,
+    "run_id": 47582462747,
+    "scope_sha256": "62b6aba141c3dd5c9cc20d4e1e44efcf745c115f209a7dfcc076d3e1e74a37ee",
+    "source": "databricks567",
+    "workflow": ".github/workflows/qa-databricks-us-discovery-567-dec05.yml",
+    "workflow_id": 442479157
+  },
+  "latest_state": {
+    "blocked": false,
+    "completed": 1796513291.0996413,
+    "completed_logical_id": "74dd837619e14d56bef6ea0154339da0",
+    "completed_physical_id": "12de03732f0e4116be1648fba135c44c",
+    "family": "youthopps-databricks-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1796513291.0996413,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "74dd837619e14d56bef6ea0154339da0",
+    "not_before": 1796513303.2996414,
+    "observed_at": 1796513291.0996413,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "12de03732f0e4116be1648fba135c44c",
+    "physical_pending": false,
+    "physical_started": 1796513290.863985,
+    "policy": {
+      "body_sha256": "3ba1d70735cb99a341a98d70613dcebfa8284b48f6e0c061960bbe310149248f",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://www.databricks.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1796513278.5576022,
+      1796513290.863985
+    ],
+    "target": "https://www.databricks.com/company/careers/open-positions"
+  },
+  "limitation": "Known evidence search only, not universal zero historical access. Any discovered prior owner or restrictive state must be preserved; another owner rejects admission.",
+  "publisher": "Databricks",
+  "publisher_host": "www.databricks.com",
+  "publisher_requests": 0,
+  "unknown_history_preserved": true,
+  "workflow_absence_audit": {
+    "YouthOpps/ai-workspace": {
+      "issue_matches": [],
+      "matches": [],
+      "pull-request_matches": [],
+      "total_workflows": 205
+    },
+    "YouthOpps/data-pipeline": {
+      "issue_matches": [
+        {
+          "number": 567,
+          "title": "[Integration] Databricks \u2014 US internships and new-graduate opportunities",
+          "url": "https://github.com/YouthOpps/data-pipeline/issues/567"
+        }
+      ],
+      "matches": [],
+      "pull-request_matches": [],
+      "total_workflows": 203
+    },
+    "pipeline_main": "e6e2599f9dabc8eb1ed0ba4f3110e39f8d7f590c",
+    "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+  },
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}

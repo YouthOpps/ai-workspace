@@ -1,0 +1,18 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "ebcb7625d3a0c7d0fef439f863709e485d253896895ae546b8a0334fd4df4146",
+  "sources": {
+    "databricks567": {
+      "env_prefix": "DATABRICKS567",
+      "foundation_sha256": "c56a838712ca0d9745e60da3f40027a8d779f53056345662e2034b6a24775014",
+      "history_sha256": "80e9ea9ad6e34661655a206407b0f1a52219b645731815fc2c9b53741411db41",
+      "issue": 567,
+      "urls": [
+        "https://www.databricks.com/robots.txt",
+        "https://www.databricks.com/legal/terms-of-use",
+        "https://www.databricks.com/company/careers/university-recruiting---engineering/data-science-intern-2027-start-6866538002"
+      ]
+    }
+  }
+}
