@@ -468,7 +468,7 @@ def verify_family_inventory_once(current_workflow):
             if len(rows) < 100:
                 break
         else:
-            raise RuntimeError("Incomplete family workflow pagination")
+            raise IdentityFailure("Incomplete family workflow pagination", {})
         require(len(identifiers) == total, "Incomplete workflow inventory")
     require(observed == expected, "Unreviewed source-family workflow owner")
 
