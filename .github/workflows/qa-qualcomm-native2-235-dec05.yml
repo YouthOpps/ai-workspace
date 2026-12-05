@@ -1,0 +1,64 @@
+name: QA Qualcomm complete native2 235 Dec05
+on:
+  push:
+    branches: [qa/qualcomm-native2-235-dec05]
+permissions:
+  contents: read
+  actions: read
+  issues: read
+concurrency:
+  group: youthopps-qualcomm-careers-publisher-v1
+  cancel-in-progress: false
+  queue: max
+jobs:
+  collect:
+    if: >-
+      github.repository == 'YouthOpps/ai-workspace' &&
+      github.ref == 'refs/heads/qa/qualcomm-native2-235-dec05' &&
+      github.event.created == true &&
+      github.event.deleted == false &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/data-pipeline
+          ref: 58130da425fe34fd6d23e85cc4034352e3678316
+          path: data-pipeline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YouthOpps/youthopps.github.io
+          ref: b1dce1c2af7b808e129b4605739aaade6fe4ffc4
+          path: website
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Observe original complete nonpublishing native test
+        id: native
+        run: python -B qa/qualcomm235-native/observer.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          QUALCOMM_PACING_ARTIFACT_PATH: ${{ runner.temp }}/pacing-state.json
+      - name: Preserve exact native owned pacing state
+        if: always() && steps.native.outputs.pacing_ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualcomm-pacing-state-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pacing-state.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Preserve encrypted complete native evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualcomm-native-evidence-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/qualcomm-native-evidence/
+          if-no-files-found: error
+          retention-days: 14

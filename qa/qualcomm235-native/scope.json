@@ -1,0 +1,13 @@
+{
+  "pipeline_sha": "58130da425fe34fd6d23e85cc4034352e3678316",
+  "website_sha": "b1dce1c2af7b808e129b4605739aaade6fe4ffc4",
+  "source_files": {
+    "adapter.py": "c1c8eb34895ec8f58dd37cd41438331c0385e2541f1d1cfc2a8e4c4ac5d91e8b",
+    "test_adapter.py": "37431010a626cec56fb88abe9b64ced7e87c72482de68b4ca39f7220c1ca6e90",
+    "README.md": "25d5f8c18b410ae7ab8f036cd49aea9f33e1195731ad67d31916dfa1e0401735"
+  },
+  "publication": false,
+  "original_test": "adapters/qualcomm/test_adapter.py",
+  "complete_scope": "Every explicit youth-labelled candidate in the full published job sitemap; current detail-level location and programme/individual versus evergreen classification.",
+  "predecessor_state_sha256": "775bac745f66d0b9367fb8d629de585376dca3436deba60316427d6291f4b2ce"
+}
