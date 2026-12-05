@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from hosted_identity import IdentityFailure, ROOT, SOURCES, display, require, verify_authority
+from hosted_identity import IdentityFailure, ROOT, SOURCES, display, require, verify_authority, control_metrics
 
 LIMIT = 16_384
 
@@ -227,6 +227,7 @@ def run():
             and result["state_sha256"] == summary["state_sha256"] \
             and not summary["blocked"] and not summary["pending"]
         snapshot = {
+            "control_plane": control_metrics(),
             "scope": scope, "decision": row["decision"], "original_foundation_sha256": row["foundation_sha256"],
             "active_foundation_sha256": active_sha, "result": result, "audit": module.AUDIT,
             "error": error, "initialization": original_init,
