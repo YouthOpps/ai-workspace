@@ -500,38 +500,57 @@ def verify_run(source):
     }
 
 
+class InventoryChanged(IdentityFailure):
+    """Only cumulative workflow count drift permits a fresh bounded scan."""
+
+
+def verify_workflow_inventory(repository, known_ids):
+    found, identifiers, total = set(), set(), None
+    for page in range(1, 21):
+        reader = github_json if repository == REPOSITORY else public_pipeline_json
+        listing = reader(f"/actions/workflows?per_page=100&page={page}")
+        rows = listing.get("workflows")
+        require(type(rows) is list and len(rows) <= 100 and type(listing.get("total_count")) is int,
+                "Unknown workflow inventory")
+        if total is None:
+            total = listing["total_count"]
+        for workflow in rows:
+            identifier = workflow.get("id")
+            require(type(identifier) is int and identifier not in identifiers,
+                    "Duplicate or malformed workflow identifier")
+            identifiers.add(identifier)
+            if "amd" not in (str(workflow.get("name", "")) + str(workflow.get("path", ""))).lower():
+                continue
+            require(repository == REPOSITORY and identifier in known_ids,
+                    "Unreviewed AMD publisher owner exists")
+            found.add(identifier)
+        if total != listing["total_count"]:
+            raise InventoryChanged("Workflow inventory changed during scan", {
+                "repository": repository, "page": page, "expected_total": total,
+                "observed_total": listing["total_count"],
+            })
+        if len(rows) < 100:
+            break
+    else:
+        raise IdentityFailure("Incomplete AMD owner inventory", {})
+    require(len(identifiers) == total, "Incomplete workflow inventory")
+    require(found == (known_ids if repository == REPOSITORY else set()),
+            "Prior AMD owner inventory changed")
+
+
 def verify_predecessor(current_workflow, immutable_verified=False):
     """Reject new attempts on all owners; require the latest authentic state artifact."""
     predecessors = ((426077440, 44919779094, 136893073360, '469b58d11ec18a18c3a12184c1e46081f722552f', 'qa/amd-inventory-discovery-233', '.github/workflows/qa-amd-inventory-discovery-233.yml', 'success', 'First contact amd233', 14713023434, 'first-contact-amd233-44919779094-1', 642033, 'a607a4eb050d2a0f3fb3f64895e8c0c8671653e7772461bdaf455645851472f2'), (431481439, 45803623927, 139852980183, 'b114cd0a96c190e2f93dcc2995075424535058eb', 'qa/amd-student-inventory-233', '.github/workflows/qa-amd-student-inventory-233.yml', 'failure', 'First contact amd233', 15109000816, 'first-contact-amd233-45803623927-1', 51875, 'add11f474ee4c4deb00b55e6bfb515387b9514186738de28405638ae67c0fc98'), (431486019, 45804418485, 139855758115, '5d9b8d179dcf59cb649fa783b8a0e39182f02cfe', 'qa/233-amd-student-redirect-settlement', '.github/workflows/qa-amd-student-redirect-settlement.yml', 'success', 'settle', 15107579523, 'amd233-redirect-settlement', 1453, '5c1f0fef57e94d941fdf10ef535d5204977d269fcf8401a72132f258a2cba266'), (431488037, 45804743890, 139856888944, 'db9eb05eac4b1610caf76c07f6bbdb5edbec6277', 'qa/amd-canonical-student-233', '.github/workflows/qa-amd-canonical-student-233.yml', 'failure', 'First contact amd233', 15109280236, 'first-contact-amd233-45804743890-1', 548, '6f87f276f71dc1168f19b026502917d66b817d1221a93d30d4f6a8b3d9ea69e3'), (431492450, 45805407788, 139859215743, 'f69fdfdb4259d57dbe940a545a255d98be4549da', 'qa/amd-reviewed-category-233', '.github/workflows/qa-amd-reviewed-category-233.yml', 'success', 'First contact amd233', 15109117249, 'first-contact-amd233-45805407788-1', 620199, '20c796ac399ff8fe8fc0db6e7cb8f2a0f03f10d7de728347327a7716ca8c013e'), (442362730, 47565606392, 145816552529, 'e8a1aa112b58266a5dbb4843c70970e0e0387394', 'qa/amd-search-script-233-dec05', '.github/workflows/qa-amd-search-script-233-dec05.yml', 'success', 'First contact amd233', 15951872182, 'first-contact-amd233-47565606392-1', 65841, '60fc00f64636ba0944ae87cc23697b6073936d823bccaefff04086d445ebbeb0'), (442372124, 47566866741, 145820487308, '15fbf33dff64c1b53f00e21637251f1eb863a3bd', 'qa/amd-search-bundle-233-dec05', '.github/workflows/qa-amd-search-bundle-233-dec05.yml', 'failure', 'First contact amd233', 15952292484, 'first-contact-amd233-47566866741-1', 39532, 'a9abc3d0b7734a2f90f0467ee73aa3a38354b5be3f9d309ef2647e2c5eaa0925'), (442378023, 47567710168, 145823152729, '51f27d0ff964bafc0d70570139ec3c63c50cd87d', 'qa/amd-search-bundle-resume-233-dec05', '.github/workflows/qa-amd-search-bundle-resume-233-dec05.yml', 'success', 'First contact amd233', 15952946923, 'first-contact-amd233-47567710168-1', 852806, '54cd7d9068960fd2c3d160693e2959146a1739ad11de5bd099c85a68e71512d7'), (442384824, 47568611648, 145826041271, '39abdb7940c1438aa6f6dcee8b46ea2f6986d3bc', 'qa/amd-us-listing-233-dec05', '.github/workflows/qa-amd-us-listing-233-dec05.yml', 'failure', 'First contact amd233', 15952679513, 'first-contact-amd233-47568611648-1', 13885, 'f295b1b2e4ffd2b2e8dd879f174955e146cb4be6283418c8b9e1300b94ccee80'), (442410897, 47572386500, 145837941032, '9125ee61d75775c9f267d91a99d7112ac9c54f55', 'qa/amd-listing-recovery-233-dec05', '.github/workflows/qa-amd-listing-recovery-233-dec05.yml', 'failure', 'First contact amd233', 15953998954, 'first-contact-amd233-47572386500-1', 13895, '6f655536a01370fd06f449bc61a4dba8156ce73e985f986bc753224b4c40c33a'))
     known_ids = {row[0] for row in predecessors} | {current_workflow}
-    for repository in (REPOSITORY, PIPELINE):
-        found, identifiers, total = set(), set(), None
-        for page in range(1, 21):
-            reader = github_json if repository == REPOSITORY else public_pipeline_json
-            listing = reader(f"/actions/workflows?per_page=100&page={page}")
-            rows = listing.get("workflows")
-            require(type(rows) is list and type(listing.get("total_count")) is int,
-                    "Unknown workflow inventory")
-            if total is None:
-                total = listing["total_count"]
-            require(total == listing["total_count"], "Workflow inventory changed during scan")
-            for workflow in rows:
-                identifier = workflow.get("id")
-                require(type(identifier) is int and identifier not in identifiers,
-                        "Duplicate or malformed workflow identifier")
-                identifiers.add(identifier)
-                if "amd" not in (str(workflow.get("name", "")) + str(workflow.get("path", ""))).lower():
-                    continue
-                require(repository == REPOSITORY and identifier in known_ids,
-                        "Unreviewed AMD publisher owner exists")
-                found.add(identifier)
-            if len(rows) < 100:
-                break
-        else:
-            raise IdentityFailure("Incomplete AMD owner inventory", {})
-        require(len(identifiers) == total, "Incomplete workflow inventory")
-        require(found == (known_ids if repository == REPOSITORY else set()),
-                "Prior AMD owner inventory changed")
+    for attempt in range(3):
+        try:
+            for repository in (REPOSITORY, PIPELINE):
+                verify_workflow_inventory(repository, known_ids)
+            break
+        except InventoryChanged:
+            if attempt == 2:
+                raise
+            time.sleep(2)
 
     for (workflow, run_id, job_id, head, branch, path, conclusion, job_name,
          artifact_id, artifact_name, size, archive_digest) in predecessors:
