@@ -1,0 +1,13 @@
+{
+  "pipeline_sha": "6d0e0311c10aea4fc6e1e4e49c3dbfc20e3c771c",
+  "website_sha": "b1dce1c2af7b808e129b4605739aaade6fe4ffc4",
+  "source_files": {
+    "adapter.py": "96db2221a9c318dac67d454591b1c2cde2fafc09d07472a3c51d77642ce40a7c",
+    "README.md": "bdb7862d362890643d76a8f20b36659db89104f3f036a47af37241686e6401c8",
+    "test_adapter.py": "06563103d525593595ed4ebda8021b1cf03749b33aa578f8a02607eb66fe7210"
+  },
+  "publication": false,
+  "original_test": "adapters/general-motors/test_adapter.py",
+  "complete_scope": "Every current featured Early Careers vacancy detail, exact publisher youth team and explicit US postal facts, complete closing hub reconciliation; not all GM vacancies.",
+  "status": "Complete native readiness candidate; production remains closed"
+}
