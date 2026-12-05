@@ -442,7 +442,7 @@ def verify_predecessor(current_workflow, immutable_verified=False):
             if len(rows) < 100:
                 break
         else:
-            raise RuntimeError("Incomplete AMD owner inventory")
+            raise IdentityFailure("Incomplete AMD owner inventory", {})
         require(len(identifiers) == total, "Incomplete workflow inventory")
         require(found == (known_ids if repository == REPOSITORY else set()),
                 "Prior AMD owner inventory changed")
