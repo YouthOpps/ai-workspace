@@ -127,6 +127,7 @@ def _control_json_once(repository, path):
         repository == REPOSITORY and re.fullmatch(r"/actions/[a-zA-Z0-9/?=_&%-]+", path)
         or repository == PIPELINE and (
             path == "/git/ref/heads/main"
+            or re.fullmatch(r"/actions/workflows\?per_page=100&page=[0-9]+", path)
             or re.fullmatch(rf"/issues/{ISSUE}/comments\?per_page=100&page=[1-5]", path)))
     require(allowed, "Unreviewed GitHub control endpoint")
     token = os.environ["GITHUB_TOKEN"]
@@ -450,24 +451,36 @@ def verify_predecessor(immutable_verified=False):
                     "workflow_run.head_branch": branch,
                 }, "Retained predecessor artifact metadata differs")
     expected_workflows = {426088796, 426098756, 426100601, 442361945, 442368547, 442376211, 442385515}
-    found = set()
-    for page in range(1, 21):
-        listing = github_json(f"/actions/workflows?per_page=100&page={page}")
-        rows = listing.get("workflows")
-        require(type(rows) is list, "Unknown workflow inventory")
-        for workflow in rows:
-            if "ford" not in (str(workflow.get("name", "")) + str(workflow.get("path", ""))).lower():
-                continue
-            if workflow.get("path") == WORKFLOW:
-                continue
-            require(workflow.get("id") in expected_workflows,
-                    "Unreviewed Ford publisher owner exists")
-            found.add(workflow["id"])
-        if len(rows) < 100:
-            break
-    else:
-        raise RuntimeError("Incomplete Ford owner inventory")
-    require(found == expected_workflows, "Prior Ford owner inventory changed")
+    for repository in (REPOSITORY, PIPELINE):
+        found, identifiers, total = set(), set(), None
+        for page in range(1, 21):
+            reader = github_json if repository == REPOSITORY else public_pipeline_json
+            listing = reader(f"/actions/workflows?per_page=100&page={page}")
+            rows = listing.get("workflows")
+            require(type(rows) is list and type(listing.get("total_count")) is int,
+                    "Unknown workflow inventory")
+            if total is None:
+                total = listing["total_count"]
+            require(total == listing["total_count"], "Workflow inventory changed during scan")
+            for workflow in rows:
+                identifier = workflow.get("id")
+                require(type(identifier) is int and identifier not in identifiers,
+                        "Duplicate or malformed workflow identifier")
+                identifiers.add(identifier)
+                if "ford" not in (str(workflow.get("name", "")) + str(workflow.get("path", ""))).lower():
+                    continue
+                if repository == REPOSITORY and workflow.get("path") == WORKFLOW:
+                    continue
+                require(repository == REPOSITORY and identifier in expected_workflows,
+                        "Unreviewed Ford publisher owner exists")
+                found.add(identifier)
+            if len(rows) < 100:
+                break
+        else:
+            raise RuntimeError("Incomplete Ford owner inventory")
+        require(len(identifiers) == total, "Incomplete workflow inventory")
+        require(found == (expected_workflows if repository == REPOSITORY else set()),
+                "Prior Ford owner inventory changed")
     owner = ROOT / "ford253"
     archive = (owner / "predecessor.zip").read_bytes()
     require(hashlib.sha256(archive).hexdigest() ==
