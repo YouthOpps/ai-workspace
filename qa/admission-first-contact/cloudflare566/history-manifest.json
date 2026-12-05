@@ -1,0 +1,99 @@
+{
+  "issue": 566,
+  "publisher": "Cloudflare",
+  "publisher_host": "www.cloudflare.com",
+  "candidate_urls": [
+    "https://boards-api.greenhouse.io/robots.txt",
+    "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs"
+  ],
+  "known_owned_predecessors": [
+    47582156962,
+    47583028706,
+    47584290762
+  ],
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3",
+  "pipeline_main": "4fb9c13870ab4b64322a7dc414a424749845cf1f",
+  "audit": {
+    "ai-workspace-workflows": {
+      "sha256": "2e8428eed21f55fcc35782a782be913fbd08f7c131ce3d0cef54d413441eb0cb",
+      "rows": 202
+    },
+    "ai-workspace-branches": {
+      "sha256": "4cfd333c41282d03de6495fd8220f2bcbdd4426e650424d9f1853efe3703ccc3",
+      "rows": 233
+    },
+    "data-pipeline-workflows": {
+      "sha256": "761c33abc4e705f2339ad2dcd61f515c7f43e74f45540ab2427ad68989d83578",
+      "rows": 203
+    },
+    "data-pipeline-branches": {
+      "sha256": "b21f343e42172c5e7f9e8e53c6f765e2577d7c4683957fa0795b6ca00dc2a9d4",
+      "rows": 242
+    },
+    "local-origin-alias-scan": {
+      "sha256": "bafcfce80afcba25e309c2afc04d83c12ce890c64729d95a1b620a42d638b6f5",
+      "rows": 2
+    },
+    "legacy-site-workflows": {
+      "sha256": "7692eefc2f3adb8f7d13566c316502d742c980568721c164ae900b1d479795c2",
+      "rows": 4
+    }
+  },
+  "limits": "No retained www.cloudflare.com origin journal or publisher owner found, including research-global-access. Four retired name-matching workflows are YouthOpps live website verifiers, with their actual revision scripts and sole run identities reviewed. They are not Cloudflare employer-source predecessors. No inference of historical zero requests: both legacy unknown flags remain true, startup quiet60 seconds and all discovered stronger constraints retained. New owner or changed legacy verifier history stops access.",
+  "latest_acknowledged_state": {
+    "blocked": false,
+    "completed": 1796514533.4060156,
+    "completed_logical_id": "795abababc2a4b46b52f4fde4d823902",
+    "completed_physical_id": "5ef41bdb3a60420aa121195a2210b5f2",
+    "family": "youthopps-cloudflare-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1796514533.4060156,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "795abababc2a4b46b52f4fde4d823902",
+    "not_before": 1796514545.6060157,
+    "observed_at": 1796514533.4060156,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "5ef41bdb3a60420aa121195a2210b5f2",
+    "physical_pending": false,
+    "physical_started": 1796514533.3705657,
+    "policy": {
+      "body_sha256": "c6e360cc6e931ea35c33ae917ff9e2194eb55f79f68e949ec54bcd4533324d98",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://www.cloudflare.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1796513071.5900054,
+      1796513083.9034805,
+      1796513659.178409,
+      1796513671.449078,
+      1796513701.7146766,
+      1796514521.1035683,
+      1796514533.3705657
+    ],
+    "target": "https://www.cloudflare.com/_astro/index.ilH1BdZP.js"
+  },
+  "frontier": "Actual CareersJobsListing component defines exact public Nt URL and Dt default fetch GET with Accept application/json; entire jobs array is filtered/sorted client-side. No guessed query, private API or auth. New advertised API origin shares existing7-start Cloudflare family; prior WWW policy retained losslessly in original state/archive and immutable history manifest, stronger global MAX/unknown flags survive. Runtime policy cache switches only after assessed API REP, never borrows WWW permission.",
+  "terms_assessment": "Root independently assessed actual Website Terms sections6-8 against defined noncommercial factual search catalogue: delivered stdlib runtime does not train/use ML inference. AI-purpose restriction is not a blanket indexing ban or general AI permission; keep no bypass/overload/full-description republication/identity change, minimal facts and attribution. Robots Allow:/ and search=yes are corroborating, not an override of applicable terms.",
+  "advertised_api_origin_audit": {
+    "origin": "https://boards-api.greenhouse.io",
+    "prior_owner_found": false,
+    "unknown_history_preserved": true,
+    "scans": {
+      "api-origin-alias-scan.json": "16f3a537d033f1be7193d78d729e3821dd240018377fdb2f4c2ec1267734d1f0",
+      "ai-workspace-workflows.json": "4e7e543ed065f3a063ab80bafdbe85920a4c6893ea60e0215495d9923a50c7b2",
+      "data-pipeline-workflows.json": "b527c16746fb66f5f2f2fb12c1fef7cbd44e899a80ae3430bc0642623c3c4eec"
+    },
+    "limits": "No retained origin record in research-global-access or retained work JSON/history/Markdown; no origin reference in241 available pipeline originrefs plusworkspace main; complete218workspace/205pipeline workflows have noGreenhouse owner. This is not a claim of historicallyzero requests. SameCloudflare publisherfamily7observations/MAX/unknowns retained, no separate allowance."
+  }
+}
