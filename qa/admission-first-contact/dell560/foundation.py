@@ -226,6 +226,7 @@ def initial_state():
     if not state['observed_at'] <= proof['wall_start'] <= closed <= stamp:
         raise Stop('Received Dell response chronology differs')
     state.update(completed=closed, observed_at=stamp,
+                 inventory_completed=max(state['inventory_completed'], closed),
                  starts=sorted(set(state['starts'] + history['known_wire_observations'])),
                  not_before=max(state['not_before'], closed + state['interval'], stamp + 60),
                  completed_logical_id=state['logical_id'],

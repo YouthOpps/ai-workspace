@@ -5,7 +5,7 @@
   "sources": {
     "dell560": {
       "env_prefix": "DELL560",
-      "foundation_sha256": "4d59a1a87ccc43b3b044995782620b06cf3559fbd9e748dabfc53bd66484e726",
+      "foundation_sha256": "6ebd0e8aae707f98a5ad9771b292c28e2bc16eba74e677dffffbddc615cdfdfa",
       "history_sha256": "27ffd542b16d3c6893a536eb7ce4c9cebe692c04ff7fa5e1970cd134974e7ae8",
       "issue": 560,
       "urls": [
