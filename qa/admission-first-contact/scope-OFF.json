@@ -5,7 +5,7 @@
     "salesforce558": {
       "env_prefix": "SALESFORCE558",
       "foundation_sha256": "caf680ffbacf9149b2da62dea74413c4450b857321cfbc9eb6e5b4c52fc95e11",
-      "history_sha256": "2ccd9b95e1b876b234a9925189e992e1587f0301d2f24766fd252c765e00cc8e",
+      "history_sha256": "4cadecf74ee9de56ee109e2f9565e76d1359e60cb4373174d9853abb9d269a50",
       "issue": 558,
       "urls": [
         "https://careers.salesforce.com/robots.txt",
