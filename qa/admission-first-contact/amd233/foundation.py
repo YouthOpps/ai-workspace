@@ -26,8 +26,8 @@ USER_AGENT = 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)'
 ROBOTS = 'https://careers.amd.com/robots.txt'
 PREDECESSOR_ROBOTS = 'https://app.jibecdn.com/robots.txt'
 PREDECESSOR_TARGET = 'https://app.jibecdn.com/prod/search/4.11.228/main.js'
-ENTRY = 'https://careers.amd.com/api/jobs?page=1&categories=Student%20%2F%20Intern%20%2F%20Temp&country=United%20States&internal=false'
-GRADUATE = 'https://careers.amd.com/api/jobs?page=1&tags1=Yes&country=United%20States&internal=false'
+ENTRY = 'https://careers.amd.com/api/jobs?page=1&categories=Student%20%2F%20Intern%20%2F%20Temp&internal=false'
+GRADUATE = 'https://careers.amd.com/api/jobs?page=1&tags1=Yes&internal=false'
 URLS = (ROBOTS, ENTRY, GRADUATE)
 ROOT_INITIALIZATION_DECISION = None
 ROOT_CAPTURE_DECISION = None

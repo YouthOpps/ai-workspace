@@ -2,8 +2,8 @@
   "aggregate_data_reviewed_at": "15aba804b247e561db01d48007407c183722ae2b",
   "candidate_urls": [
     "https://careers.amd.com/robots.txt",
-    "https://careers.amd.com/api/jobs?page=1&categories=Student%20%2F%20Intern%20%2F%20Temp&country=United%20States&internal=false",
-    "https://careers.amd.com/api/jobs?page=1&tags1=Yes&country=United%20States&internal=false"
+    "https://careers.amd.com/api/jobs?page=1&categories=Student%20%2F%20Intern%20%2F%20Temp&internal=false",
+    "https://careers.amd.com/api/jobs?page=1&tags1=Yes&internal=false"
   ],
   "issue": 233,
   "known_producer_absence_reviewed_at": "ed142c4bd3095dafa8ec924d4a58b235d120f0ad",

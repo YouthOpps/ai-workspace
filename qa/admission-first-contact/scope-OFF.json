@@ -4,13 +4,13 @@
   "sources": {
     "amd233": {
       "env_prefix": "AMD233",
-      "foundation_sha256": "797ee42fb588a15b799be9d48d6c5662816a77d99cda4374272156203de02722",
-      "history_sha256": "0ae0524e32b23ebf467a4ca5ab6c23055a5f49674c691902fc8f890425e5acbe",
+      "foundation_sha256": "395e44769165ca3c54e5709343ff9df1d0e7fda2c04164889b5e6328e5f66028",
+      "history_sha256": "946035c1daa26fcacceeedcbab9686d2d7d3dd2e46297b72758ce1bc20e41a70",
       "issue": 233,
       "urls": [
         "https://careers.amd.com/robots.txt",
-        "https://careers.amd.com/api/jobs?page=1&categories=Student%20%2F%20Intern%20%2F%20Temp&country=United%20States&internal=false",
-        "https://careers.amd.com/api/jobs?page=1&tags1=Yes&country=United%20States&internal=false"
+        "https://careers.amd.com/api/jobs?page=1&categories=Student%20%2F%20Intern%20%2F%20Temp&internal=false",
+        "https://careers.amd.com/api/jobs?page=1&tags1=Yes&internal=false"
       ]
     }
   }
