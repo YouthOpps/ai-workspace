@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "reviewer_sha256": "3cc135d4cb29bee423fbe1f450ee217f95fd8fe54299221c2dca875768815f16",
+  "sources": {
+    "amd233": {
+      "env_prefix": "AMD233",
+      "foundation_sha256": "3ccbf3534efbefc888253a05ecebef6c2b5e485e1607909f8293fa53a92ff37e",
+      "history_sha256": "975663df2efa7c271e7d73d72352a2df79ac858147b1629956e3014e333c1a02",
+      "issue": 233,
+      "urls": [
+        "https://careers.amd.com/robots.txt",
+        "https://careers.amd.com/dist/js/search.common.js?v=5.11.16"
+      ]
+    }
+  }
+}
