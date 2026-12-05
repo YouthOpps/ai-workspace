@@ -1,0 +1,16 @@
+{
+  "enabled": false,
+  "reviewer_sha256": "c8bfa742ffcd2638a1926c8068b58c3f0cc9bcda7077b95ab3ac8a8ac5b01531",
+  "sources": {
+    "ford253": {
+      "env_prefix": "FORD253",
+      "foundation_sha256": "5f298253da56b4431c99b3397dde68045d2444c224f4f740b07ee22cf91c3219",
+      "history_sha256": "c067a15b760ebdbc885b8cc5ffcc5dae7da78c0ec610df860874f4062d9dbc86",
+      "issue": 253,
+      "urls": [
+        "https://www.careers.ford.com/robots.txt",
+        "https://www.careers.ford.com/en/search-jobs"
+      ]
+    }
+  }
+}
