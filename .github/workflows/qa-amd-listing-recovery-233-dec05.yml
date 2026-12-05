@@ -1,9 +1,9 @@
-name: AMD public US student and graduate listing research
+name: AMD student and graduate listing control-plane recovery
 
 on:
   push:
     branches:
-      - qa/amd-us-listing-233-dec05
+      - qa/amd-listing-recovery-233-dec05
 
 permissions:
   contents: read

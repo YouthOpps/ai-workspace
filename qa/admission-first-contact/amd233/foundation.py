@@ -172,7 +172,7 @@ def checked_close(handles, primary=None):
 def initial_state():
     history = json.loads((WORK / 'history-manifest.json').read_bytes())
     previous = validate(history['latest_acknowledged_state'])
-    if (digest(canonical(previous)) != 'c15138a6722c0e5875742e9491687cced6a7377e6fb5852be33db3ee97dbd42a'
+    if (digest(canonical(previous)) != '31268a3855e526ae83fe53182ee0a8fe58799212eb380e4b4ee61d08abe72719'
             or previous['target'] != PREDECESSOR_TARGET
             or previous['outcome'] != 'response_assessed'
             or previous['blocked'] or previous['physical_pending'] or previous['in_flight']):
@@ -1067,6 +1067,9 @@ def _request(journal, url):
                 or [r['url'] for r in AUDIT['requests']] != list(URLS[:URLS.index(url)])):
             raise Stop('Exact current policy is required for the entry')
     wait_for_request(journal, not robots)
+    # Refresh mutable hosted authority before reserving this publisher request.
+    from hosted_identity import verify_authority
+    verify_authority("amd233")
     gate('capture')
     journal.verify_capture()
     state = journal.read()

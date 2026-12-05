@@ -60,8 +60,8 @@ def prepare(source, row, directory):
         b"        raise Stop('Nonpublishing local research only')"
     )
     new_gate = (
-        b"    from hosted_identity import verify_authority\n"
-        + f"    _, _, authority = verify_authority({source!r})\n".encode("ascii")
+        b"    from hosted_identity import verify_local_authority\n"
+        + f"    _, _, authority = verify_local_authority({source!r})\n".encode("ascii")
         + b"    if authority['decision'] != selected:\n"
         + b"        raise Stop('Original maintainer decision differs')"
     )
@@ -93,6 +93,7 @@ def prepare(source, row, directory):
 
 
 def initialize(path):
+    verify_authority(os.environ["SOURCE"])
     module = load(path)
     result = module.initialize()
     sys.stdout.buffer.write(canonical(result) + b"\n")
@@ -238,8 +239,10 @@ def run():
         complete = encrypted.returncode == 0 and bool(encrypted.stdout)
         if complete:
             write_once(output / "capture.cms", encrypted.stdout)
+        from hosted_identity import control_metrics
         evidence = {
             **summary,
+            "parent_process_github_control_metrics": control_metrics(),
             "scope": scope,
             "decision": row["decision"],
             "original_foundation_sha256": row["foundation_sha256"],

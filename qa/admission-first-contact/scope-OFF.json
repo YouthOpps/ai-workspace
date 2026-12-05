@@ -4,8 +4,8 @@
   "sources": {
     "amd233": {
       "env_prefix": "AMD233",
-      "foundation_sha256": "395e44769165ca3c54e5709343ff9df1d0e7fda2c04164889b5e6328e5f66028",
-      "history_sha256": "946035c1daa26fcacceeedcbab9686d2d7d3dd2e46297b72758ce1bc20e41a70",
+      "foundation_sha256": "f25f3b7599e445a3b1279d2a6429704c9f6b49e7ba9810a2c42eacd3edea8aa2",
+      "history_sha256": "81fea4debbc1826ad309f6a93d414102d3d73f48f97883caf532c2b53e056715",
       "issue": 233,
       "urls": [
         "https://careers.amd.com/robots.txt",

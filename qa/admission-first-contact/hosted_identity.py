@@ -1,5 +1,6 @@
 """Identity checks for this temporary, nonpublishing GitHub Actions workflow."""
 
+import copy
 import hashlib
 import json
 import math
@@ -15,8 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPOSITORY = "YouthOpps/ai-workspace"
-WORKFLOW = ".github/workflows/qa-amd-us-listing-233-dec05.yml"
-BRANCH = "qa/amd-us-listing-233-dec05"
+WORKFLOW = ".github/workflows/qa-amd-listing-recovery-233-dec05.yml"
+BRANCH = "qa/amd-listing-recovery-233-dec05"
 REF = "refs/heads/" + BRANCH
 SOURCES = frozenset(("amd233",))
 PIPELINE = "YouthOpps/data-pipeline"
@@ -129,13 +130,15 @@ def _control_json_once(repository, path):
     require(allowed, "Unreviewed GitHub control endpoint")
     token = os.environ["GITHUB_TOKEN"]
     auth = hashlib.sha256(token.encode()).hexdigest()
-    key = (repository, path, auth)
+    accept = "application/vnd.github+json"
+    api_version = "2022-11-28"
+    key = (repository, path, auth, accept, api_version)
     endpoint = f"/repos/{repository}{path}"
     wait_for_control(key, auth, endpoint)
     cached = CONTROL_CACHE.get(key)
     headers = {
-        "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token,
-        "X-GitHub-Api-Version": "2022-11-28",
+        "Accept": accept, "Authorization": "Bearer " + token,
+        "X-GitHub-Api-Version": api_version,
     }
     if cached:
         require(hashlib.sha256(cached[1]).hexdigest() == cached[2], "Corrupt GitHub cached body")
@@ -179,7 +182,10 @@ def _control_json_once(repository, path):
         if etag is not None:
             CONTROL_METRICS["etag_present"] += 1
         if status == 304:
-            require(cached is not None and etag == cached[0], "Unmatched GitHub 304 validator")
+            require(cached is not None
+                    and request.get_header("If-none-match") == cached[0]
+                    and (etag is None or etag == cached[0]),
+                    "Unmatched GitHub 304 validator")
             require(response.read(1) == b"", "Unexpected GitHub 304 response body")
             payload = cached[1]
         else:
@@ -296,8 +302,8 @@ def exact_checkout(head, source, scope_bytes):
 
 
 def verify_approval(scope, scope_sha256):
-    head_line = f"Approved AMD US listing research head {scope['head_sha']}"
-    scope_line = f"AMD US listing research scope {scope_sha256}"
+    head_line = f"Approved AMD listing recovery research head {scope['head_sha']}"
+    scope_line = f"AMD listing recovery research scope {scope_sha256}"
     matches = []
     for page in range(1, 6):
         rows = public_pipeline_json(f"/issues/{ISSUE}/comments?per_page=100&page={page}")
@@ -409,7 +415,7 @@ def verify_run(source):
 
 def verify_predecessor(current_workflow):
     """Reject new attempts on all owners; require the latest authentic state artifact."""
-    predecessors = ((426077440, 44919779094, 136893073360, '469b58d11ec18a18c3a12184c1e46081f722552f', 'qa/amd-inventory-discovery-233', '.github/workflows/qa-amd-inventory-discovery-233.yml', 'success', 'First contact amd233', 14713023434, 'first-contact-amd233-44919779094-1', 642033, 'a607a4eb050d2a0f3fb3f64895e8c0c8671653e7772461bdaf455645851472f2'), (431481439, 45803623927, 139852980183, 'b114cd0a96c190e2f93dcc2995075424535058eb', 'qa/amd-student-inventory-233', '.github/workflows/qa-amd-student-inventory-233.yml', 'failure', 'First contact amd233', 15109000816, 'first-contact-amd233-45803623927-1', 51875, 'add11f474ee4c4deb00b55e6bfb515387b9514186738de28405638ae67c0fc98'), (431486019, 45804418485, 139855758115, '5d9b8d179dcf59cb649fa783b8a0e39182f02cfe', 'qa/233-amd-student-redirect-settlement', '.github/workflows/qa-amd-student-redirect-settlement.yml', 'success', 'settle', 15107579523, 'amd233-redirect-settlement', 1453, '5c1f0fef57e94d941fdf10ef535d5204977d269fcf8401a72132f258a2cba266'), (431488037, 45804743890, 139856888944, 'db9eb05eac4b1610caf76c07f6bbdb5edbec6277', 'qa/amd-canonical-student-233', '.github/workflows/qa-amd-canonical-student-233.yml', 'failure', 'First contact amd233', 15109280236, 'first-contact-amd233-45804743890-1', 548, '6f87f276f71dc1168f19b026502917d66b817d1221a93d30d4f6a8b3d9ea69e3'), (431492450, 45805407788, 139859215743, 'f69fdfdb4259d57dbe940a545a255d98be4549da', 'qa/amd-reviewed-category-233', '.github/workflows/qa-amd-reviewed-category-233.yml', 'success', 'First contact amd233', 15109117249, 'first-contact-amd233-45805407788-1', 620199, '20c796ac399ff8fe8fc0db6e7cb8f2a0f03f10d7de728347327a7716ca8c013e'), (442362730, 47565606392, 145816552529, 'e8a1aa112b58266a5dbb4843c70970e0e0387394', 'qa/amd-search-script-233-dec05', '.github/workflows/qa-amd-search-script-233-dec05.yml', 'success', 'First contact amd233', 15951872182, 'first-contact-amd233-47565606392-1', 65841, '60fc00f64636ba0944ae87cc23697b6073936d823bccaefff04086d445ebbeb0'), (442372124, 47566866741, 145820487308, '15fbf33dff64c1b53f00e21637251f1eb863a3bd', 'qa/amd-search-bundle-233-dec05', '.github/workflows/qa-amd-search-bundle-233-dec05.yml', 'failure', 'First contact amd233', 15952292484, 'first-contact-amd233-47566866741-1', 39532, 'a9abc3d0b7734a2f90f0467ee73aa3a38354b5be3f9d309ef2647e2c5eaa0925'), (442378023, 47567710168, 145823152729, '51f27d0ff964bafc0d70570139ec3c63c50cd87d', 'qa/amd-search-bundle-resume-233-dec05', '.github/workflows/qa-amd-search-bundle-resume-233-dec05.yml', 'success', 'First contact amd233', 15952946923, 'first-contact-amd233-47567710168-1', 852806, '54cd7d9068960fd2c3d160693e2959146a1739ad11de5bd099c85a68e71512d7'))
+    predecessors = ((426077440, 44919779094, 136893073360, '469b58d11ec18a18c3a12184c1e46081f722552f', 'qa/amd-inventory-discovery-233', '.github/workflows/qa-amd-inventory-discovery-233.yml', 'success', 'First contact amd233', 14713023434, 'first-contact-amd233-44919779094-1', 642033, 'a607a4eb050d2a0f3fb3f64895e8c0c8671653e7772461bdaf455645851472f2'), (431481439, 45803623927, 139852980183, 'b114cd0a96c190e2f93dcc2995075424535058eb', 'qa/amd-student-inventory-233', '.github/workflows/qa-amd-student-inventory-233.yml', 'failure', 'First contact amd233', 15109000816, 'first-contact-amd233-45803623927-1', 51875, 'add11f474ee4c4deb00b55e6bfb515387b9514186738de28405638ae67c0fc98'), (431486019, 45804418485, 139855758115, '5d9b8d179dcf59cb649fa783b8a0e39182f02cfe', 'qa/233-amd-student-redirect-settlement', '.github/workflows/qa-amd-student-redirect-settlement.yml', 'success', 'settle', 15107579523, 'amd233-redirect-settlement', 1453, '5c1f0fef57e94d941fdf10ef535d5204977d269fcf8401a72132f258a2cba266'), (431488037, 45804743890, 139856888944, 'db9eb05eac4b1610caf76c07f6bbdb5edbec6277', 'qa/amd-canonical-student-233', '.github/workflows/qa-amd-canonical-student-233.yml', 'failure', 'First contact amd233', 15109280236, 'first-contact-amd233-45804743890-1', 548, '6f87f276f71dc1168f19b026502917d66b817d1221a93d30d4f6a8b3d9ea69e3'), (431492450, 45805407788, 139859215743, 'f69fdfdb4259d57dbe940a545a255d98be4549da', 'qa/amd-reviewed-category-233', '.github/workflows/qa-amd-reviewed-category-233.yml', 'success', 'First contact amd233', 15109117249, 'first-contact-amd233-45805407788-1', 620199, '20c796ac399ff8fe8fc0db6e7cb8f2a0f03f10d7de728347327a7716ca8c013e'), (442362730, 47565606392, 145816552529, 'e8a1aa112b58266a5dbb4843c70970e0e0387394', 'qa/amd-search-script-233-dec05', '.github/workflows/qa-amd-search-script-233-dec05.yml', 'success', 'First contact amd233', 15951872182, 'first-contact-amd233-47565606392-1', 65841, '60fc00f64636ba0944ae87cc23697b6073936d823bccaefff04086d445ebbeb0'), (442372124, 47566866741, 145820487308, '15fbf33dff64c1b53f00e21637251f1eb863a3bd', 'qa/amd-search-bundle-233-dec05', '.github/workflows/qa-amd-search-bundle-233-dec05.yml', 'failure', 'First contact amd233', 15952292484, 'first-contact-amd233-47566866741-1', 39532, 'a9abc3d0b7734a2f90f0467ee73aa3a38354b5be3f9d309ef2647e2c5eaa0925'), (442378023, 47567710168, 145823152729, '51f27d0ff964bafc0d70570139ec3c63c50cd87d', 'qa/amd-search-bundle-resume-233-dec05', '.github/workflows/qa-amd-search-bundle-resume-233-dec05.yml', 'success', 'First contact amd233', 15952946923, 'first-contact-amd233-47567710168-1', 852806, '54cd7d9068960fd2c3d160693e2959146a1739ad11de5bd099c85a68e71512d7'), (442384824, 47568611648, 145826041271, '39abdb7940c1438aa6f6dcee8b46ea2f6986d3bc', 'qa/amd-us-listing-233-dec05', '.github/workflows/qa-amd-us-listing-233-dec05.yml', 'failure', 'First contact amd233', 15952679513, 'first-contact-amd233-47568611648-1', 13885, 'f295b1b2e4ffd2b2e8dd879f174955e146cb4be6283418c8b9e1300b94ccee80'))
     known_ids = {row[0] for row in predecessors} | {current_workflow}
     observed_ids = set()
     for page in range(1, 11):
@@ -455,7 +461,7 @@ def verify_predecessor(current_workflow):
         # Older archives can expire without superseding this exact latest
         # completed owner. Their full run/attempt/job/retirement checks above
         # remain mandatory; only the latest archive can restore access state.
-        if run_id != 47567710168:
+        if run_id != 47568611648:
             continue
         artifacts = github_json(f"/actions/runs/{run_id}/artifacts?per_page=2")
         require(artifacts["total_count"] == 1 and len(artifacts["artifacts"]) == 1,
@@ -467,11 +473,54 @@ def verify_predecessor(current_workflow):
         }, "Predecessor artifact differs")
 
 
+_LOCAL_AUTHORITY = None
+_LOCAL_BINDING = None
+_AUTHORITY_CHECKS = {"remote": 0, "local": 0}
+
+
+def local_binding(source, raw):
+    """Bind an accepted remote decision to the exact local execution inputs."""
+    names = (
+        "SOURCE", "GITHUB_ACTIONS", "GITHUB_REPOSITORY", "GITHUB_REF",
+        "GITHUB_EVENT_NAME", "GITHUB_RUN_ATTEMPT", "GITHUB_RUN_ID",
+        "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_WORKFLOW_REF",
+        "GITHUB_JOB", "GITHUB_ACTOR_ID", "GITHUB_EVENT_PATH",
+    )
+    environment = tuple((name, os.environ.get(name)) for name in names)
+    token = hashlib.sha256(os.environ.get("GITHUB_TOKEN", "").encode()).hexdigest()
+    event = Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes()
+    files = (
+        ROOT / "hosted_identity.py", ROOT / "run.py", ROOT / "reviewer.pem",
+        ROOT / source / "foundation.py", ROOT / source / "history-manifest.json",
+        ROOT.parent.parent / WORKFLOW,
+    )
+    digests = []
+    for path in files:
+        require(path.resolve() == path, "Accepted local path became indirect")
+        digests.append((str(path), hashlib.sha256(path.read_bytes()).hexdigest()))
+    return (source, hashlib.sha256(raw).hexdigest(), environment, token,
+            hashlib.sha256(event).hexdigest(), tuple(digests))
+
+
+def verify_local_authority(source):
+    """Check only immutable local custody; this never admits a new request."""
+    require(_LOCAL_AUTHORITY is not None, "No accepted remote authority")
+    raw = (ROOT / "scope-OFF.json").read_bytes()
+    require(local_binding(source, raw) == _LOCAL_BINDING,
+            "Accepted local execution binding changed")
+    require("DATA_SOURCE_TOKEN" not in os.environ,
+            "Publication credential appeared during research")
+    _AUTHORITY_CHECKS["local"] += 1
+    return copy.deepcopy(_LOCAL_AUTHORITY)
+
+
 def verify_authority(source):
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING
+    _AUTHORITY_CHECKS["remote"] += 1
     raw = (ROOT / "scope-OFF.json").read_bytes()
     manifest = json.loads(raw)
     require(__debug__ and manifest.get("enabled") is True and set(manifest["sources"]) == SOURCES,
-            "AMD careers inventory contact is OFF")
+            "Qualcomm careers inventory contact is OFF")
     row = dict(manifest["sources"][source])
     require(row.get("issue") == ISSUE and "decision" not in row, "Invalid committed maintainer gate")
     scope = verify_run(source)
@@ -479,4 +528,8 @@ def verify_authority(source):
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
     row["decision"] = verify_approval(scope, scope["scope_sha256"])
-    return scope, manifest, row
+    accepted = (scope, manifest, row)
+    binding = local_binding(source, raw)
+    _LOCAL_AUTHORITY = copy.deepcopy(accepted)
+    _LOCAL_BINDING = binding
+    return copy.deepcopy(accepted)
