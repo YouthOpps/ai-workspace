@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 
-from hosted_identity import IdentityFailure, ROOT, SOURCES, display, require, verify_authority
+from hosted_identity import IdentityFailure, ROOT, SOURCES, display, require, verify_authority, control_metrics
 
 LIMIT = 16_384
 
@@ -60,8 +60,8 @@ def prepare(source, row, directory):
         b"        raise Stop('Nonpublishing local research only')"
     )
     new_gate = (
-        b"    from hosted_identity import verify_authority\n"
-        + f"    _, _, authority = verify_authority({source!r})\n".encode("ascii")
+        b"    from hosted_identity import verify_local_authority\n"
+        + f"    _, _, authority = verify_local_authority({source!r})\n".encode("ascii")
         + b"    if authority['decision'] != selected:\n"
         + b"        raise Stop('Original maintainer decision differs')"
     )
@@ -93,6 +93,7 @@ def prepare(source, row, directory):
 
 
 def initialize(path):
+    verify_authority(os.environ["SOURCE"])
     module = load(path)
     result = module.initialize()
     sys.stdout.buffer.write(canonical(result) + b"\n")
@@ -227,7 +228,8 @@ def run():
             and not summary["blocked"] and not summary["pending"]
         snapshot = {
             "scope": scope, "decision": row["decision"], "original_foundation_sha256": row["foundation_sha256"],
-            "active_foundation_sha256": active_sha, "result": result, "audit": module.AUDIT,
+            "active_foundation_sha256": active_sha,
+            "control_plane": control_metrics(), "result": result, "audit": module.AUDIT,
             "error": error, "initialization": original_init,
         }
         raw = json.dumps(snapshot, default=encode_bytes, sort_keys=True, allow_nan=False).encode()
@@ -244,6 +246,7 @@ def run():
             "decision": row["decision"],
             "original_foundation_sha256": row["foundation_sha256"],
             "active_foundation_sha256": active_sha,
+            "control_plane": control_metrics(),
             "initialization_success": preceding is not None,
             "capture_outcome": "settled" if settled else "stopped",
             "requests": [

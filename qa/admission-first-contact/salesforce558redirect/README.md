@@ -42,3 +42,11 @@ pipeline revision and absence of additional known Salesforce/Futureforce
 workflow owners in both canonical repositories. Complete current responses and
 journal observations remain encrypted to the established reviewer certificate;
 its private key stays outside GitHub. All publication credentials are absent.
+
+GitHub control requests use the independently reviewed Ford protocol: exact
+authenticated conditional GETs, accepted only after a fresh 304 or complete
+200, with no stale-on-error fallback. Local journal gates bind immutable
+execution inputs. Full remote authority is refreshed after publisher pacing
+and before each new reservation; the initializer establishes its own binding.
+Both canonical workflow inventories are complete and duplicate-free. Original
+owner, retirement, latest attempt and archive guards remain source-specific.

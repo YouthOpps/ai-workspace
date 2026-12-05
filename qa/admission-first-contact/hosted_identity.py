@@ -1,6 +1,9 @@
 """Identity checks for this temporary, nonpublishing GitHub Actions workflow."""
 
+import copy
 import hashlib
+import math
+from email.utils import parsedate_to_datetime
 import json
 import os
 import re
@@ -51,48 +54,182 @@ class RejectRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def control_json(repository, path):
+# Cache entries remain process-local and are never authority without a fresh 304.
+CONTROL_CACHE = {}
+CONTROL_POLL_AFTER = {}
+CONTROL_AUTH_AFTER = {}
+CONTROL_METRICS = {
+    "requests": 0, "status_200": 0, "status_304": 0,
+    "etag_present": 0, "validated_cache_hits": 0,
+    "minimum_rate_remaining": None,
+}
+
+
+def control_metrics():
+    """Return aggregate counters without endpoints, credentials or body data."""
+    return dict(CONTROL_METRICS)
+
+
+def response_etag(headers):
+    values = headers.get_all("ETag", [])
+    require(len(values) <= 1, "Ambiguous GitHub ETag")
+    if not values:
+        return None
+    value = values[0].strip()
+    require(len(value) <= 514 and re.fullmatch(r'(?:W/)?"[\x21\x23-\x7e]*"', value),
+            "Invalid GitHub ETag")
+    return value
+
+
+def retain_poll_constraints(headers, key, auth, endpoint):
+    """Retain server-directed waits; a long wait defers this finite operation."""
+    stamp = time.time()
+    for header, target, target_key in (
+        ("Retry-After", CONTROL_AUTH_AFTER, auth),
+        ("X-Poll-Interval", CONTROL_POLL_AFTER, key),
+    ):
+        values = headers.get_all(header, [])
+        require(len(values) <= 1, "Ambiguous GitHub polling constraint")
+        if not values:
+            continue
+        value = values[0].strip()
+        if re.fullmatch(r"[0-9]{1,12}", value):
+            deadline = stamp + int(value)
+        elif header == "Retry-After":
+            try:
+                parsed = parsedate_to_datetime(value)
+                require(parsed.tzinfo is not None, "Missing GitHub retry timezone")
+                deadline = parsed.timestamp()
+            except (TypeError, ValueError, OverflowError):
+                raise GitHubControlFailure("Unassessed GitHub Retry-After", {"endpoint": endpoint}) from None
+        else:
+            raise GitHubControlFailure("Unassessed GitHub polling interval", {"endpoint": endpoint})
+        require(math.isfinite(deadline) and 0 <= deadline <= 253402300799,
+                "Unsupported GitHub polling deadline")
+        target[target_key] = max(target.get(target_key, 0), deadline)
+
+
+def wait_for_control(key, auth, endpoint):
+    deadline = max(CONTROL_POLL_AFTER.get(key, 0), CONTROL_AUTH_AFTER.get(auth, 0))
+    delay = deadline - time.time()
+    if delay > 5:
+        raise GitHubControlFailure("GitHub polling deferred", {
+            "endpoint": endpoint, "retry_at": deadline,
+        })
+    if delay > 0:
+        time.sleep(delay)
+    require(time.time() >= deadline, "GitHub polling wait incomplete")
+
+
+def _control_json_once(repository, path):
     allowed = (
         repository == REPOSITORY and re.fullmatch(r"/actions/[a-zA-Z0-9/?=_&%-]+", path)
         or repository == PIPELINE and (
             path == "/git/ref/heads/main"
-            or re.fullmatch(r"/actions/workflows\?per_page=100&page=[1-9]", path)
+            or re.fullmatch(r"/actions/workflows\?per_page=100&page=[0-9]+", path)
             or re.fullmatch(rf"/issues/{ISSUE}/comments\?per_page=100&page=[1-5]", path)))
     require(allowed, "Unreviewed GitHub control endpoint")
-    request = urllib.request.Request(
-        "https://api.github.com/repos/" + repository + path,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
-        method="GET",
-    )
+    token = os.environ["GITHUB_TOKEN"]
+    auth = hashlib.sha256(token.encode()).hexdigest()
+    accept = "application/vnd.github+json"
+    api_version = "2022-11-28"
+    key = (repository, path, auth, accept, api_version)
     endpoint = f"/repos/{repository}{path}"
+    wait_for_control(key, auth, endpoint)
+    cached = CONTROL_CACHE.get(key)
+    headers = {
+        "Accept": accept, "Authorization": "Bearer " + token,
+        "X-GitHub-Api-Version": api_version,
+    }
+    if cached:
+        require(hashlib.sha256(cached[1]).hexdigest() == cached[2], "Corrupt GitHub cached body")
+        headers["If-None-Match"] = cached[0]
+    request = urllib.request.Request("https://api.github.com" + endpoint, headers=headers, method="GET")
+    response = None
+    primary = None
+    CONTROL_METRICS["requests"] += 1
     try:
-        with urllib.request.build_opener(RejectRedirect()).open(request, timeout=15) as response:
-            require(response.status == 200, "Unexpected GitHub control response")
-            payload = response.read(2_000_001)
-    except urllib.error.HTTPError as failure:
-        fields = {"endpoint": endpoint, "status": failure.code}
-        for header, field in (
-            ("X-RateLimit-Limit", "rate_limit"),
-            ("X-RateLimit-Remaining", "rate_limit_remaining"),
-            ("X-RateLimit-Reset", "rate_limit_reset"),
-            ("Retry-After", "retry_after_seconds"),
-        ):
-            value = failure.headers.get(header) if failure.headers is not None else None
-            if isinstance(value, str) and re.fullmatch(r"[0-9]{1,12}", value):
-                fields[field] = int(value)
         try:
-            failure.close()
-        except Exception:
-            fields["close_error"] = True
-        raise GitHubControlFailure("GitHub control HTTP failure", fields) from None
-    except urllib.error.URLError:
-        raise GitHubControlFailure("GitHub control connection failure", {"endpoint": endpoint}) from None
-    require(len(payload) <= 2_000_000, "GitHub control response too large")
-    return json.loads(payload)
+            response = urllib.request.build_opener(RejectRedirect()).open(request, timeout=15)
+        except urllib.error.HTTPError as error:
+            response = error
+        except urllib.error.URLError:
+            raise GitHubControlFailure("GitHub control connection failure", {"endpoint": endpoint}) from None
+        status = response.status
+        remaining = response.headers.get("X-RateLimit-Remaining")
+        if isinstance(remaining, str) and re.fullmatch(r"[0-9]{1,12}", remaining):
+            number = int(remaining)
+            previous = CONTROL_METRICS["minimum_rate_remaining"]
+            CONTROL_METRICS["minimum_rate_remaining"] = number if previous is None else min(number, previous)
+        retain_poll_constraints(response.headers, key, auth, endpoint)
+        if status not in (200, 304):
+            fields = {"endpoint": endpoint, "status": status,
+                      "retry_after_present": response.headers.get_all("Retry-After") is not None}
+            for header, field in (("X-RateLimit-Limit", "rate_limit"),
+                                  ("X-RateLimit-Remaining", "rate_limit_remaining"),
+                                  ("X-RateLimit-Reset", "rate_limit_reset"),
+                                  ("Retry-After", "retry_after_seconds")):
+                value = response.headers.get(header)
+                if isinstance(value, str) and re.fullmatch(r"[0-9]{1,12}", value):
+                    fields[field] = int(value)
+            if (status in (403, 429) and fields.get("rate_limit_remaining") == 0
+                    and isinstance(fields.get("rate_limit_reset"), int)):
+                reset = fields["rate_limit_reset"] + 2
+                require(reset <= 253402300799, "Unsupported GitHub reset deadline")
+                CONTROL_AUTH_AFTER[auth] = max(CONTROL_AUTH_AFTER.get(auth, 0), reset)
+            raise GitHubControlFailure("GitHub control HTTP failure", fields)
+        CONTROL_METRICS["status_" + str(status)] += 1
+        etag = response_etag(response.headers)
+        if etag is not None:
+            CONTROL_METRICS["etag_present"] += 1
+        if status == 304:
+            require(cached is not None
+                    and request.get_header("If-none-match") == cached[0]
+                    and (etag is None or etag == cached[0]),
+                    "Unmatched GitHub 304 validator")
+            require(response.read(1) == b"", "Unexpected GitHub 304 response body")
+            payload = cached[1]
+        else:
+            payload = response.read(2_000_001)
+            require(len(payload) <= 2_000_000, "GitHub control response too large")
+        parsed = json.loads(payload)
+    except BaseException as error:
+        primary = error
+        raise
+    finally:
+        if response is not None:
+            try:
+                response.close()
+            except Exception:
+                if isinstance(primary, GitHubControlFailure):
+                    primary.fields["close_error"] = True
+                elif primary is None:
+                    raise GitHubControlFailure("GitHub control close failure", {
+                        "endpoint": endpoint, "close_error": True,
+                    }) from None
+    # Only complete, parsed, closed 200 responses may replace the cached body.
+    if status == 200:
+        if etag is None:
+            CONTROL_CACHE.pop(key, None)
+        else:
+            CONTROL_CACHE[key] = (etag, payload, hashlib.sha256(payload).hexdigest())
+    else:
+        CONTROL_METRICS["validated_cache_hits"] += 1
+    return parsed
+
+
+def control_json(repository, path):
+    """Retry only transient read-only GitHub gateway failures, never publishers."""
+    for attempt in range(3):
+        try:
+            return _control_json_once(repository, path)
+        except GitHubControlFailure as error:
+            if (error.fields.get("status") not in (502, 503, 504)
+                    or error.fields.get("retry_after_present")
+                    or error.fields.get("close_error") or attempt == 2):
+                raise
+            time.sleep(attempt + 1)
+    raise IdentityFailure("GitHub metadata retry exhausted", {})
 
 
 def github_json(path):
@@ -217,6 +354,10 @@ def verify_predecessor():
         "status": "completed", "conclusion": "failure", "path": original_path,
         "workflow_id": 442372663, "head_branch": "qa/salesforce-inventory-discovery-558",
     }, "Original Salesforce owner changed")
+    check_fields(github_json(f"/actions/runs/{original_id}"), {
+        "id": original_id, "run_attempt": 1, "head_sha": original_head,
+        "status": "completed", "conclusion": "failure", "path": original_path,
+    }, "Latest predecessor attempt changed")
     workflow = github_json("/actions/workflows/442372663")
     check_fields(workflow, {"id": 442372663, "path": original_path,
                            "state": "disabled_manually"}, "Original owner is not retired")
@@ -255,13 +396,22 @@ def verify_family_inventory(current_workflow):
     }
     observed = {}
     for repository in (REPOSITORY, PIPELINE):
-        for page in range(1, 10):
+        identifiers, total = set(), None
+        for page in range(1, 21):
             value = control_json(repository, f"/actions/workflows?per_page=100&page={page}")
             rows = value.get("workflows")
             require(isinstance(rows, list) and len(rows) <= 100,
                     "Invalid source-family workflow inventory")
+            require(type(value.get("total_count")) is int, "Unknown workflow total")
+            if total is None:
+                total = value["total_count"]
+            require(total == value["total_count"], "Workflow inventory changed during scan")
             for row in rows:
-                identity = (repository, row.get("id"))
+                identifier = row.get("id")
+                require(type(identifier) is int and identifier not in identifiers,
+                        "Duplicate or malformed workflow identifier")
+                identifiers.add(identifier)
+                identity = (repository, identifier)
                 words = str(row.get("name", "")) + " " + str(row.get("path", ""))
                 if any(word in words.casefold() for word in ("salesforce", "futureforce")):
                     require(identity not in observed, "Duplicate family workflow")
@@ -270,6 +420,7 @@ def verify_family_inventory(current_workflow):
                 break
         else:
             raise RuntimeError("Incomplete family workflow pagination")
+        require(len(identifiers) == total, "Incomplete workflow inventory")
     require(observed == expected, "Unreviewed source-family workflow owner")
 
 
@@ -341,7 +492,51 @@ def verify_run(source):
     }
 
 
+_LOCAL_AUTHORITY = None
+_LOCAL_BINDING = None
+_AUTHORITY_CHECKS = {"remote": 0, "local": 0}
+
+
+def local_binding(source, raw):
+    """Bind an accepted remote decision to the exact local execution inputs."""
+    names = (
+        "SOURCE", "GITHUB_ACTIONS", "GITHUB_REPOSITORY", "GITHUB_REF",
+        "GITHUB_EVENT_NAME", "GITHUB_RUN_ATTEMPT", "GITHUB_RUN_ID",
+        "GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_WORKFLOW_REF",
+        "GITHUB_JOB", "GITHUB_ACTOR_ID", "GITHUB_EVENT_PATH",
+    )
+    environment = tuple((name, os.environ.get(name)) for name in names)
+    token = hashlib.sha256(os.environ.get("GITHUB_TOKEN", "").encode()).hexdigest()
+    event = Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes()
+    files = (
+        ROOT / "hosted_identity.py", ROOT / "run.py", ROOT / "reviewer.pem",
+        ROOT / source / "foundation.py", ROOT / source / "history-manifest.json",
+        ROOT / source / "README.md",
+        ROOT.parent.parent / WORKFLOW,
+    )
+    digests = []
+    for path in files:
+        require(path.resolve() == path, "Accepted local path became indirect")
+        digests.append((str(path), hashlib.sha256(path.read_bytes()).hexdigest()))
+    return (source, hashlib.sha256(raw).hexdigest(), environment, token,
+            hashlib.sha256(event).hexdigest(), tuple(digests))
+
+
+def verify_local_authority(source):
+    """Check only immutable local custody; this never admits a new request."""
+    require(_LOCAL_AUTHORITY is not None, "No accepted remote authority")
+    raw = (ROOT / "scope-OFF.json").read_bytes()
+    require(local_binding(source, raw) == _LOCAL_BINDING,
+            "Accepted local execution binding changed")
+    require("DATA_SOURCE_TOKEN" not in os.environ,
+            "Publication credential appeared during research")
+    _AUTHORITY_CHECKS["local"] += 1
+    return copy.deepcopy(_LOCAL_AUTHORITY)
+
+
 def verify_authority(source):
+    global _LOCAL_AUTHORITY, _LOCAL_BINDING
+    _AUTHORITY_CHECKS["remote"] += 1
     raw = (ROOT / "scope-OFF.json").read_bytes()
     manifest = json.loads(raw)
     require(__debug__ and manifest.get("enabled") is True and set(manifest["sources"]) == SOURCES,
@@ -352,4 +547,7 @@ def verify_authority(source):
     exact_checkout(scope["head_sha"], source, raw)
     scope["scope_sha256"] = hashlib.sha256(raw).hexdigest()
     row["decision"] = verify_approval(scope, scope["scope_sha256"])
-    return scope, manifest, row
+    accepted = (scope, manifest, row)
+    _LOCAL_BINDING = local_binding(source, raw)
+    _LOCAL_AUTHORITY = copy.deepcopy(accepted)
+    return copy.deepcopy(accepted)

@@ -1,10 +1,10 @@
 {
-  "enabled": true,
+  "enabled": false,
   "reviewer_sha256": "1d9843e873a4486159a2567af67e339e0d95c35c026ffd3baf6ccc75b84dac25",
   "sources": {
     "salesforce558redirect": {
       "env_prefix": "SALESFORCE558REDIRECT",
-      "foundation_sha256": "c42f7a07acd0e6bce8e0e0ce68ef00f47aba0b7f996ace0cb48f1e9d58acf85a",
+      "foundation_sha256": "9d6a047321717015cc71bbcbce781cc74c65d2b6a51f563221ab473a1c2269ef",
       "history_sha256": "9076776fb37aa1910a7938e6a4d8120f68a19829854598e8d5c1fc29b18e5049",
       "issue": 558,
       "urls": [

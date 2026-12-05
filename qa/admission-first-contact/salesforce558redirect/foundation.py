@@ -1091,6 +1091,11 @@ def _request(journal, url):
                 or len(AUDIT['requests']) != 1):
             raise Stop('Exact current policy is required for the entry')
     wait_for_request(journal, not robots)
+    # Refresh the complete remote authority after pacing, before reservation.
+    from hosted_identity import verify_authority
+    verify_authority('salesforce558redirect')
+    gate('capture')
+    journal.verify_capture()
     gate('capture')
     journal.verify_capture()
     state = journal.read()
