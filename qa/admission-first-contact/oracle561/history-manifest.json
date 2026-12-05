@@ -9,7 +9,7 @@
   "known_owned_predecessors": [],
   "unknown_history_preserved": true,
   "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3",
-  "pipeline_main": "1438ca04a02fb3f7f8287eafb7ba9a6d2e35bf59",
+  "pipeline_main": "e6e2599f9dabc8eb1ed0ba4f3110e39f8d7f590c",
   "audit": {
     "ai-workspace-workflows": {
       "sha256": "7ddec23d401aa58ac6bdea655b588b8d6a1db34642e10cfd57521dc8e1c7c82c",
@@ -32,5 +32,5 @@
       "rows": 2
     }
   },
-  "limits": "No retained Oracle/Taleo origin journal or named owner found. This is not proof of historically zero requests. Both legacy history unknown flags remain true; fresh initializer waits 60 seconds and refuses any overlapping authority."
+  "limits": "No retained Oracle/Taleo origin journal or named owner found. This is not proof of historically zero requests. Both legacy history unknown flags remain true; fresh initializer waits 60 seconds and refuses any overlapping authority. Producer main mechanically advanced after accepted AMD integration; Oracle first-contact history and access scope remain unchanged."
 }
