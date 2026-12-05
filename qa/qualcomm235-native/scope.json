@@ -1,10 +1,10 @@
 {
-  "pipeline_sha": "1157164ee07891cb28a1da8a943b35663ef72f1d",
+  "pipeline_sha": "43757e8dd83dec9fd5d42c8063c3332fd567ff67",
   "website_sha": "b1dce1c2af7b808e129b4605739aaade6fe4ffc4",
   "source_files": {
-    "adapter.py": "98e7a9a17dcffc869251d55f2b55ef72c728549d2599ae60fe1d022018ef655c",
+    "adapter.py": "c49be43222c7dc13b759b397d72172f56222d7926764cfc1ef4ed53c71871c9c",
     "test_adapter.py": "37431010a626cec56fb88abe9b64ced7e87c72482de68b4ca39f7220c1ca6e90",
-    "README.md": "2228b85542d284b1613e26abdd3d5f99242e6eacf975474bd5c64145f1f8561c"
+    "README.md": "1b929be3d82c96e090134f4f4ff4783f496fd8eb20482964c95223f6ebb47928"
   },
   "publication": false,
   "original_test": "adapters/qualcomm/test_adapter.py",
