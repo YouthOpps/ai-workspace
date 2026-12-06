@@ -1,6 +1,6 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": false,
+  "enabled": true,
   "reviewer_sha256": "2ca1f965cf499438a0b3b71cd50eb5026ad0eb0edb4129becc6c505d506a5dba",
   "sources": {
     "unilever260us": {
