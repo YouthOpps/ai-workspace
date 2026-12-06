@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "57a3fc3480d7ca9db8a2f7a88e18205c840c4e396f11b10d3076a134f8fc81c5",
+  "sources": {
+    "dell560": {
+      "env_prefix": "DELL560",
+      "foundation_sha256": "3ae2225d22b10c4193f43bfa6335e85f8ae90f18c9e232c11bf78aa3d7d9a05d",
+      "history_sha256": "2623da9f07484778ba200dac2e9d4d970053ed95a100f3ea0f52a467ec713270",
+      "issue": 560,
+      "urls": [
+        "https://static.oracle.com/robots.txt",
+        "https://static.oracle.com/cdn/fa/oj-hcm-ce/2607.26.262300322/js/main-minimal.js"
+      ]
+    }
+  }
+}
