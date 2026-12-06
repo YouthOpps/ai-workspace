@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "57a3fc3480d7ca9db8a2f7a88e18205c840c4e396f11b10d3076a134f8fc81c5",
+  "sources": {
+    "dell560": {
+      "env_prefix": "DELL560",
+      "foundation_sha256": "0e56020bf65a6f8a6cbbce649bffda31aec91958f324bf7b03f2e9e1701ad458",
+      "history_sha256": "53233a5de2e1488c3507c498a974e154282a58fedfbbcad4b599feb99b03e032",
+      "issue": 560,
+      "urls": [
+        "https://enterpriseplatform.dell.com:443/robots.txt",
+        "https://enterpriseplatform.dell.com:443/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,facetsList=NONE,limit=24"
+      ]
+    }
+  }
+}
