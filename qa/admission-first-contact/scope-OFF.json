@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "c0127ddc29a83fc98b7b995bd15d1c0c4974182b2f2834577de912d737d3c329",
+  "sources": {
+    "toyota252": {
+      "env_prefix": "TOYOTA252",
+      "issue": 252,
+      "foundation_sha256": "1f305ab8e1071703bc10c3cc5fc2f9d9e54a1e3857176f87db5ad7fbdc76b498",
+      "history_sha256": "2760f341ec563c59c7452c8614c815e853e4a28cbfe5059d992e2c0b90157519",
+      "urls": [
+        "https://careers.toyota.com/robots.txt",
+        "https://careers.toyota.com/us/en/c/college-trainee-programs-jobs"
+      ]
+    }
+  }
+}

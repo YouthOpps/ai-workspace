@@ -1,0 +1,63 @@
+{
+  "issue": 252,
+  "publisher": "Toyota",
+  "publisher_host": "careers.toyota.com",
+  "candidate_urls": [
+    "https://careers.toyota.com/robots.txt",
+    "https://careers.toyota.com/us/en/c/college-trainee-programs-jobs"
+  ],
+  "known_owned_predecessors": [
+    44921083856
+  ],
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3",
+  "pipeline_main": "f2aa1f4ee4f741308336cea9afe1807665b412fa",
+  "audit": {
+    "ai-workspace-workflows": {
+      "sha256": "ef54538dd112930b760112aa61a84381227ba6758e80702361e9775fc1f053b8",
+      "rows": 235
+    },
+    "data-pipeline-workflows": {
+      "sha256": "d96a05f91283ce56bbfcd63fa49e1c7560bad953b4ae6719b1ed05ec872ff58f",
+      "rows": 208
+    }
+  },
+  "limits": "Exact original retained ZIP is authenticated by current original run/job identities and the separately retrieved original immutable job upload receipt. Original artifact now absent; no claim that absent artifact metadata remains available. Preserve exact settled state and both historical unknown flags; new or changed owner stops access. No fresh allowance or reset.",
+  "latest_acknowledged_state": {
+    "blocked": false,
+    "completed": 1795276165.320519,
+    "completed_logical_id": "1d5b2e494e0049f782b97c1a45b17903",
+    "completed_physical_id": "693c15ef233e496fafe7ef9ace58378d",
+    "family": "youthopps-toyota-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1795276165.320519,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "1d5b2e494e0049f782b97c1a45b17903",
+    "not_before": 1795276177.520519,
+    "observed_at": 1795276165.320519,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "693c15ef233e496fafe7ef9ace58378d",
+    "physical_pending": false,
+    "physical_started": 1795276163.596229,
+    "policy": {
+      "body_sha256": "b8d35ef4d1bcf274791ea6362b7447fbdc3a913ca0b3e13c1bd39e8203883c25",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://careers.toyota.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1795276146.5675316,
+      1795276163.596229
+    ],
+    "target": "https://careers.toyota.com/us/en/students"
+  }
+}
