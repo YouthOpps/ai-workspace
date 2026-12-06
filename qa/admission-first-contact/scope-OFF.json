@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "c0127ddc29a83fc98b7b995bd15d1c0c4974182b2f2834577de912d737d3c329",
+  "sources": {
+    "toyota252": {
+      "env_prefix": "TOYOTA252",
+      "foundation_sha256": "fd0914c47ac726294406d21531c4a791fd9bcabe1e927c900cceef122efee5c3",
+      "history_sha256": "7729c9dce2a7e6b3c23262603f142029080353f43f759b3c29da986dca60bb27",
+      "issue": 252,
+      "urls": [
+        "https://careers.toyota.com/robots.txt",
+        "https://careers.toyota.com/us/en/sitemap.xml"
+      ]
+    }
+  }
+}

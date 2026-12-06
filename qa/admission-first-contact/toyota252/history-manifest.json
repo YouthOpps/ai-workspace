@@ -1,0 +1,160 @@
+{
+  "advertised_sitemap_evidence": {
+    "robots_body_sha256": "b8d35ef4d1bcf274791ea6362b7447fbdc3a913ca0b3e13c1bd39e8203883c25",
+    "run_id": 47590127192,
+    "url": "https://careers.toyota.com/us/en/sitemap.xml"
+  },
+  "audit": {
+    "ai-workspace-workflows": {
+      "rows": 235,
+      "sha256": "ef54538dd112930b760112aa61a84381227ba6758e80702361e9775fc1f053b8"
+    },
+    "data-pipeline-workflows": {
+      "rows": 208,
+      "sha256": "d96a05f91283ce56bbfcd63fa49e1c7560bad953b4ae6719b1ed05ec872ff58f"
+    }
+  },
+  "candidate_urls": [
+    "https://careers.toyota.com/robots.txt",
+    "https://careers.toyota.com/us/en/sitemap.xml"
+  ],
+  "issue": 252,
+  "known_owned_predecessors": [
+    44921083856,
+    47590127192
+  ],
+  "known_wire_observations": [
+    {
+      "request_id": "fcbc66330b594bab879b995704013d7a",
+      "run_id": 44921083856,
+      "url": "https://careers.toyota.com/robots.txt",
+      "wall_completion": 1795276148.464056,
+      "wall_start": 1795276148.076276
+    },
+    {
+      "request_id": "693c15ef233e496fafe7ef9ace58378d",
+      "run_id": 44921083856,
+      "url": "https://careers.toyota.com/us/en/students",
+      "wall_completion": 1795276165.320067,
+      "wall_start": 1795276165.0535495
+    }
+  ],
+  "latest_acknowledged_state": {
+    "blocked": false,
+    "completed": 1795276165.320519,
+    "completed_logical_id": "1d5b2e494e0049f782b97c1a45b17903",
+    "completed_physical_id": "693c15ef233e496fafe7ef9ace58378d",
+    "family": "youthopps-toyota-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1795276165.320519,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "1d5b2e494e0049f782b97c1a45b17903",
+    "not_before": 1795276177.520519,
+    "observed_at": 1795276165.320519,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "693c15ef233e496fafe7ef9ace58378d",
+    "physical_pending": false,
+    "physical_started": 1795276163.596229,
+    "policy": {
+      "body_sha256": "b8d35ef4d1bcf274791ea6362b7447fbdc3a913ca0b3e13c1bd39e8203883c25",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://careers.toyota.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1795276146.5675316,
+      1795276163.596229
+    ],
+    "target": "https://careers.toyota.com/us/en/students"
+  },
+  "latest_archive_sha256": "8be74f6e9ec436b39b33e41bd5d12ab4675f08ab4b378885bbfa9cc46e3e5ced",
+  "latest_scope": {
+    "created_at": "2026-12-06T00:52:56Z",
+    "head_sha": "59d51228e5251ecca29c78132cebb9104dd242df",
+    "job_id": 145894307837,
+    "ref": "refs/heads/qa/toyota-college-252-dec06",
+    "repository": "YouthOpps/ai-workspace",
+    "run_attempt": 1,
+    "run_id": 47590127192,
+    "scope_sha256": "d1150a0b0f93943ab7102ae3da152fd05dee11cc571506705f3536c73acc1f30",
+    "source": "toyota252",
+    "workflow": ".github/workflows/qa-toyota-college-252-dec06.yml",
+    "workflow_id": 442529951
+  },
+  "latest_state": {
+    "blocked": false,
+    "completed": 1796518458.4639375,
+    "completed_logical_id": "9d5c0753de044f4387a825c7d02dba49",
+    "completed_physical_id": "3b0b8ea50acb471aa7b948c4bd3bd0b2",
+    "family": "youthopps-toyota-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1796518458.4639375,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "9d5c0753de044f4387a825c7d02dba49",
+    "not_before": 1796518470.6639376,
+    "observed_at": 1796518458.4639375,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "3b0b8ea50acb471aa7b948c4bd3bd0b2",
+    "physical_pending": false,
+    "physical_started": 1796518458.254608,
+    "policy": {
+      "body_sha256": "b8d35ef4d1bcf274791ea6362b7447fbdc3a913ca0b3e13c1bd39e8203883c25",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://careers.toyota.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1795276146.5675316,
+      1795276148.076276,
+      1795276163.596229,
+      1795276165.0535495,
+      1796518445.885269,
+      1796518458.254608
+    ],
+    "target": "https://careers.toyota.com/us/en/c/college-trainee-programs-jobs"
+  },
+  "latest_wire_observations": [
+    {
+      "completion": 82.354019492,
+      "request_id": "8ee6b15ca3b944669d42ae737fe4fc5f",
+      "start": 82.193215964,
+      "status": 200,
+      "url": "https://careers.toyota.com/robots.txt",
+      "wall_completion": 1796518446.0494561,
+      "wall_start": 1796518445.8886523
+    },
+    {
+      "completion": 94.767916349,
+      "request_id": "3b0b8ea50acb471aa7b948c4bd3bd0b2",
+      "start": 94.562376941,
+      "status": 200,
+      "url": "https://careers.toyota.com/us/en/c/college-trainee-programs-jobs",
+      "wall_completion": 1796518458.4633527,
+      "wall_start": 1796518458.257813
+    }
+  ],
+  "limits": "Exact original retained ZIP is authenticated by current original run/job identities and the separately retrieved original immutable job upload receipt. Original artifact now absent; no claim that absent artifact metadata remains available. Preserve exact settled state and both historical unknown flags; new or changed owner stops access. No fresh allowance or reset.",
+  "pipeline_main": "be2f021b36bbec949b3f5c1ab05e83e21a942db3",
+  "publisher": "Toyota",
+  "publisher_host": "careers.toyota.com",
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}

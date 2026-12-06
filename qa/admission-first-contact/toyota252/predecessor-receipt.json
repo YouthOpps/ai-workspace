@@ -1,0 +1,11 @@
+{
+  "kind": "authenticated-original-job-log-upload-receipt",
+  "repository": "YouthOpps/ai-workspace",
+  "run_id": 44921083856,
+  "job_id": 136897048496,
+  "artifact_id": 14714075249,
+  "artifact_name": "first-contact-toyota252-44921083856-1",
+  "size_in_bytes": 367919,
+  "archive_sha256": "31fb5f68cc60b451ed77a1da6504833984714c1afd16a418436f375848bfba62",
+  "original_job_log_sha256": "ff7258d35fe97984e5c9c9c2209b02a38375656aa320069b79b9cc4265107831"
+}
