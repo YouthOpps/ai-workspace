@@ -6,7 +6,7 @@
     "dell560": {
       "env_prefix": "DELL560",
       "foundation_sha256": "803a9b52948b29782271976986d3a40798a7cc87939fbcd6cb242b58019b56ce",
-      "history_sha256": "969ed3f9a1e1029096ca7c54ec0d1d2ab28e67b74719a421e942ffbb9828b3f1",
+      "history_sha256": "052013dc0beade65a5ca969f2395827fb5559f77f38c2f283d9b2c9282967ca7",
       "issue": 560,
       "urls": [
         "https://enterpriseplatform.dell.com:443/robots.txt",
