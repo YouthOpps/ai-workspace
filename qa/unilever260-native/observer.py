@@ -60,7 +60,10 @@ def native():
  m._OPENER.open,m.Journal.save,m.fetch_source,m.collect_catalog=observed_open,observed_save,observed_fetch,observed_catalog
  orig_parse=m.parse_detail
  def observed_parse(text,card):
-  result=orig_parse(text,card)
+  try:result=orig_parse(text,card)
+  except m.AdapterError as error:
+   CAPTURE['classifications'].append({'card':copy.deepcopy(card),'record':None,'reason':'parse-error','error':str(error),'error_stage':error.stage})
+   raise
   CAPTURE['classifications'].append({'card':copy.deepcopy(card),'record':copy.deepcopy(result[0]),'reason':result[1]})
   return result
  m.parse_detail=observed_parse
@@ -95,7 +98,7 @@ def native():
   assert closing_inventory == inventory
   classified=CAPTURE['classifications']
   assert {x['card']['id'] for x in classified}==set(cards) and len(classified)==len(cards)
-  CAPTURE['checks'].update(complete_inventory_reconciled=True,inventory_urls=len(partitions),inventory_records=len(inventory),candidate_details=len(cards),included_us_vacancies=sum(x['record'] is not None for x in classified))
+  CAPTURE['checks'].update(complete_inventory_reconciled=True,inventory_urls=len(partitions),inventory_records=len(inventory),candidate_details=len(cards),included_us_vacancies=sum(x['record'] is not None for x in classified),schema_error_count=sum('error' in x for x in classified))
  if CAPTURE['original_outcome']!=0:return
  records=json.loads(stdout.getvalue());m.validate_records(records, allow_empty=True)
  assert CAPTURE['checks'].get('complete_inventory_reconciled')
