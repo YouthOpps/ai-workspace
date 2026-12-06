@@ -1,0 +1,13 @@
+{
+  "pipeline_sha": "234e37a74db64647e17d790879cfa7cfd49b5f56",
+  "website_sha": "c5ec09a8fbe53d5cb8e4b5522a100d52c7826ac0",
+  "source_files": {
+    "adapter.py": "59252a3d813f91e85829b049402e93f287ff10bd7bed8c54351dd9ad9d011f57",
+    "test_adapter.py": "2c0be0ed72b988f53c75ce585ddfe0bb999a69269016a723673e6e7b0c487477",
+    "README.md": "d6bcb7134b865a336a6e8a937e48ff34a2de633295e1a34c62e3d075cee859a6"
+  },
+  "publication": false,
+  "original_test": "adapters/cloudflare/test_adapter.py",
+  "complete_scope": "Complete advertised public array, every row validated against meta.total and publisher department/location metadata; full closing reconciliation of admitted US Early Talent facts.",
+  "predecessor_state_sha256": "9c5fb56f8150ee7a8fc82c27bce76fdda25e0475d50976a1394be2a5e30631df"
+}
