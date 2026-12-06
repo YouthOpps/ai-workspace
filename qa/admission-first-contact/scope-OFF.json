@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "77e7fa1ab5b24731ba80c2834e3a8c50bf2d883e73f64ea8d582db8e12b74ac7",
+  "sources": {
+    "imf578": {
+      "env_prefix": "IMF578",
+      "foundation_sha256": "af66fb6ec32b4aa7b55b6d4270d88413002749abfae69c1f8d5608788c5390f6",
+      "history_sha256": "2aaefb5fc73431bc8a09afd8ad6b4612aed3cc1b8a3c181f59e371802a10e001",
+      "issue": 578,
+      "urls": [
+        "https://www.imf.org/robots.txt",
+        "https://www.imf.org/en/about/careers/internship-program"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "absence_checks": [
+    "Complete242 ai-workspace and209 data-pipeline workflow inventories: no IMF/monetary/fund-intern owner",
+    "Canonical adapter and data-source trees have no IMF source",
+    "All-state issue/PR searches for officialdomain,organisation,programme found no integration; generic475 had no actual IMF entry",
+    "Retained global-access and source history manifests: no IMF origin or family state found"
+  ],
+  "candidate_urls": [
+    "https://www.imf.org/robots.txt",
+    "https://www.imf.org/en/about/careers/internship-program"
+  ],
+  "issue": 578,
+  "known_producer_absence_reviewed_at": "4fd2f17b0a35a73cf87bb1013b5a636e1cf00857",
+  "limitation": "Known audit scope only, not universal absence or unlimited allowance. Unknown policy/rate history remains explicit. Any discovered owner or prior restriction rejects this initial grant.",
+  "publisher": "International Monetary Fund",
+  "publisher_host": "www.imf.org",
+  "publisher_requests": 0,
+  "route_provenance": "Official IMF indexed programme page https://www.imf.org/en/about/careers/internship-program; current Workday2027FIP26-R9863 is an unverified indexed lead, not permission or current delivery.",
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}
