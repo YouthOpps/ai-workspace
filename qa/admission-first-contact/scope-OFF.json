@@ -1,0 +1,21 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "e8847baa96a7d6d8cd7d0cb8f83448a733f191aa24e45f5e652d35b97fb2ca92",
+  "sources": {
+    "abb259": {
+      "env_prefix": "ABB259",
+      "foundation_sha256": "b374269d217e4fb33fc21d2a5a82d2463e75cbe44959e7e5c067e1f8d7de2301",
+      "history_sha256": "ec84409820f72377fe9af7b3a7a2e660bd07861b642bda22058f63bc22e63a5e",
+      "issue": 259,
+      "urls": [
+        "https://careers.abb/robots.txt",
+        "https://careers.abb/us/en/job/JR00044359/Discovery-Commercial-Sales-Track-2027",
+        "https://careers.abb/us/en/job/JR00044360/Discovery-Manufacturing-Operations-Supply-Chain-Track-2027",
+        "https://careers.abb/us/en/job/JR00044361/Discovery-Project-Engineering-Track-2027",
+        "https://careers.abb/us/en/job/JR00049421/2027-Discovery-Health-Safety-and-Environment-HSE-Rotational-Program",
+        "https://careers.abb/us/en/job/JR00052655/Discovery-Program-R-D"
+      ]
+    }
+  }
+}
