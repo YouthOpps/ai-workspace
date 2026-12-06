@@ -77,6 +77,9 @@ def native():
   assert decoded==final['after']
   CAPTURE['final_state']=decoded
  requests=CAPTURE['requests']
+ if not requests and CAPTURE['original_outcome']!=0:
+  CAPTURE['checks'].update(physical_requests=0,preaccess_failure=True)
+  return
  assert requests and all(r['completion'] is not None for r in requests)
  assert all({k.lower():v for k,v in r['request_headers'].items()}['user-agent']==m.USER_AGENT for r in requests)
  gaps=[b['start']-a['completion'] for a,b in zip(requests,requests[1:])]

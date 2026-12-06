@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-pipeline
-          ref: 234e37a74db64647e17d790879cfa7cfd49b5f56
+          ref: 16403dc15fe8b470ef7631ab5ecd2f5cd717fb08
           path: data-pipeline
           persist-credentials: false
       - uses: actions/checkout@v4
