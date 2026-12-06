@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import {loadData} from '../../website/scripts/data.mjs';
+let input='';for await(const chunk of process.stdin)input+=chunk;
+const value=JSON.parse(input), source='dell', base='/ram/datas';
+if(value.metadata.source!==source||value.records.some(r=>r.source!==source||!/^dell-[A-Za-z0-9][A-Za-z0-9_-]*$/.test(r.id)))throw Error('Observer source/native ID mismatch');
+const files=new Map([[`${base}/${source}/data.json`,JSON.stringify(value.records)],[`${base}/${source}/metadata.json`,JSON.stringify(value.metadata)]]);
+fs.lstat=async file=>{if(file!==base&&!files.has(file))throw Error('Unexpected path');return {isSymbolicLink:()=>false};};
+fs.readdir=async file=>{if(file!==base)throw Error('Unexpected root');return [{name:source,isSymbolicLink:()=>false,isDirectory:()=>true}];};
+fs.readFile=async file=>{if(!files.has(file))throw Error('Missing input');return files.get(file);};
+const result=await loadData(base),ids=result.opportunities.map(r=>r.id).sort();
+if(JSON.stringify(ids)!==JSON.stringify(value.records.map(r=>r.id).sort()))throw Error('Consumer incomplete IDs');
+console.log(JSON.stringify({count:ids.length,ids}));
