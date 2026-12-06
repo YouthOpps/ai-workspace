@@ -176,7 +176,23 @@ def initial_state():
             or previous['outcome'] != 'response_assessed'
             or previous['blocked'] or previous['physical_pending'] or previous['in_flight']):
         raise Stop('Exact settled careers owner is required')
-    return previous
+    observations = history.get('known_wire_observations')
+    if (not isinstance(observations, list) or len(observations) != 2
+            or [item.get('url') for item in observations] != [ROBOTS, PREDECESSOR_TARGET]):
+        raise Stop('Original physical request accounting is missing')
+    for item in observations:
+        if (item.get('run_id') != 44921083856
+                or not (type(item.get('wall_start')) in (int, float) and math.isfinite(item['wall_start']) and 0 <= item['wall_start'] <= MAX_CLOCK)
+                or not (type(item.get('wall_completion')) in (int, float) and math.isfinite(item['wall_completion']) and 0 <= item['wall_completion'] <= MAX_CLOCK)
+                or item['wall_completion'] < item['wall_start']):
+            raise Stop('Invalid original physical request accounting')
+    projected = copy.deepcopy(previous)
+    projected['starts'] = sorted(set(previous['starts'] + [item['wall_start'] for item in observations]))
+    projected['completed'] = max(previous['completed'], *(item['wall_completion'] for item in observations))
+    projected['inventory_completed'] = max(previous['inventory_completed'], observations[-1]['wall_completion'])
+    projected['observed_at'] = max(previous['observed_at'], projected['completed'])
+    projected['not_before'] = max(previous['not_before'], projected['completed'] + previous['interval'])
+    return validate(projected)
 
 
 def validate(value):

@@ -6,8 +6,8 @@
     "toyota252": {
       "env_prefix": "TOYOTA252",
       "issue": 252,
-      "foundation_sha256": "1f305ab8e1071703bc10c3cc5fc2f9d9e54a1e3857176f87db5ad7fbdc76b498",
-      "history_sha256": "a786c65fe1d66080d28e7fa3dd730a6a6ffc72e2cfe7eb53287b3e33a64764b0",
+      "foundation_sha256": "e28352b48cd93c0202975bdc72c861b39b2806239a878991cd9ccdd611a3b28c",
+      "history_sha256": "deaaf54ef1521730bacf9e9bb49d45f2addc121e701d838ba38fe0b67450840f",
       "urls": [
         "https://careers.toyota.com/robots.txt",
         "https://careers.toyota.com/us/en/c/college-trainee-programs-jobs"

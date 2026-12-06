@@ -59,5 +59,21 @@
       1795276163.596229
     ],
     "target": "https://careers.toyota.com/us/en/students"
-  }
+  },
+  "known_wire_observations": [
+    {
+      "run_id": 44921083856,
+      "url": "https://careers.toyota.com/robots.txt",
+      "request_id": "fcbc66330b594bab879b995704013d7a",
+      "wall_start": 1795276148.076276,
+      "wall_completion": 1795276148.464056
+    },
+    {
+      "run_id": 44921083856,
+      "url": "https://careers.toyota.com/us/en/students",
+      "request_id": "693c15ef233e496fafe7ef9ace58378d",
+      "wall_start": 1795276165.0535495,
+      "wall_completion": 1795276165.320067
+    }
+  ]
 }
