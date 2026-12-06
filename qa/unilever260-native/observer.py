@@ -92,10 +92,10 @@ def native():
   assert CAPTURE['catalogues'][0][0]==CAPTURE['catalogues'][1][0]
   cards,inventory,partitions=CAPTURE['catalogues'][0]
   closing_inventory=CAPTURE['catalogues'][1][1]
-  CAPTURE['checks'].update(out_of_scope_added=len(set(closing_inventory)-set(inventory)),out_of_scope_removed=len(set(inventory)-set(closing_inventory)))
+  assert closing_inventory == inventory
   classified=CAPTURE['classifications']
   assert {x['card']['id'] for x in classified}==set(cards) and len(classified)==len(cards)
-  CAPTURE['checks'].update(complete_inventory_reconciled=True,inventory_urls=len(inventory),partitions=len(partitions),candidate_details=len(cards),included_us_vacancies=sum(x['record'] is not None for x in classified))
+  CAPTURE['checks'].update(complete_inventory_reconciled=True,inventory_urls=len(partitions),inventory_records=len(inventory),candidate_details=len(cards),included_us_vacancies=sum(x['record'] is not None for x in classified))
  if CAPTURE['original_outcome']!=0:return
  records=json.loads(stdout.getvalue());m.validate_records(records, allow_empty=True)
  assert CAPTURE['checks'].get('complete_inventory_reconciled')
