@@ -1,6 +1,6 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": false,
+  "enabled": true,
   "reviewer_sha256": "77e7fa1ab5b24731ba80c2834e3a8c50bf2d883e73f64ea8d582db8e12b74ac7",
   "sources": {
     "imf578": {
