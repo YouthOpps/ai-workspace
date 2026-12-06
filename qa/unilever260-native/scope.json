@@ -1,10 +1,11 @@
 {
-  "pipeline_sha": "b42360c6aaa7e52c5237fe1620c55edd832d649d",
+  "pipeline_sha": "122a31dcb397e3124115d2b495fd005171ce853e",
   "website_sha": "68ee3924c7aaf4e81f0e3728300069400c5529a3",
   "source_files": {
-    "adapter.py": "25e3cfaa5a72f1c54d7466b512609bbbbf3c03f010f8bcf944dd7e3dc5727033",
+    "adapter.py": "acc48e75c066f597b7d5dd5bb028e803bb32699fa91faa3dfdfbb9488091ea43",
     "test_adapter.py": "e3f7cc9014e93d808a9ad65a0f0f7eec67639b11d1aa6a7cb8c8a7fcd79f58a4",
-    "README.md": "6904830eb66d79148f115c512a47cef510fa2d186555e60ae434e7e36829d961"
+    "README.md": "f3b313e84514e356346a521e54bc18faf2305b9fbf7f2df6f3ddd69f24a5483b"
   },
-  "research_state_sha256": "d04533fa3ce7cb4ab8ddd4188513b1eefb31507ced580ea5343de07b5c144cc0"
+  "research_state_sha256": "d04533fa3ce7cb4ab8ddd4188513b1eefb31507ced580ea5343de07b5c144cc0",
+  "predecessor_state_sha256": "3b99b74b81444470b635cc06506e7532084a9e1f2ccfa7a792cc80b2501af99e"
 }
