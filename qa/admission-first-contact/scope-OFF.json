@@ -1,16 +1,16 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": true,
+  "enabled": false,
   "reviewer_sha256": "2ca1f965cf499438a0b3b71cd50eb5026ad0eb0edb4129becc6c505d506a5dba",
   "sources": {
     "unilever260us": {
       "env_prefix": "UNILEVER260US",
-      "foundation_sha256": "39a2d181c312355740aa3d8f3cd32077e51c1b5f0d6a54b0e03cf2b52e37f89c",
-      "history_sha256": "72d374c1c27fb6c08f4dfa597d3322d46b968c58ca3f7c9f9ce508a1339e897e",
+      "foundation_sha256": "561b9f674f856fdbdaeacb98896981828b2dbb6db7d65d877e016d1fcafb46cb",
+      "history_sha256": "c46291c9c9ff124ba7df366af3398aa4e41a5f1a784f7271c8d44bfe0f654c06",
       "issue": 260,
       "urls": [
-        "https://careers.unilever.com/robots.txt",
-        "https://careers.unilever.com/en/legal"
+        "https://www.unilever.com/robots.txt",
+        "https://www.unilever.com/legal-notice/"
       ]
     }
   }

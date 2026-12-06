@@ -1,9 +1,9 @@
-name: Unilever career legal research
+name: Unilever corporate notice research
 
 on:
   push:
     branches:
-      - qa/unilever-legal-260-dec06
+      - qa/unilever-notice-260-dec06
 
 permissions:
   contents: read

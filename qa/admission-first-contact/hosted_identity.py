@@ -17,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPOSITORY = "YouthOpps/ai-workspace"
-WORKFLOW = ".github/workflows/qa-unilever-legal-260-dec06.yml"
-BRANCH = "qa/unilever-legal-260-dec06"
+WORKFLOW = ".github/workflows/qa-unilever-notice-260-dec06.yml"
+BRANCH = "qa/unilever-notice-260-dec06"
 REF = "refs/heads/" + BRANCH
 SOURCES = frozenset(("unilever260us",))
 PIPELINE = "YouthOpps/data-pipeline"
@@ -391,8 +391,8 @@ def exact_checkout(head, source, scope_bytes):
 
 
 def verify_approval(scope, scope_sha256):
-    head_line = f"Approved Unilever career legal research head {scope['head_sha']}"
-    scope_line = f"Unilever career legal research scope {scope_sha256}"
+    head_line = f"Approved Unilever corporate notice research head {scope['head_sha']}"
+    scope_line = f"Unilever corporate notice research scope {scope_sha256}"
     matches = []
     for page in range(1, 6):
         rows = public_pipeline_json(f"/issues/{ISSUE}/comments?per_page=100&page={page}")
@@ -529,15 +529,15 @@ def verify_predecessor(current_workflow_id, immutable_verified=False):
             'status': 'completed', 'conclusion': owner['conclusion']}, 'Original Unilever job changed')
         expected_inventory[owner['workflow_id']] = (owner['path'], 'disabled_manually')
     archive = (owner_root / 'predecessor.zip').read_bytes()
-    require(hashlib.sha256(archive).hexdigest() == '257baf66638a148b1c974096abd8d7627567f6d08e9983700ff6aa0870e8d3e5', 'Actual Unilever archive changed')
+    require(hashlib.sha256(archive).hexdigest() == 'fe4c33d50dae6b678a77f212276f6cbab0ed57759b1ed0d49a317dfc4c4440ce', 'Actual Unilever archive changed')
     metadata = json.loads((owner_root / 'predecessor-metadata.json').read_bytes())
-    check_fields(metadata, {'id':15960971825,'digest':'sha256:257baf66638a148b1c974096abd8d7627567f6d08e9983700ff6aa0870e8d3e5','size_in_bytes':len(archive),'workflow_run.id':47586409613,'workflow_run.head_sha':'cc179687822668dec2e73db98ccffc91dfe6caee'}, 'Latest Unilever metadata differs')
-    listing = github_json('/actions/runs/47586409613/artifacts?per_page=2')
+    check_fields(metadata, {'id':15961073490,'digest':'sha256:fe4c33d50dae6b678a77f212276f6cbab0ed57759b1ed0d49a317dfc4c4440ce','size_in_bytes':len(archive),'workflow_run.id':47587595440,'workflow_run.head_sha':'559ab64945750f5a4c1153e8802bfd2b7b8cca24'}, 'Latest Unilever metadata differs')
+    listing = github_json('/actions/runs/47587595440/artifacts?per_page=2')
     require(listing.get('total_count') == 1 and listing.get('artifacts') == [metadata]
             and metadata.get('expired') is False, 'Newest Unilever artifact unavailable')
     with zipfile.ZipFile(owner_root / 'predecessor.zip') as archive_file:
         raw = archive_file.read('acknowledged-state.json')
-    require(hashlib.sha256(raw).hexdigest() == '8e7e116c7823978189fc6b0dc95a438c26018dea4f6c26c058a91eaffc776334'
+    require(hashlib.sha256(raw).hexdigest() == 'a3e29dcc6288788a84488bdf47d2fad63926bdc534ef4804adc62658aed44489'
             and json.loads(raw) == history['latest_acknowledged_state'], 'Latest Unilever state changed')
     for repository in (REPOSITORY, PIPELINE):
         total, identifiers, observed = None, set(), {}

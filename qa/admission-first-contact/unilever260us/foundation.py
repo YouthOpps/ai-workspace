@@ -23,9 +23,9 @@ import uuid
 
 FAMILY = 'youthopps-unilever-careers-publisher-v1'
 USER_AGENT = 'YouthOppsBot/1.0 (+https://youthopps.org/bot/)'
-ROBOTS = 'https://careers.unilever.com/robots.txt'
-PREDECESSOR_TARGET = 'https://careers.unilever.com/en/job/hoboken/associate-director-dove-deo-na-innovation-and-equity/34155/104191527808'
-ENTRY = 'https://careers.unilever.com/en/legal'
+ROBOTS = 'https://www.unilever.com/robots.txt'
+PREDECESSOR_TARGET = 'https://careers.unilever.com/en/legal'
+ENTRY = 'https://www.unilever.com/legal-notice/'
 URLS = (ROBOTS, ENTRY)
 
 
@@ -172,7 +172,7 @@ def checked_close(handles, primary=None):
 def initial_state():
     history = json.loads((WORK / 'history-manifest.json').read_bytes())
     previous = validate(history['latest_acknowledged_state'])
-    if (digest(canonical(previous)) != '8e7e116c7823978189fc6b0dc95a438c26018dea4f6c26c058a91eaffc776334'
+    if (digest(canonical(previous)) != 'a3e29dcc6288788a84488bdf47d2fad63926bdc534ef4804adc62658aed44489'
             or previous['target'] != PREDECESSOR_TARGET
             or previous['outcome'] != 'response_assessed'
             or previous['blocked'] or previous['physical_pending'] or previous['in_flight']):
@@ -259,7 +259,7 @@ def validate(value):
         if (type(policy) is not dict or set(policy) != {
                 'url', 'status', 'body_sha256', 'unavailable',
                 'new_allowed', 'legacy_allowed'}
-                or policy['url'] not in (ROBOTS,)
+                or policy['url'] not in (ROBOTS, 'https://careers.unilever.com/robots.txt')
                 or type(policy['status']) is not int
                 or not 200 <= policy['status'] <= 599
                 or not re.fullmatch('[0-9a-f]{64}', policy['body_sha256'])
@@ -1057,7 +1057,7 @@ def _request(journal, url):
         raise Stop('Original owned journal authority required')
     journal.verify_capture()
     if (url not in URLS
-            or urllib.parse.urlsplit(url).hostname != 'careers.unilever.com'):
+            or urllib.parse.urlsplit(url).hostname != 'www.unilever.com'):
         raise Stop('Unreviewed Unilever URL or external origin')
     robots = url == ROBOTS
     prior = journal.read()
