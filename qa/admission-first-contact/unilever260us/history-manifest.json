@@ -1,0 +1,100 @@
+{
+  "candidate_urls": [
+    "https://careers.unilever.com/robots.txt",
+    "https://careers.unilever.com/en/legal"
+  ],
+  "issue": 260,
+  "latest_acknowledged_state": {
+    "blocked": false,
+    "completed": 1796515998.1035748,
+    "completed_logical_id": "f4a606b863024e53bd78acae07d21b85",
+    "completed_physical_id": "7e55c57d13c548169b8b6269c3f69157",
+    "family": "youthopps-unilever-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1796515998.1035748,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "f4a606b863024e53bd78acae07d21b85",
+    "not_before": 1796516010.3035748,
+    "observed_at": 1796515998.1035748,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "7e55c57d13c548169b8b6269c3f69157",
+    "physical_pending": false,
+    "physical_started": 1796515997.6554613,
+    "policy": {
+      "body_sha256": "ec23d75d4379fc1226f6ef6d925165e7438fb40261265b6be428f5a28c91ee03",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://careers.unilever.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1794849395.6389034,
+      1794849433.8236053,
+      1795274718.159231,
+      1795274737.2364576,
+      1795275364.9670236,
+      1795275390.5567389,
+      1796515314.8717175,
+      1796515327.4279902,
+      1796515954.491284,
+      1796515966.9438245,
+      1796515997.6554613
+    ],
+    "target": "https://careers.unilever.com/en/job/hoboken/associate-director-dove-deo-na-innovation-and-equity/34155/104191527808"
+  },
+  "owners": [
+    {
+      "conclusion": "success",
+      "head_branch": "qa/unilever-inventory-discovery-260",
+      "head_sha": "ff9a3e3b2d43e6a437368a338452ee68488e1fb5",
+      "id": 44918979867,
+      "job_id": 136890627574,
+      "job_name": "First contact unilever260",
+      "path": ".github/workflows/qa-unilever-inventory-discovery-260.yml",
+      "workflow_id": 426071160
+    },
+    {
+      "conclusion": "success",
+      "head_branch": "qa/unilever-sitemap-discovery-260",
+      "head_sha": "a843805b5f026181c41124e8ec29a55e2dc81f6f",
+      "id": 44919915144,
+      "job_id": 136893489358,
+      "job_name": "First contact unilever260",
+      "path": ".github/workflows/qa-unilever-sitemap-discovery-260.yml",
+      "workflow_id": 426078482
+    },
+    {
+      "conclusion": "success",
+      "head_branch": "qa/unilever-us-260-dec05",
+      "head_sha": "bf1c37e65fef719b97d849f627619accdaff7a6b",
+      "id": 47585430880,
+      "job_id": 145879228125,
+      "job_name": "First contact unilever260us",
+      "path": ".github/workflows/qa-unilever-us-260-dec05.yml",
+      "workflow_id": 442498801
+    },
+    {
+      "conclusion": "success",
+      "head_branch": "qa/unilever-detail-260-dec06",
+      "head_sha": "cc179687822668dec2e73db98ccffc91dfe6caee",
+      "id": 47586409613,
+      "job_id": 145882355303,
+      "job_name": "First contact unilever260us",
+      "path": ".github/workflows/qa-unilever-detail-260-dec06.yml",
+      "workflow_id": 442504679
+    }
+  ],
+  "pipeline_main": "819a03fa6ed73fe09809726dde5985d295cfff37",
+  "publisher": "Unilever",
+  "scope": "Fresh REP then literal advertised same-origin career legal notice only. Assess actual applicable clauses offline; no source collection or publication.",
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}
