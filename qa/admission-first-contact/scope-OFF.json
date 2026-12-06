@@ -1,12 +1,12 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": true,
+  "enabled": false,
   "reviewer_sha256": "e8847baa96a7d6d8cd7d0cb8f83448a733f191aa24e45f5e652d35b97fb2ca92",
   "sources": {
     "abb259": {
       "env_prefix": "ABB259",
       "foundation_sha256": "5342dd62c1eed513482ab9d7d9e39e87575077efdcc53dc1ef8dc31f7d918bfb",
-      "history_sha256": "32d9a38583572319ed6d4388bcc857556436ec26fa94236ac2ccbe2454ea07e1",
+      "history_sha256": "6e550670d55e8ad1f8d2278613a8631a9fcc3e4171fd8e6df8b553c16b040c08",
       "issue": 259,
       "urls": [
         "https://careers.abb/robots.txt",
