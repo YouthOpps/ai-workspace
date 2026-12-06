@@ -1,0 +1,18 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "2ca1f965cf499438a0b3b71cd50eb5026ad0eb0edb4129becc6c505d506a5dba",
+  "sources": {
+    "unilever260us": {
+      "env_prefix": "UNILEVER260US",
+      "foundation_sha256": "a9f350d03ab4580bee0a666fb816d99aee08a8d5eeae040afc0a0fb4af6bd078",
+      "history_sha256": "1f6dc3901b1f68511246e6da60c1bb79a1e12477588bb69fcd3e7f0133036dfd",
+      "issue": 260,
+      "urls": [
+        "https://careers.unilever.com/robots.txt",
+        "https://careers.unilever.com/en/location/united-states-jobs/34155/6252001/2/2",
+        "https://careers.unilever.com/en/job/hoboken/associate-director-dove-deo-na-innovation-and-equity/34155/104191527808"
+      ]
+    }
+  }
+}
