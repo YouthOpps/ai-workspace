@@ -1,0 +1,13 @@
+{
+  "pipeline_sha": "35350f2e4bc625415fdcc4903498f149c47da4ab",
+  "website_sha": "c5ec09a8fbe53d5cb8e4b5522a100d52c7826ac0",
+  "source_files": {
+    "adapter.py": "54ebe8fbd39dc113533e96392f72e9a40d507bffa9651beada5ae79dcc68f748",
+    "test_adapter.py": "bb3c7c7d18f3d8ccd240d9d2c9b9d0eabaaf7d1ccf53d918bce4af879955c587",
+    "README.md": "ffcd86d25f780cf45105ea649a9f214952d778bf6cf954acc9b4542014c622cf"
+  },
+  "publication": false,
+  "original_test": "adapters/abb/test_adapter.py",
+  "complete_scope": "Complete advertised US sitemap index and all partitions; every Discovery candidate; actual US workplace and current call eligibility.",
+  "predecessor_state_sha256": "42affefb145d1faa3144150510594a69fdde23d7e48023b5dd5d388789df23bf"
+}
