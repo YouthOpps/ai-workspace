@@ -1,0 +1,95 @@
+{
+  "absence_checks": [
+    "Complete242 ai-workspace and209 data-pipeline workflow inventories: no IMF/monetary/fund-intern owner",
+    "Canonical adapter and data-source trees have no IMF source",
+    "All-state issue/PR searches for officialdomain,organisation,programme found no integration; generic475 had no actual IMF entry",
+    "Retained global-access and source history manifests: no IMF origin or family state found"
+  ],
+  "candidate_urls": [
+    "https://www.imf.org/robots.txt",
+    "https://www.imf.org/en/about/careers/internship-program/index.json"
+  ],
+  "issue": 578,
+  "known_owned_predecessors": [
+    47593615227
+  ],
+  "known_producer_absence_reviewed_at": "4fd2f17b0a35a73cf87bb1013b5a636e1cf00857",
+  "latest_archive_sha256": "70275c20df3bb6376ccc1741557b693b12a1500eecd821f775c7714971b51fcf",
+  "latest_scope": {
+    "created_at": "2026-12-06T01:32:38Z",
+    "head_sha": "802c6d191c19663c25bcf209e341d3a56bd7d53a",
+    "job_id": 145905433154,
+    "ref": "refs/heads/qa/imf-fip-578-dec06",
+    "repository": "YouthOpps/ai-workspace",
+    "run_attempt": 1,
+    "run_id": 47593615227,
+    "scope_sha256": "1e1e29dfe685b38e76e0be31c357030c80b6700f5fd476e65120640dbfe46b66",
+    "source": "imf578",
+    "workflow": ".github/workflows/qa-imf-fip-578-dec06.yml",
+    "workflow_id": 442554704
+  },
+  "latest_state": {
+    "blocked": false,
+    "completed": 1796520840.1016314,
+    "completed_logical_id": "f64539ab47a54691a6c0540b248222f4",
+    "completed_physical_id": "3b8bb41d17f94090943f0495f2bc7d6c",
+    "family": "youthopps-imf-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1796520840.1016314,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "f64539ab47a54691a6c0540b248222f4",
+    "not_before": 1796520852.3016315,
+    "observed_at": 1796520840.1016314,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "3b8bb41d17f94090943f0495f2bc7d6c",
+    "physical_pending": false,
+    "physical_started": 1796520840.026327,
+    "policy": {
+      "body_sha256": "e5b09412cd805f1a41a70e81599f3387dd00eb2857e76475676df5552dadf021",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 404,
+      "unavailable": true,
+      "url": "https://www.imf.org/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1796520827.3640752,
+      1796520840.026327
+    ],
+    "target": "https://www.imf.org/en/about/careers/internship-program"
+  },
+  "latest_wire_observations": [
+    {
+      "completion": 85.64116977,
+      "request_id": "2090ad0312be44c1b141c635ef0cf881",
+      "start": 85.18435394,
+      "status": 404,
+      "url": "https://www.imf.org/robots.txt",
+      "wall_completion": 1796520827.8231714,
+      "wall_start": 1796520827.366355
+    },
+    {
+      "completion": 97.919259682,
+      "request_id": "3b8bb41d17f94090943f0495f2bc7d6c",
+      "start": 97.846410621,
+      "status": 200,
+      "url": "https://www.imf.org/en/about/careers/internship-program",
+      "wall_completion": 1796520840.1012611,
+      "wall_start": 1796520840.0284116
+    }
+  ],
+  "limitation": "Known audit scope only, not universal absence or unlimited allowance. Unknown policy/rate history remains explicit. Any discovered owner or prior restriction rejects this initial grant.",
+  "publisher": "International Monetary Fund",
+  "publisher_host": "www.imf.org",
+  "publisher_requests": 0,
+  "route_provenance": "Official IMF indexed programme page https://www.imf.org/en/about/careers/internship-program; current Workday2027FIP26-R9863 is an unverified indexed lead, not permission or current delivery.",
+  "unknown_history_preserved": true,
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}
