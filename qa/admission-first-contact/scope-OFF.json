@@ -1,6 +1,6 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": false,
+  "enabled": true,
   "reviewer_sha256": "c0127ddc29a83fc98b7b995bd15d1c0c4974182b2f2834577de912d737d3c329",
   "sources": {
     "toyota252": {
