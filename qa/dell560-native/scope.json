@@ -1,10 +1,10 @@
 {
-  "pipeline_sha": "c077045be3b6f7b06fc4366bc6f92e93d99ccc18",
+  "pipeline_sha": "197b44e5d5f7179bf29107b64e9cc0c7df2ccd4a",
   "website_sha": "68ee3924c7aaf4e81f0e3728300069400c5529a3",
   "source_files": {
-    "adapter.py": "147cce6e4bd2721980113a73df1eeca5e8f1f937db122305b93e523833c84a8d",
+    "adapter.py": "19bff2f5fbb6a409e354fdff048eaffc62047ee898a5843ba3146294511178f7",
     "test_adapter.py": "717fa82237f0fd90bb9a0980700d05e0dc6844d2c9c7050a16a927aa8f925d09",
-    "README.md": "de8887dcafac70239dafda812fc4f25f2addeaf42aa9050299ff849d053202ec"
+    "README.md": "5afd782869d555f89a82686c416997b28755e3c3bdc1092135351f03eb31fa53"
   },
   "publication": false,
   "original_test": "adapters/dell/test_adapter.py",
