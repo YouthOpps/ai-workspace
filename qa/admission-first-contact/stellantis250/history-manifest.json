@@ -1,0 +1,123 @@
+{
+  "candidate_urls": [
+    "https://careers.stellantis.com/robots.txt",
+    "https://careers.stellantis.com/early-careers/students-north-america/"
+  ],
+  "issue": 250,
+  "known_owned_predecessors": [
+    44920653622,
+    44920988981
+  ],
+  "latest_scope": {
+    "created_at": "2026-11-21T15:46:50Z",
+    "head_sha": "c148053ebb215921687a67fd621f856dc853fb7d",
+    "job_id": 136896759473,
+    "ref": "refs/heads/qa/stellantis-inventory-discovery-250-v2",
+    "repository": "YouthOpps/ai-workspace",
+    "run_attempt": 1,
+    "run_id": 44920988981,
+    "scope_sha256": "7bf9006800e00bcf0e70569d52be61a905b053c887b90f2eea64aaf74b931bdf",
+    "source": "stellantis250",
+    "workflow": ".github/workflows/qa-stellantis-inventory-discovery-250-v2.yml",
+    "workflow_id": 426087330
+  },
+  "latest_state": {
+    "blocked": false,
+    "completed": 1795276109.3554275,
+    "completed_logical_id": "908976102be24f78b91939a9d5e170a9",
+    "completed_physical_id": "ff04db0de7a8436b9577b30a2f9fde8b",
+    "family": "youthopps-stellantis-careers-publisher-v1",
+    "in_flight": false,
+    "interval": 12.2,
+    "inventory_completed": 1795276109.3554275,
+    "legacy_policy_history_unknown": true,
+    "legacy_rate_history_unknown": true,
+    "logical_id": "908976102be24f78b91939a9d5e170a9",
+    "not_before": 1795276121.5554276,
+    "observed_at": 1795276109.3554275,
+    "outcome": "response_assessed",
+    "page_interval": 30,
+    "physical_id": "ff04db0de7a8436b9577b30a2f9fde8b",
+    "physical_pending": false,
+    "physical_started": 1795276106.7550464,
+    "policy": {
+      "body_sha256": "176a0692ebd3182c6d433354f8cae2b43406db6b23cab943c5a4e5cf4249f15f",
+      "legacy_allowed": true,
+      "new_allowed": true,
+      "status": 200,
+      "unavailable": false,
+      "url": "https://careers.stellantis.com/robots.txt"
+    },
+    "rate_limit_strikes": 0,
+    "rate_limit_until": 0,
+    "rates": [],
+    "schema": 1,
+    "starts": [
+      1795276087.1385128,
+      1795276106.7550464
+    ],
+    "target": "https://careers.stellantis.com/early-careers/"
+  },
+  "latest_wire_observations": [
+    {
+      "completion": 94.623562934,
+      "request_id": "33c92b03cc524a3691babf52f012f9a2",
+      "start": 94.204655575,
+      "status": 200,
+      "url": "https://careers.stellantis.com/robots.txt",
+      "wall_completion": 1795276089.9708524,
+      "wall_start": 1795276089.551946
+    },
+    {
+      "completion": 114.007622653,
+      "request_id": "ff04db0de7a8436b9577b30a2f9fde8b",
+      "start": 113.611894416,
+      "status": 200,
+      "url": "https://careers.stellantis.com/early-careers/",
+      "wall_completion": 1795276109.3549135,
+      "wall_start": 1795276108.9591846
+    }
+  ],
+  "limits": "Both remotely expired archives match authenticated original upload logs. Preserve zero-wire preflight and all genuine successful state/MAX/unknowns; no current vacancy assumed.",
+  "owners": [
+    {
+      "archive_sha256": "d71709aef7455cf7959961083c0ccaff3fa218b945d2337938d5c57d9ce73a7f",
+      "artifact_id": 14713661255,
+      "artifact_name": "first-contact-stellantis250-44920653622-1",
+      "branch": "qa/stellantis-inventory-discovery-250",
+      "conclusion": "failure",
+      "head_sha": "90e35c982499f5014f97a49b73d72bf74e76946a",
+      "job_id": 136895731759,
+      "label": "zero",
+      "log_sha256": "af62583effc4778d7204625a6973c57e5652c5337f4ee3cbf434b77853ecd73b",
+      "path": ".github/workflows/qa-stellantis-inventory-discovery-250.yml",
+      "run_id": 44920653622,
+      "size_in_bytes": 560,
+      "workflow_id": 426084532
+    },
+    {
+      "archive_sha256": "1b72c5c475440d754df653d90c76be98228e11447aad4a6b235f041fe20ce035",
+      "artifact_id": 14712649672,
+      "artifact_name": "first-contact-stellantis250-44920988981-1",
+      "branch": "qa/stellantis-inventory-discovery-250-v2",
+      "conclusion": "success",
+      "head_sha": "c148053ebb215921687a67fd621f856dc853fb7d",
+      "job_id": 136896759473,
+      "label": "original",
+      "log_sha256": "787b244ab870782d0b032e7819def8f0e187bc74caf45518ce9369d21854bc10",
+      "path": ".github/workflows/qa-stellantis-inventory-discovery-250-v2.yml",
+      "run_id": 44920988981,
+      "size_in_bytes": 288606,
+      "workflow_id": 426087330
+    }
+  ],
+  "pipeline_main": "be2f021b36bbec949b3f5c1ab05e83e21a942db3",
+  "publisher": "Stellantis",
+  "publisher_host": "careers.stellantis.com",
+  "scope_evidence": {
+    "body_sha256": "fa04c63c87e121e93ab34b72c7b492ddfd7a56aeb5c1d435037a885d89fb1c0f",
+    "literal_anchor": "/early-careers/students-north-america/",
+    "run_id": 44920988981
+  },
+  "workspace_main": "5ad45926204823884f444b6ca499365775a85ea3"
+}

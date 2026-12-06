@@ -1,0 +1,17 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "b04dab7e5453ef691705aac553b3c2c6affcd8d3ff5cf3d65ab3f00796d9c7d1",
+  "sources": {
+    "stellantis250": {
+      "env_prefix": "STELLANTIS250",
+      "foundation_sha256": "9d62bc9933ab51743404a6173d3f38c2dbb44ed39c736d404ddcf241c8b6e67f",
+      "history_sha256": "8148879b03917e8d0bd57c02346d8b16ad5b2087680edfa5c8003bc9cc2a607f",
+      "issue": 250,
+      "urls": [
+        "https://careers.stellantis.com/robots.txt",
+        "https://careers.stellantis.com/early-careers/students-north-america/"
+      ]
+    }
+  }
+}
