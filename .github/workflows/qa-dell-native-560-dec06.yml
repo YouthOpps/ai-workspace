@@ -13,6 +13,7 @@ concurrency:
 jobs:
   collect:
     if: >-
+      false &&
       github.repository == 'YouthOpps/ai-workspace' &&
       github.ref == 'refs/heads/qa/dell-native-560-dec06' &&
       github.event.created == true &&
@@ -25,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: YouthOpps/data-pipeline
-          ref: e5d30267eeba3d56297412ad1ab88867383821bc
+          ref: 8ef5722bfcd2ee56f4277c1ad74cf541c67e96d9
           path: data-pipeline
           persist-credentials: false
       - uses: actions/checkout@v4
