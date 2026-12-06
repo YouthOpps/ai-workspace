@@ -1,6 +1,6 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": false,
+  "enabled": true,
   "reviewer_sha256": "b04dab7e5453ef691705aac553b3c2c6affcd8d3ff5cf3d65ab3f00796d9c7d1",
   "sources": {
     "stellantis250": {
