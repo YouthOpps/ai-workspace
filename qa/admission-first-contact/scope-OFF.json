@@ -1,0 +1,18 @@
+{
+  "admission_lease_seconds": 300,
+  "enabled": false,
+  "reviewer_sha256": "57a3fc3480d7ca9db8a2f7a88e18205c840c4e396f11b10d3076a134f8fc81c5",
+  "sources": {
+    "dell560": {
+      "env_prefix": "DELL560",
+      "foundation_sha256": "803a9b52948b29782271976986d3a40798a7cc87939fbcd6cb242b58019b56ce",
+      "history_sha256": "969ed3f9a1e1029096ca7c54ec0d1d2ab28e67b74719a421e942ffbb9828b3f1",
+      "issue": 560,
+      "urls": [
+        "https://enterpriseplatform.dell.com:443/robots.txt",
+        "https://enterpriseplatform.dell.com:443/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,facetsList=NONE,limit=24,keyword=%22intern%22",
+        "https://enterpriseplatform.dell.com:443/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,facetsList=NONE,limit=24,keyword=%22graduate%22"
+      ]
+    }
+  }
+}
