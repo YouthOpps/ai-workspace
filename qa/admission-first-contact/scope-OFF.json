@@ -1,13 +1,13 @@
 {
   "admission_lease_seconds": 300,
-  "enabled": true,
+  "enabled": false,
   "reviewer_sha256": "0115984c319cb205cadefe45a500448e5e0460c0c845b49c0977a7c9e779dffd",
   "sources": {
     "cloudflare566": {
       "env_prefix": "CLOUDFLARE566",
       "issue": 566,
       "foundation_sha256": "5e1a363f4486f512a84a8caa8fc47870312ba61e0fcc49353f363ad4d856b1b6",
-      "history_sha256": "7f33817e3117f7ef7e951e90943e272dd3b5cf5fb939259af418d3c12d3b7038",
+      "history_sha256": "a4ac260f35d687ed5872cf1fc8bc6240c82cfa5163c10bfb17f225c33dbb84aa",
       "urls": [
         "https://boards-api.greenhouse.io/robots.txt",
         "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs"
