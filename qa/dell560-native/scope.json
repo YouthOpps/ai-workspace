@@ -1,8 +1,8 @@
 {
-  "pipeline_sha": "8ef5722bfcd2ee56f4277c1ad74cf541c67e96d9",
+  "pipeline_sha": "c077045be3b6f7b06fc4366bc6f92e93d99ccc18",
   "website_sha": "68ee3924c7aaf4e81f0e3728300069400c5529a3",
   "source_files": {
-    "adapter.py": "16dccc784659e87ca0d8457ecc1457669b80d6e3eb3471e3e395bf1ede6abe21",
+    "adapter.py": "147cce6e4bd2721980113a73df1eeca5e8f1f937db122305b93e523833c84a8d",
     "test_adapter.py": "717fa82237f0fd90bb9a0980700d05e0dc6844d2c9c7050a16a927aa8f925d09",
     "README.md": "de8887dcafac70239dafda812fc4f25f2addeaf42aa9050299ff849d053202ec"
   },
