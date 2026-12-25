@@ -16,13 +16,13 @@ Development must occur in the owning workspace submodule, not a standalone clone
 
 | Directory | Purpose |
 |---|---|
-| `data-pipeline/` | Standalone source adapters; [Adapter skill](skills/adapter/SKILL.md) |
+| `data-pipeline/` | Per-source collection and publication via the [Adapter skill](skills/adapter/SKILL.md) |
 | `data-source/` | Publication-only data; no agent development or PRs |
 | `website/` | Static site; [Website skill](skills/website/SKILL.md) |
 
 ## Skills
 
-- **Adapter:** development, review and independent QA. Its entry file defines the required architecture and routes to the collection/publication contract, development or testing references.
+- [Source adapters](skills/adapter/SKILL.md) use the [four-step contract](skills/adapter/references/contract.md) and [migration guide](skills/adapter/references/development.md). Independent code review precedes the normal production refresh.
 - **Website:** development, review and QA. Its entry file routes to data/build, discovery, design, delivery or verification requirements according to the task.
 - **[PR Review](skills/pr-review/SKILL.md):** portable PR review criteria and authorized English review publication; combine with the affected project's skill. This repository copy is authoritative; personal installations are convenience copies.
 
