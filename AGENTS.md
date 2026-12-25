@@ -19,7 +19,7 @@ Development must use [ai-workspace](https://github.com/YouthOpps/ai-workspace) a
 | Target | Authority and boundary |
 |---|---|
 | `ai-workspace` | Shared rules, skills, docs and deliberate submodule revisions |
-| `data-pipeline/` | [Adapter skill](skills/adapter/SKILL.md); standalone adapter and test, with documentation in the adapter's own README |
+| `data-pipeline/` | [Adapter skill](skills/adapter/SKILL.md); one source workflow with four collection steps and source-local documentation |
 | `website/` | [Website skill](skills/website/SKILL.md); static site with pinned data-source input |
 | PR review | [PR Review skill](skills/pr-review/SKILL.md); evidence-based review and authorized publication, combined with the affected project's skill |
 | `data-source/`, including website's nested checkout | Publication-only: authorized pipeline automation or exceptional manual administrator recovery. No agent development, branches, direct commits/pushes or PRs. No aggregate catalog or Actions. Correct data through data-pipeline. |
@@ -27,17 +27,17 @@ Development must use [ai-workspace](https://github.com/YouthOpps/ai-workspace) a
 Choose the task mode before acting:
 
 - **Review/audit:** inspect the requested revision and applicable rules. Do not align branches, mark an issue in progress or start implementation merely to review. Read the workflow's review section and relevant project acceptance criteria.
-- **Implementation:** one explicitly assigned issue in its owning submodule. Follow [workflow](docs/WORKFLOW.md) for branch setup, independent QA and PR handoff.
+- **Implementation:** one explicitly assigned issue in its owning submodule. Follow [workflow](docs/WORKFLOW.md) for branch setup, independent review and PR handoff.
 - **Workspace maintenance:** edit requested skills/rules and necessary public reference links. Follow the workflow's maintenance route. This does not assign a product issue or authorize production execution.
 
 ## Universal agent rules
 
 - Use English for project communication, issue/PR updates, documentation, code comments, commits and reviews. Keep wording concise and factual.
-- Execute live publisher research, diagnostics, collection tests and production refreshes on GitHub Actions. Follow the [adapter contract](skills/adapter/references/contract.md#factual-indexing-and-publisher-access) and [hosted QA rules](skills/adapter/references/testing.md#github-actions-execution). Static review and inspection of already-retained evidence do not contact a publisher.
+- Use GitHub Actions for all live publisher research, diagnostics and production refreshes. Follow the [collection contract](skills/adapter/references/contract.md). Review adapter code independently before merge and use the normal production Action for refresh evidence. Do not create separate adapter test workflows, scripts or artifacts.
 - Preserve existing user work and supported contracts. Inspect the complete affected flow, fix the underlying problem, and remove obsolete code or artifacts only within the assigned scope.
 - Apply [code style](docs/CODE_STYLE.md) to authored code and code reviews. Project architecture and public contracts take precedence over generic style advice.
-- Update every affected section of authoritative documentation with the change. Put source-specific adapter explanations in its folder's `README.md`; adapter work must leave the data-pipeline root `README.md` unchanged. Record decision evidence and references in the issue and relevant commit bodies.
-- Independent subagent evaluation is required for delivery, including rules maintenance and an unsolvable conclusion. The author cannot independently accept their own work; internal QA is separate from repository approval. See the workflow for responsibilities and outcomes.
+- Update affected authoritative documentation. Document each source in its own README. Keep repository-wide documentation edits scoped to explicitly assigned maintenance. Record decision evidence in the issue and relevant commit bodies.
+- Independent subagent evaluation is required for delivery, including rules maintenance and an unsolvable conclusion. The author cannot independently accept their own work. Independent review is separate from repository approval. See the workflow for responsibilities and outcomes.
 - Keep reads, tool output and reviewer context proportional to the task. Load specific sections, summarize repetitive logs and validate large datasets programmatically without discarding coverage. Recheck changed evidence rather than repeating unchanged scans.
 
 The project skills own domain acceptance rules; the workflow owns lifecycle rules. The website skill's current requirements supersede conflicting older website conventions. Editing a skill does not authorize executing it. Do not merge your own PR or develop directly on `main`.
