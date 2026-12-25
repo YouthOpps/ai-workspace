@@ -7,12 +7,12 @@ Each authorized refresh follows the [four steps](../SKILL.md#architecture). Run 
 Start each run with a paced HTTPS GET of `/robots.txt` on the intended origin. Reuse its response in step 2. A separate homepage probe is unnecessary. Apply the same HTTP handling to later requests and check a newly encountered origin before reading its content.
 
 - DNS, TLS, timeout and server failures produce `failed` if a bounded retry does not recover. A missing required content URL also fails the run.
-- A required content endpoint returning 401, 403 or 451, an explicit applicable prohibition or a genuine access challenge produces `blocked`. Treat a quota response as a timing issue under step 3.
+- A required endpoint (including the initial robots request) returning 401, 403 or 451, an explicit applicable prohibition or a genuine access challenge produces `blocked`. Treat a quota response as a timing issue under step 3.
 - Use only public destinations for redirects. Never forward GitHub credentials to a publisher.
 
 ## 2. Robots and explicit restrictions
 
-Evaluate the rules for the bot and the actual target path, including any query. A missing robots file (404 or 410), a valid empty file or no applicable disallow permits collection. Other 4xx responses to the robots file alone, except 429, do not establish a site-wide refusal. A network error or 5xx means the file could not be checked. Report `failed` if the problem persists.
+Evaluate the rules for the bot and the actual target path, including any query. A missing robots file (404 or 410), a valid empty file or no applicable disallow permits collection. An explicit HTTP refusal under step 1 blocks this run on that origin. Handle 429 under step 3. Other unexpected responses or network errors prevent checking the file and produce `failed` if the problem persists.
 
 Skip explicitly disallowed paths. If the required scope is prohibited, record `blocked` with the affected route and reason. A general copyright statement, an isolated keyword, changed layout, page fingerprint or new terms link does not establish a prohibition. Respect actual restrictions on the intended collection.
 
