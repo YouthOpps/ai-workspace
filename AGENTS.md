@@ -33,7 +33,7 @@ Choose the task mode before acting:
 ## Universal agent rules
 
 - Use English for project communication, issue/PR updates, documentation, code comments, commits and reviews. Keep wording concise and factual.
-- Use GitHub Actions for all live publisher research, diagnostics and production refreshes. Follow the [collection contract](skills/adapter/references/contract.md). Review adapter code independently before merge and use the normal production Action for refresh evidence. Do not create separate adapter test workflows, scripts or artifacts.
+- Research the most reliable complete official route first. Follow the [adapter development sequence](skills/adapter/references/development.md) and [collection contract](skills/adapter/references/contract.md). When authorized, verify collection on the development host without publishing before committing. Only the normal GitHub Action may refresh production. Never use another execution environment to evade publisher restrictions. Do not create separate adapter test workflows, scripts or artifacts.
 - Preserve existing user work and supported contracts. Inspect the complete affected flow, fix the underlying problem, and remove obsolete code or artifacts only within the assigned scope.
 - Apply [code style](docs/CODE_STYLE.md) to authored code and code reviews. Project architecture and public contracts take precedence over generic style advice.
 - Update affected authoritative documentation. Document each source in its own README. Keep repository-wide documentation edits scoped to explicitly assigned maintenance. Record decision evidence in the issue and relevant commit bodies.
