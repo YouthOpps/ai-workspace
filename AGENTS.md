@@ -21,6 +21,7 @@ Development must use [ai-workspace](https://github.com/YouthOpps/ai-workspace) a
 | `ai-workspace` | Shared rules, skills, docs and deliberate submodule revisions |
 | `data-pipeline/` | [Adapter skill](skills/adapter/SKILL.md); one source workflow with four collection steps and source-local documentation |
 | `website/` | [Website skill](skills/website/SKILL.md); static site with pinned data-source input |
+| `mcp-server/` | Read-only MCP Worker. Follow the shared workflow and test against the website's public index contract. Keep index generation in website. |
 | PR review | [PR Review skill](skills/pr-review/SKILL.md); evidence-based review and authorized publication, combined with the affected project's skill |
 | `data-source/`, including website's nested checkout | Publication-only: authorized pipeline automation or exceptional manual administrator recovery. No agent development, branches, direct commits/pushes or PRs. No aggregate catalog or Actions. Correct data through data-pipeline. |
 

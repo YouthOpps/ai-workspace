@@ -19,6 +19,7 @@ Development must occur in the owning workspace submodule, not a standalone clone
 | `data-pipeline/` | Per-source collection and publication via the [Adapter skill](skills/adapter/SKILL.md) |
 | `data-source/` | Publication-only data; no agent development or PRs |
 | `website/` | Static site; [Website skill](skills/website/SKILL.md) |
+| `mcp-server/` | [Read-only Cloudflare Worker](https://github.com/YouthOpps/mcp-server) for the website's published search snapshot |
 
 ## Skills
 
