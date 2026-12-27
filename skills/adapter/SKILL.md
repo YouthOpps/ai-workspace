@@ -7,6 +7,12 @@ description: Plan, implement or review YouthOpps source collection and publicati
 
 Follow the [workspace rules](../../AGENTS.md) and [workflow](../../docs/WORKFLOW.md). Read the [collection contract](references/contract.md) when working on a source. For implementation, see [development](references/development.md).
 
+## Source strategy and ownership
+
+Assign one integration engineer to each source and a different reviewer to evaluate its work. Keep each agent's assignment tied to the source slug and the ordered tracking issue. Independent sessions may compare existing evidence in parallel without changing the checkout or contacting publishers. Serialize implementation and live collection work across assignments. Use the same workspace rules and this skill in every session.
+
+Start with the [official route selection order](references/contract.md#3-pacing-and-collection). Prefer an official API or feed. Reserve HTML extraction for gaps that structured data cannot cover. Follow the [host and production checks](references/development.md) before reporting a source as operational.
+
 ## Architecture
 
 Work on one source at a time in the registered `data-pipeline` submodule. Keep one stable lowercase, hyphenated source slug for its directory, workflow and published data. A source has one production Action in `.github/workflows/fetch-<slug>.yml`. Preserve its daily UTC slot, manual dispatch, owner and main-branch guards, and scoped push trigger for its own folder and workflow. Serialize runs for the same publisher. Changes to shared code must not trigger a mass refresh.

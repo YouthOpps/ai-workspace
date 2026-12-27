@@ -1,6 +1,6 @@
 # Source collection and publication
 
-Each authorized refresh follows the [four steps](../SKILL.md#architecture). Run all live publisher requests on GitHub Actions. Identify every request, including redirects and retries, with `YouthOppsBot/1.0 (+https://youthopps.org/bot/)` as the User-Agent. Use only public data, with attribution and links to the original publisher. Do not bypass login, publisher restrictions or human verification.
+Each authorized refresh follows the [four steps](../SKILL.md#architecture). The same access rules apply to [host verification](development.md) and GitHub Actions. Only the ordinary production Action publishes. Identify every request, including redirects and retries, with `YouthOppsBot/1.0 (+https://youthopps.org/bot/)` as the User-Agent. Use only public data, with attribution and links to the original publisher. Do not bypass login, publisher restrictions or human verification.
 
 ## 1. HTTP access
 
@@ -22,11 +22,13 @@ Apply one publisher budget from the first robots request through every page, det
 
 On HTTP 429 respect `Retry-After` and any longer active restriction. Without a usable deadline, back off for 30 minutes and double the fallback on repeated throttling. If the wait exceeds the available run time, record `failed` and carry the next permitted time forward. Keep only the small amount of operational state needed for timing and known restrictions. If history is missing, start tracking with the current run. Preserve any known active cooldown and explicit refusal. Old run inventories, checksums and reconstructed request histories are unnecessary.
 
-Choose the simplest complete route while developing the source.
+Choose the most reliable permitted official route that covers the complete inventory. Compare stable identities, pagination, older calls, edited and removed records, field quality and request cost. Prefer the less expensive route when coverage and reliability are equivalent.
 
-1. Prefer official public APIs, RSS or Atom feeds, XML, sitemaps and other structured publisher data.
-2. When necessary, read the public JSON, JavaScript data file or endpoint used by the website.
-3. Otherwise use semantic HTML patterns for listings and details. Consider a free browser on Actions only when rendering is necessary.
+1. Evaluate the publisher's public API and RSS or Atom feeds first. Check each feed's window and whether full details and changes are represented.
+2. Fill verified gaps using official XML, sitemaps, public JSON endpoints used by the website, embedded structured data or public data files. Verify publisher provenance. Never guess private routes.
+3. Use semantic HTML only for information that the permitted structured routes cannot supply. Prefer stable labels and links over layout positions. Consider a free browser on Actions only when rendering is necessary.
+
+When a request fails, retain the affected path and reason without sensitive parameters. Distinguish quota evidence from an unexplained 403. Respect an active denial in every environment. Do not infer permanent site-wide unavailability from a single error. Document the proven scope, independent permitted alternatives and evidence needed to resume. Never conceal an incomplete scan.
 
 In `get_data()`, follow pages or cursors to the end and include older calls still open on the run date. Supplement a limited feed with the public archive. A known ID, old publication date or one expired page does not justify stopping. Deduplicate by stable ID. A repeated cursor, missing required page or unreadable essential data makes the scan incomplete. Ignore cosmetic edits, unrelated news, count changes and revised wording when the actual data remains readable.
 
