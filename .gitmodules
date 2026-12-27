@@ -10,3 +10,7 @@
 	path = website
 	url = https://github.com/YouthOpps/youthopps.github.io.git
 	branch = main
+[submodule "mcp-server"]
+	path = mcp-server
+	url = https://github.com/YouthOpps/mcp-server.git
+	branch = main
