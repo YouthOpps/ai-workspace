@@ -13,6 +13,8 @@ Assign one integration engineer to each source and a different reviewer to evalu
 
 Start with the [official route selection order](references/contract.md#3-pacing-and-collection). Prefer an official API or feed. Reserve HTML extraction for gaps that structured data cannot cover. Follow the [host and production checks](references/development.md) before reporting a source as operational.
 
+Use independent agent review under the workspace workflow. Do not add a separate human checkpoint. Keep the collector small. Every guard should protect access, timing, actual coverage, record accuracy or publication. Remove obsolete run inventories, page fingerprints and hard-coded expectations about counts, wording and past editions. Retain the data needed to respect current publisher rules and preserve identities.
+
 ## Architecture
 
 Work on one source at a time in the registered `data-pipeline` submodule. Keep one stable lowercase, hyphenated source slug for its directory, workflow and published data. A source has one production Action in `.github/workflows/fetch-<slug>.yml`. Preserve its daily UTC slot, manual dispatch, owner and main-branch guards, and scoped push trigger for its own folder and workflow. Serialize runs for the same publisher. Changes to shared code must not trigger a mass refresh.

@@ -28,7 +28,9 @@ Choose the most reliable permitted official route that covers the complete inven
 2. Fill verified gaps using official XML, sitemaps, public JSON endpoints used by the website, embedded structured data or public data files. Verify publisher provenance. Never guess private routes.
 3. Use semantic HTML only for information that the permitted structured routes cannot supply. Prefer stable labels and links over layout positions. Consider a free browser on Actions only when rendering is necessary.
 
-When a request fails, retain the affected path and reason without sensitive parameters. Distinguish quota evidence from an unexplained 403. Respect an active denial in every environment. Do not infer permanent site-wide unavailability from a single error. Document the proven scope, independent permitted alternatives and evidence needed to resume. Never conceal an incomplete scan.
+When a request fails, retain the affected path and reason without sensitive parameters. Distinguish quota evidence from an unexplained 403. On an explicit access refusal, stop the affected origin for the current run. Respect an active denial in every environment. Never switch hosts or identities to replay a refused request.
+
+For later runs, distinguish a past HTTP error from a continuing restriction. An isolated historical status without evidence of a continuing restriction does not justify a permanent lock. After any applicable cooldown, an authorized new run may start normally with robots. Respect current refusals, login requirements, challenges and applicable prohibitions. Record the proven scope and any independent permitted alternatives. Never conceal an incomplete scan.
 
 In `get_data()`, follow pages or cursors to the end and include older calls still open on the run date. Supplement a limited feed with the public archive. A known ID, old publication date or one expired page does not justify stopping. Deduplicate by stable ID. A repeated cursor, missing required page or unreadable essential data makes the scan incomplete. Ignore cosmetic edits, unrelated news, count changes and revised wording when the actual data remains readable.
 
