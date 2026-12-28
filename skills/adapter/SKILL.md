@@ -9,7 +9,7 @@ Follow the [workspace rules](../../AGENTS.md) and [workflow](../../docs/WORKFLOW
 
 ## Source strategy and ownership
 
-Assign one integration engineer to each source and a different reviewer to evaluate its work. Keep each agent's assignment tied to the source slug and the ordered tracking issue. Independent sessions may compare existing evidence in parallel without changing the checkout or contacting publishers. Serialize implementation and live collection work across assignments. Use the same workspace rules and this skill in every session.
+Assign one integration engineer, one issue and one independent reviewer to each source. Keep each assignment tied to its source slug and the ordered tracking issue. Independent source sessions may work in parallel. Use the same workspace rules and this skill in every session.
 
 Start with the [official route selection order](references/contract.md#3-pacing-and-collection). Prefer an official API or feed. Reserve HTML extraction for gaps that structured data cannot cover. Follow the [host and production checks](references/development.md) before reporting a source as operational.
 
@@ -17,7 +17,7 @@ Use independent agent review under the workspace workflow. Do not add a separate
 
 ## Architecture
 
-Work on one source at a time in the registered `data-pipeline` submodule. Keep one stable lowercase, hyphenated source slug for its directory, workflow and published data. A source has one production Action in `.github/workflows/fetch-<slug>.yml`. Preserve its daily UTC slot, manual dispatch, owner and main-branch guards, and scoped push trigger for its own folder and workflow. Serialize runs for the same publisher. Changes to shared code must not trigger a mass refresh.
+Give each concurrent source assignment its own worktree of the registered `data-pipeline` submodule. Keep one stable lowercase, hyphenated source slug for its directory, workflow and published data. A source has one production Action in `.github/workflows/fetch-<slug>.yml`. Preserve its daily UTC slot, manual dispatch, owner and main-branch guards, and scoped push trigger for its own folder and workflow. Serialize host checks and Action runs for the same publisher across sources and share its pacing and cooldowns. Changes to shared code must not trigger a mass refresh.
 
 For migrated sources, `adapters/<slug>/main.py` runs the following four steps in order and reports the result.
 
