@@ -6,7 +6,7 @@ Read for input handling, normalization, source pages, build changes and JSON out
 - Missing or malformed required production input is an actionable build error. Distinguish valid empty data from missing input; do not fabricate opportunities or silently substitute another upstream contract. Fixtures belong in temporary test storage, never either upstream checkout or real listings.
 - No upstream aggregate index is required or created. Never edit, repair, commit or push data-source.
 - Build `/sources/` from metadata, exposing available public identity/name, description, official website, country, success/fail status, error explanation, attempt/check/success dates, counts and attribution. Render additional public fields without inventing values; absent facts are unknown. Escape text, validate links and redact secrets/personal data from diagnostics.
-- Retain last-good records after collection failure and show latest failure separately from last success. Collection success does not establish application availability. Do not replace metadata truth with a guessed status.
+- Use the published snapshot after every attempt. Show partial, failed or blocked state and the latest attempt separately from the last full success. Incomplete results may include verified updates and expiry cleanup. Collection success does not establish application availability. Do not replace metadata truth with a guessed status.
 
 ## JSON serialization and acceptance
 

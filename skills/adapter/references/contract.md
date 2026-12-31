@@ -1,6 +1,6 @@
 # Source collection and publication
 
-Each authorized refresh follows the [four steps](../SKILL.md#architecture). The same access rules apply to [host verification](development.md) and GitHub Actions. Only the ordinary production Action publishes. Identify every request, including redirects and retries, with `YouthOppsBot/1.0 (+https://youthopps.org/bot/)` as the User-Agent. Use only public data, with attribution and links to the original publisher. Do not bypass login, publisher restrictions or human verification.
+Each authorized refresh follows the [four steps](../SKILL.md#architecture). Only the ordinary source Action contacts the publisher and publishes. Use [offline verification](development.md) during development. Identify every request, including redirects and retries, with `YouthOppsBot/1.0 (+https://youthopps.org/bot/)` as the User-Agent. Use only public data, with attribution and links to the original publisher. Do not bypass login, publisher restrictions or human verification.
 
 ## 1. HTTP access
 
@@ -18,9 +18,11 @@ Skip explicitly disallowed paths. If the required scope is prohibited, record `b
 
 ## 3. Pacing and collection
 
+Allow five hours of total active collection per source run across steps 1–3. Sum worker running time, including concurrent work and waits, from the first runner start. Account for prior workers on resume. Exclude queue time before startup and reserve publication separately. Coordinate workers to stop cooperatively before the limit. Bound requests and retries by remaining time. If a wait or request cannot fit, save the strongest next permitted time and hand off verified progress. Never shorten pacing, quotas or embargoes to fit.
+
 Apply one publisher budget from the first robots request through every page, detail request, redirect and retry. Honor explicit publisher restrictions and active cooldowns. Use valid rate headers for the applicable quota, remaining requests and reset time. Where the publisher gives no usable timing information, default to at most five requests in any rolling 60 seconds, at least 12.2 seconds after the preceding response completes and at least 30 seconds between inventory page completions and the next inventory request. The inventory delay does not apply to ordinary details or robots.
 
-On HTTP 429 respect `Retry-After` and any longer active restriction. Without a usable deadline, back off for 30 minutes and double the fallback on repeated throttling. If the wait exceeds the available run time, record `failed` and carry the next permitted time forward. Keep only the small amount of operational state needed for timing and known restrictions. If history is missing, start tracking with the current run. Preserve any known active cooldown and explicit refusal. Old run inventories, checksums and reconstructed request histories are unnecessary.
+On HTTP 429 respect `Retry-After` and any longer active restriction. Without a usable deadline, back off for 30 minutes and double the fallback on repeated throttling. If the wait exceeds the remaining budget, carry the next permitted time forward and report incomplete coverage. Keep only the small amount of operational state needed for timing and known restrictions. If history is missing, start tracking with the current run. Preserve any known active cooldown and explicit refusal. Old run inventories, checksums and reconstructed request histories are unnecessary.
 
 Choose a reliable, permitted official route for the complete inventory. Compare stable identities, pagination, older calls, edited and removed records, field quality and request cost. Prefer the less expensive route when coverage and reliability are equivalent.
 
@@ -32,28 +34,27 @@ When a request fails, retain the affected path and reason without sensitive para
 
 For later runs, distinguish a past HTTP error from a continuing restriction. An isolated historical status without evidence of a continuing restriction does not justify a permanent lock. After any applicable cooldown, an authorized new run may start normally with robots. Respect current refusals, login requirements, challenges and applicable prohibitions. Record the proven scope and any independent permitted alternatives. Never conceal an incomplete scan.
 
-In `get_data()`, follow pages or cursors to the end and include older calls still open on the run date. Supplement a limited feed with the public archive. A known ID, old publication date or one expired page does not justify stopping. Deduplicate by stable ID. Ignore cosmetic edits, unrelated news, count changes and revised wording when the actual data remains readable.
+In `get_data()`, prefer official descending application-deadline order. Stop early only when the publisher guarantees that order across all remaining pages, including placement of unknown dates, and every remaining call can safely be excluded. Protect existing calls and possible renewals, extensions and reopenings. Publication or modification order, known IDs and an expired page cannot establish this cutoff. Otherwise page to the end and filter locally. Supplement limited feeds with the public archive. Deduplicate by stable ID.
 
-After a recoverable URL failure, continue all known independent permitted pages and use verified alternatives to fill gaps. Report `failed` if a repeated cursor, missing required page or unreadable essential data still leaves the scan incomplete.
+Keep independently verified results as collection proceeds. After an isolated URL failure continue independent permitted work and use verified alternatives. At a collection error, refusal or budget boundary, hand off completed results, coverage gaps and timing state. Resume only where source evidence supports coverage across runs. Revisit unresolved gaps before claiming full success.
 
 ## 4. Format and publish
 
-Map records to the [website input](https://github.com/YouthOpps/youthopps.github.io/blob/main/scripts/data.mjs). Preserve existing IDs and first-seen dates. Use the stated closing instant or the end of the publisher's day for a date-only deadline. Leave missing deadlines unknown. Never infer expiry from age or publication date.
+Map records to the [website input](https://github.com/YouthOpps/youthopps.github.io/blob/main/scripts/data.mjs). Preserve source identity, IDs and original creation and first-seen timestamps. Use the publisher's timezone, a per-record timezone for mixed sources or `data_source.LATEST_DAY` (UTC−12) when unknown. Apply the stated closing instant or keep a date-only call open through the entire local day.
 
-On successful indexing, pass `date_zone` to [`common.data_source.commit`](https://github.com/YouthOpps/data-pipeline/blob/e412bb42d73403496c24b8352f52ee7b3f3de7f0/common/data_source.py). Use the publisher's timezone, a per-record timezone function for mixed sources or `data_source.LATEST_DAY` (UTC−12) when unknown. The shared writer applies `retain_expired` to this source's records. Current records take priority by ID, including extensions and reopened calls.
+At every run end, including zero progress, apply verified extensions and reopenings before removing conclusively expired or genuinely closed calls from this source, including older stored rows. Keep unknown dates unless closure is confirmed. Absence, broken links and age cannot establish closure. Exclude previously unseen calls due today or in the next three local calendar days. Keep existing near-due calls until actual expiry or confirmed closure.
 
-Keep previously published calls visibly `expired` for six calendar months from their actual deadline, even when they disappear from the inventory. For confirmed early closure, submit the record as `expired` with its original deadline. Exclude unseen expired calls and undated withdrawals. The writer removes expired records on the first successful refresh after the retention window.
-
-On a complete refresh, atomically write only `datas/<slug>/data.json` and `datas/<slug>/metadata.json` in `YouthOpps/data-source`. Retain other publishers' updates. The count includes retained history. Publish an empty list only when no current or retained records remain. A parsing failure or partial scan must never replace good records.
+On incomplete coverage, overlay only independently verified, fully formatted records by stable ID on the prior snapshot. Preserve all unseen unexpired records. Use the shared publication path to atomically write only `datas/<slug>/data.json` and `datas/<slug>/metadata.json` in YouthOpps/data-source. Recheck the latest snapshot on contention and preserve other publishers' updates. Count the resulting records, including verified first-run progress. An empty list requires complete coverage or cleanup leaving no valid prior records.
 
 | Run state | Metadata status | Effect |
 |---|---|---|
-| `success` | `success` | Publish the complete result and update the success time. |
-| `failed` | `fail` | Preserve the previous records and success time. Report the failed step. |
-| `blocked` | `fail` | Preserve the previous records and success time. Report the explicit refusal. |
+| success | success | Complete coverage. Update the full-success time. |
+| partial | fail | Verified progress with gaps or budget exhaustion. Report the reason. |
+| failed | fail | Report the failed step and unresolved gaps. |
+| blocked | fail | Report the explicit refusal and affected scope. |
 
-Use `state` for the detailed result and keep `status` compatible with the site. Keep source identity, attempt and success times, record count and a concise sanitized message. On failure update metadata only when a previous successful pair exists and publication is available. Before the first successful publication, report failure in Actions without creating a source folder.
+Keep the last full-success time on every incomplete run, including failures and refusals with verified progress. Leave it unknown before first full success. Record the attempt time, detailed state, count and concise sanitized diagnostics. Report publication errors separately.
 
 ## Production evidence
 
-The source's ordinary production Action is the evidence for a real refresh. Report the run URL, outcome, relevant reason, pages scanned, records read, excluded and published, and the resulting data revision when available. A failed or blocked refresh must be visible as such in Actions. Check the published source after a successful run and confirm the site consumes it after synchronization. Account for the daily site sync. Keep diagnostic messages free of secrets. Use the Actions log and summary without separate test scripts, test workflows or test artifacts.
+The source's ordinary production Action is the evidence for a real refresh. Report the run URL, outcome, relevant reason, pages scanned, records read, excluded and published, and the resulting data revision when available. Show partial, failed and blocked outcomes in Actions even when data was published. Check the resulting source pair and confirm site consumption after synchronization. Account for the daily site sync. Keep diagnostic messages free of secrets. Use the Actions log and summary without separate test scripts, test workflows or test artifacts.
