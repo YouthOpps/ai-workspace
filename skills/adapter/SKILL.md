@@ -11,13 +11,13 @@ Follow the [workspace rules](../../AGENTS.md) and [workflow](../../docs/WORKFLOW
 
 Assign one integration engineer, one issue and one independent reviewer to each source. Keep each assignment tied to its source slug and the ordered tracking issue. Independent source sessions may work in parallel. Use the same workspace rules and this skill in every session.
 
-Follow the [official route selection order](references/contract.md#3-pacing-and-collection) and [host and production checks](references/development.md) before reporting a source as operational.
+Follow the [official route selection order](references/contract.md#3-pacing-and-collection) and [offline and production checks](references/development.md) before reporting a source as operational.
 
 Use independent agent review under the workspace workflow. Do not add a separate human checkpoint. Keep the collector small. Every guard should protect access, timing, actual coverage, record accuracy or publication. Remove obsolete run inventories, page fingerprints and hard-coded expectations about counts, wording and past editions. Retain the data needed to respect current publisher rules and preserve identities.
 
 ## Architecture
 
-Give each concurrent source assignment its own worktree of the registered `data-pipeline` submodule. Keep one stable lowercase, hyphenated source slug for its directory, workflow and published data. A source has one production Action in `.github/workflows/fetch-<slug>.yml`. Preserve its daily UTC slot, manual dispatch, owner and main-branch guards, and scoped push trigger for its own folder and workflow. Serialize host checks and Action runs for the same publisher across sources and share its pacing and cooldowns. Changes to shared code must not trigger a mass refresh.
+Give each concurrent source assignment its own worktree of the registered `data-pipeline` submodule. Keep one stable lowercase, hyphenated source slug for its directory, workflow and published data. A source has one production Action in `.github/workflows/fetch-<slug>.yml`. Preserve its daily UTC slot, manual dispatch, owner and main-branch guards, and scoped push trigger for its own folder and workflow. Serialize Action runs for the same publisher across sources and share its pacing and cooldowns. Changes to shared code must not trigger a mass refresh.
 
 For migrated sources, `adapters/<slug>/main.py` runs the following four steps in order and reports the result.
 
@@ -25,8 +25,8 @@ For migrated sources, `adapters/<slug>/main.py` runs the following four steps in
 |---|---|---|
 | 1 | Check HTTP access using the robots response | `common/http_access.py` |
 | 2 | Evaluate robots rules for each intended target | `common/robots.py` |
-| 3 | Pace requests and collect every relevant page | `common/rate_limit.py` and `adapters/<slug>/get_data.py` |
-| 4 | Format records and [publish the source pair with retention](references/contract.md#4-format-and-publish) | `adapters/<slug>/publish.py` and `common/data_source.py` |
+| 3 | Pace requests and collect within the shared five-hour budget | `common/rate_limit.py` and `adapters/<slug>/get_data.py` |
+| 4 | Format records and [publish verified progress and remove expiries](references/contract.md#4-format-and-publish) | `adapters/<slug>/publish.py` and `common/data_source.py` |
 
 Share only operations genuinely common across sources. Keep endpoints, pagination, selectors, field mapping and date interpretation beside the source. Keep a single public `get_data()` entry for collection. Document the chosen route and schedule in the source README. Prefer the standard library and free, public methods. Avoid paid services, generic plugin systems, registries, dispatcher workflows and dependencies on another source folder.
 

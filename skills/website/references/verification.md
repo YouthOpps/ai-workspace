@@ -8,7 +8,7 @@ Independent QA subagents must run browser UI tests against the built site, inspe
 
 | Area | Cases to verify |
 |---|---|
-| Data/source pages | Per-source discovery and metadata, failure plus last-good data, unsafe values, empty/missing/malformed input |
+| Data/source pages | Per-source discovery and metadata, incomplete refreshes with verified updates, expiry cleanup and prior success time, unsafe values, empty/missing/malformed input |
 | Discovery | Full-collection search, combined filters before pagination, preserved navigation state, accurate counts |
 | Deadlines | Stable ordering, unknown dates, live expiry and returning to an open tab |
 | Navigation/details | Correct source and original publisher links, factual details |
